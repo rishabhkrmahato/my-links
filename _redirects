@@ -1,3 +1,56 @@
-/yt https://www.youtube.com/@rishabhkrm 302
-/igp https://www.instagram.com/rishabhkrm.pixels 302
-/* https://github.com/rishabhkrmahato 302
+# ==========================================
+# drrkm.pages.dev — Custom URL Redirect Hub
+# Format: /short-path  https://destination  302
+# ==========================================
+
+# --- Identity & Main Hubs ---
+/me             https://gravatar.com/rishabhkrm 302
+/gh             https://github.com/rishabhkrmahato 302
+/web            https://rishabhkrmahato.github.io 302
+/lt             https://linktr.ee/rishabhkrm 302
+# /cv           https://example.com/your-resume 302
+
+# --- Socials ---
+/yt             https://www.youtube.com/@rishabhkrm 302
+/ig/pixels      https://www.instagram.com/rishabhkrm.pixels 302
+/ig             https://www.instagram.com/rishabhkrm 302
+/x              https://x.com/rishabhkrm 302
+/li             https://www.linkedin.com/in/rishabhkrm 302
+/rd             https://www.reddit.com/user/REDACTED 302
+/th             https://www.threads.net/@rishabhkrm 302
+/fb             https://www.facebook.com/rishabhkrm 302
+/pin            https://www.pinterest.com/rishabhkrmahato/ 302
+# /tg             https://t.me/rishabhkrm 302
+/tw             https://twitch.tv/rishabhkrm 302
+/stk            https://stackoverflow.com/users/13811022/rishabhkrm 302
+/gitl           https://gitlab.com/rishabhkrm 302
+
+# --- Gaming, Media & Reviews ---
+/steam          https://steamcommunity.com/id/rishabhkrm 302
+/simkl          https://simkl.com/9146065 302
+/ytm            https://music.youtube.com/@rishabhkrm 302
+/gmaps          https://www.google.com/maps/contrib/117507521715756662572/ 302
+
+# --- Messaging & Contact ---
+# (Repo is public: this becomes public info !)
+/tg             https://t.me/rishabhkrm 302
+/dc             discord.com/users/1219433904717566104 302
+/wa             https://wa.me/917002904839 302
+/mail           mailto:mahato.rishabhkr60@gmail.com 302
+
+# --- Projects & Web Tools ---
+/upi            https://rishabhkrmahato.github.io/upi.html 302
+
+# --- Temp & Quick Shares ---
+# /1
+
+# ==========================================
+# DYNAMIC RULES & FALLBACK (KEEP AT BOTTOM!)
+# Add all new links ABOVE this section.
+# ==========================================
+
+# Instant shortcut to ANY of your GitHub repos (e.g. drrkm.pages.dev/gh/repo-name)
+/gh/*        https://github.com/rishabhkrmahato/:splat    302
+
+# Catch-all: sends bare domain & typos/deleted links to your GitHub profile, I MADE 404.html instead.
+# /*           https://github.com/rishabhkrmahato           302

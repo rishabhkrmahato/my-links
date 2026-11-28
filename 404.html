@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#000000" />
+  <title>Route Not Found · drrkm.pages.dev</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --surface-hi: #10131b;
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --dim: #64748b;
+      --cyan: #22d3ee;
+      --blue: #3b82f6;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --emerald: #34d399;
+      --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100dvh;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Architectural grid + billboard top glow */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 50% -12%, rgba(34, 211, 238, 0.24), transparent 52%),
+        radial-gradient(circle at 84% 18%, rgba(59, 130, 246, 0.14), transparent 40%),
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 50%, transparent 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 560px;
+      background: linear-gradient(180deg, rgba(16, 18, 26, 0.94), rgba(7, 8, 12, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow:
+        0 0 0 1px rgba(34, 211, 238, 0.06),
+        0 24px 80px rgba(0, 0, 0, 0.92),
+        0 0 60px -20px rgba(34, 211, 238, 0.22);
+      overflow: hidden;
+      animation: cardIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 12%;
+      right: 12%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--cyan), var(--blue), transparent);
+      opacity: 0.95;
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--text);
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.82); }
+    }
+
+    .badge {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--amber);
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.32);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    /* Headline */
+    h1 {
+      font-size: clamp(1.65rem, 4.5vw, 2.15rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #ffffff 35%, var(--cyan) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.55;
+      margin-bottom: 20px;
+    }
+
+    /* Interactive inline URL bar */
+    .url-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .url-bar {
+      display: flex;
+      align-items: center;
+      background: #040508;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 14px;
+      padding: 6px 6px 6px 14px;
+      gap: 2px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .url-bar:focus-within {
+      border-color: rgba(34, 211, 238, 0.7);
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.14);
+    }
+
+    .url-host {
+      font-family: var(--mono);
+      font-size: 0.88rem;
+      color: var(--dim);
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .url-input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--rose);
+      padding: 8px 6px;
+      caret-color: var(--cyan);
+      transition: color 0.15s ease;
+    }
+
+    .url-input:focus,
+    .url-input.edited {
+      color: #ffffff;
+    }
+
+    .kbd-hint {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--dim);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 7px;
+      padding: 4px 8px;
+      margin-right: 4px;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    /* Smart lowercase suggestion pill */
+    .case-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: rgba(52, 211, 153, 0.08);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+    }
+
+    .case-banner.visible { display: flex; }
+
+    .case-fix-btn {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #022c22;
+      background: var(--emerald);
+      border: none;
+      border-radius: 8px;
+      padding: 6px 11px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .case-fix-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    /* Main glowy CTA */
+    .btn-primary {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 18px;
+      border-radius: 13px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      color: #020617;
+      box-shadow: 0 8px 26px -6px rgba(34, 211, 238, 0.55);
+      transition: transform 0.16s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 30px -5px rgba(34, 211, 238, 0.72);
+    }
+
+    .btn-primary:active { transform: scale(0.985); }
+
+    /* Auto-pause countdown panel */
+    .redirect-panel {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--surface-hi);
+      border: 1px solid rgba(34, 211, 238, 0.18);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 22px;
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .redirect-panel.paused {
+      border-color: rgba(251, 191, 36, 0.32);
+      background: rgba(251, 191, 36, 0.05);
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .ring-wrap svg {
+      width: 52px;
+      height: 52px;
+      transform: rotate(-90deg);
+    }
+
+    .ring-track {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.09);
+      stroke-width: 4;
+    }
+
+    .ring-progress {
+      fill: none;
+      stroke: url(#ringGrad);
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-dasharray: 125.66;
+      stroke-dashoffset: 0;
+      transition: stroke 0.2s ease;
+    }
+
+    .redirect-panel.paused .ring-progress {
+      stroke: var(--amber);
+    }
+
+    .ring-num {
+      position: absolute;
+      font-family: var(--mono);
+      font-size: 1.1rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #ffffff;
+    }
+
+    .redirect-panel.paused .ring-num {
+      color: var(--amber);
+    }
+
+    .redirect-copy {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .redirect-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .redirect-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--dim);
+    }
+
+    .dest-link {
+      font-family: var(--mono);
+      color: var(--cyan);
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(34, 211, 238, 0.4);
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .dest-link:hover {
+      color: #ffffff;
+      border-bottom-color: #ffffff;
+    }
+
+    .pause-hint {
+      display: block;
+      margin-top: 5px;
+      font-size: 0.74rem;
+      color: var(--dim);
+    }
+
+    .resume-btn {
+      display: none;
+      flex-shrink: 0;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 9px;
+      padding: 7px 11px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .resume-btn:hover {
+      background: rgba(255, 255, 255, 0.13);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .redirect-panel.paused .resume-btn { display: inline-flex; }
+
+    /* Quick links footer */
+    .quick-wrap {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .quick-label {
+      font-size: 0.76rem;
+      color: var(--dim);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+    }
+
+    .quick-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 6px 11px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .chip:hover {
+      color: var(--cyan);
+      border-color: rgba(34, 211, 238, 0.45);
+      background: rgba(34, 211, 238, 0.08);
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 24px 18px; border-radius: 20px; }
+      .kbd-hint { display: none; }
+      .redirect-panel { padding: 13px; gap: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card, .brand-dot { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="topbar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>drrkm.pages.dev</span>
+      </div>
+      <span class="badge">404 · Unmapped Route</span>
+    </div>
+
+    <h1>Uh-oh — link not found.</h1>
+    <p class="subtitle">
+      This short link may be mistyped, uppercase-sensitive, or retired. Edit the path directly below to retry — otherwise you'll fall back to the owner's GitHub.
+    </p>
+
+    <form class="url-form" id="urlForm" autocomplete="off" spellcheck="false">
+      <div class="url-bar">
+        <span class="url-host">drrkm.pages.dev</span>
+        <input
+          type="text"
+          class="url-input"
+          id="pathInput"
+          aria-label="Edit short link path"
+          autocapitalize="off"
+          autocorrect="off"
+        />
+        <span class="kbd-hint" title="Press / to edit">/</span>
+      </div>
+
+      <div class="case-banner" id="caseBanner">
+        <span>Links are case-sensitive.</span>
+        <a class="case-fix-btn" id="caseFixBtn" href="#">Try lowercase →</a>
+      </div>
+
+      <button class="btn-primary" id="primaryBtn" type="submit">
+        Fix &amp; Retry Link
+      </button>
+    </form>
+
+    <div class="redirect-panel" id="redirectPanel">
+      <div class="ring-wrap" aria-live="polite">
+        <svg viewBox="0 0 52 52" aria-hidden="true">
+          <defs>
+            <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#22d3ee" />
+              <stop offset="100%" stop-color="#3b82f6" />
+            </linearGradient>
+          </defs>
+          <circle class="ring-track" cx="26" cy="26" r="20"></circle>
+          <circle class="ring-progress" id="ringBar" cx="26" cy="26" r="20"></circle>
+        </svg>
+        <span class="ring-num" id="countdown">5</span>
+      </div>
+
+      <div class="redirect-copy">
+        <div class="redirect-label" id="statusText">Falling back to owner's GitHub…</div>
+        <div class="redirect-meta">
+          <a class="dest-link" id="fallbackLink" href="https://github.com/rishabhkrmahato">
+            github.com/rishabhkrmahato ↗
+          </a>
+        </div>
+        <span class="pause-hint" id="pauseHint">Move mouse, tap anywhere, or press any key to pause</span>
+      </div>
+
+      <button class="resume-btn" id="resumeBtn" type="button">Resume</button>
+    </div>
+
+    <div class="quick-wrap">
+      <span class="quick-label">Looking for these?</span>
+      <nav class="quick-links" aria-label="Quick links">
+        <a class="chip" href="https://gravatar.com/rishabhkrm">/me</a>
+        <a class="chip" href="https://www.youtube.com/@rishabhkrm">/yt</a>
+        <a class="chip" href="https://www.instagram.com/rishabhkrm.pixels">/ig/pixels</a>
+      </nav>
+    </div>
+
+    <noscript>
+      <p style="margin-top:16px;font-size:0.85rem;color:#94a3b8;">
+        Auto-redirect needs JavaScript. Visit <a href="https://github.com/rishabhkrmahato" style="color:#22d3ee;">github.com/rishabhkrmahato</a>.
+      </p>
+    </noscript>
+  </main>
+
+  <script>
+    // === Easy Config ===
+    const TARGET_URL = "https://github.com/rishabhkrmahato";
+    const SITE_ORIGIN = "https://drrkm.pages.dev";
+    const SECONDS = 5;
+
+    const panelEl      = document.getElementById("redirectPanel");
+    const countdownEl  = document.getElementById("countdown");
+    const ringBarEl    = document.getElementById("ringBar");
+    const statusEl     = document.getElementById("statusText");
+    const hintEl       = document.getElementById("pauseHint");
+    const resumeBtn    = document.getElementById("resumeBtn");
+    const fallbackLink = document.getElementById("fallbackLink");
+    const urlForm      = document.getElementById("urlForm");
+    const pathInput    = document.getElementById("pathInput");
+    const primaryBtn   = document.getElementById("primaryBtn");
+    const caseBanner   = document.getElementById("caseBanner");
+    const caseFixBtn   = document.getElementById("caseFixBtn");
+
+    fallbackLink.href = TARGET_URL;
+
+    // Detect current mistyped path (clean demo path when previewed locally from VS Code)
+    const isLocalFile = window.location.protocol === "file:";
+    const initialPath = isLocalFile
+      ? "/example-typo"
+      : ((window.location.pathname + window.location.search) || "/");
+
+    pathInput.value = initialPath;
+
+    // Show smart lowercase helper if path has uppercase letters (e.g. /YT -> /yt)
+    const lowerPath = initialPath.toLowerCase();
+    if (!isLocalFile && initialPath !== lowerPath) {
+      caseFixBtn.textContent = `Try ${lowerPath} →`;
+      caseFixBtn.href = lowerPath;
+      caseBanner.classList.add("visible");
+    }
+
+    function normalizePath(val) {
+      let clean = val.trim();
+      clean = clean.replace(/^https?:\/\/[^/]+/i, ""); // strip if full URL pasted
+      if (!clean.startsWith("/")) clean = "/" + clean;
+      return clean;
+    }
+
+    function navigateToPath(raw) {
+      const clean = normalizePath(raw);
+      const dest = isLocalFile ? (SITE_ORIGIN + clean) : clean;
+      window.location.href = dest;
+    }
+
+    // Track whether the user has modified the path yet
+    let hasEdited = false;
+
+    pathInput.addEventListener("focus", () => {
+      pauseRedirect("Paused while editing");
+    });
+
+    pathInput.addEventListener("input", () => {
+      hasEdited = pathInput.value.trim() !== initialPath;
+      pathInput.classList.toggle("edited", hasEdited);
+      primaryBtn.textContent = hasEdited ? "Try Fixed Link →" : "Fix & Retry Link";
+      pauseRedirect("Paused while editing");
+    });
+
+    // Clicking primary button focuses & selects the path first; once edited, navigates!
+    urlForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!hasEdited) {
+        pauseRedirect("Paused — edit the path and press Enter");
+        pathInput.focus();
+        // Highlight everything after the leading slash so typing replaces immediately
+        const start = pathInput.value.startsWith("/") ? 1 : 0;
+        pathInput.setSelectionRange(start, pathInput.value.length);
+        primaryBtn.textContent = "Try Fixed Link →";
+        hasEdited = true;
+        pathInput.classList.add("edited");
+        return;
+      }
+      navigateToPath(pathInput.value);
+    });
+
+    // === Silky SVG Countdown + Human-First Auto-Pause ===
+    const CIRCUMFERENCE = 2 * Math.PI * 20; // 125.66
+    const TOTAL_MS = SECONDS * 1000;
+    let remainingMs = TOTAL_MS;
+    let paused = false;
+    let lastTime = performance.now();
+
+    function pauseRedirect(reasonText = "Paused — take your time") {
+      if (paused) {
+        statusEl.textContent = reasonText;
+        return;
+      }
+      paused = true;
+      mouseAutoPauseArmed = false;
+      panelEl.classList.add("paused");
+      statusEl.textContent = reasonText;
+      hintEl.textContent = "Edit the path above, pick a link, or resume";
+    }
+
+    function resumeRedirect() {
+      paused = false;
+      // Keep mouse-move auto-pause off after manual Resume so cursor movement won't re-pause
+      mouseAutoPauseArmed = false;
+      lastTime = performance.now();
+      panelEl.classList.remove("paused");
+      statusEl.textContent = "Falling back to owner's GitHub…";
+      hintEl.textContent = "Tap anywhere or press any key to pause again";
+    }
+
+    resumeBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      resumeRedirect();
+    });
+
+    // 1. Desktop: pause after intentional mouse movement (> 55px), ignoring initial 350ms settle
+    let mouseAutoPauseArmed = false;
+    let lastMouseX = null;
+    let lastMouseY = null;
+    let mouseTravel = 0;
+
+    setTimeout(() => { mouseAutoPauseArmed = true; }, 350);
+
+    window.addEventListener("pointermove", (e) => {
+      if (!mouseAutoPauseArmed || paused || e.pointerType !== "mouse") return;
+      if (lastMouseX !== null) {
+        mouseTravel += Math.hypot(e.clientX - lastMouseX, e.clientY - lastMouseY);
+        if (mouseTravel > 55) {
+          pauseRedirect("Paused on movement — take your time");
+        }
+      }
+      lastMouseX = e.clientX;
+      lastMouseY = e.clientY;
+    }, { passive: true });
+
+    // 2. Mobile & Desktop: tap/click anywhere (except direct links & Resume) pauses immediately
+    document.addEventListener("pointerdown", (e) => {
+      if (paused) return;
+      if (e.target.closest("a, #resumeBtn")) return;
+      pauseRedirect("Paused — take your time");
+    });
+
+    // 3. Keyboard: '/' jumps straight into editing; any other key pauses immediately
+    document.addEventListener("keydown", (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === "/" && document.activeElement !== pathInput) {
+        e.preventDefault();
+        pauseRedirect("Paused while editing");
+        pathInput.focus();
+        const start = pathInput.value.startsWith("/") ? 1 : 0;
+        pathInput.setSelectionRange(start, pathInput.value.length);
+        return;
+      }
+      if (!paused) {
+        pauseRedirect("Paused — take your time");
+      }
+    });
+
+    // Animation loop
+    function tick(now) {
+      if (!paused) {
+        remainingMs = Math.max(0, remainingMs - (now - lastTime));
+        const progress = remainingMs / TOTAL_MS;
+        ringBarEl.style.strokeDashoffset = (CIRCUMFERENCE * (1 - progress)).toFixed(2);
+        countdownEl.textContent = Math.ceil(remainingMs / 1000);
+
+        if (remainingMs <= 0) {
+          statusEl.textContent = "Opening GitHub…";
+          window.location.replace(TARGET_URL);
+          return;
+        }
+      }
+      lastTime = now;
+      requestAnimationFrame(tick);
+    }
+
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>
