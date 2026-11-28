@@ -1,6 +1,6 @@
 # ==========================================
 # drrkm.pages.dev — Custom URL Redirect Hub
-# Format: /short-path  https://destination  302
+# Format: /short-path   https://destination 302
 # ==========================================
 
 # --- Identity & Main Hubs ---
@@ -32,11 +32,11 @@
 /gmaps          https://www.google.com/maps/contrib/117507521715756662572/ 302
 
 # --- Messaging & Contact ---
-# (Repo is public: this becomes public info !)
+# !!!
 /tg             https://t.me/rishabhkrm 302
-/dc             discord.com/users/1219433904717566104 302
+/dc             https://discord.com/users/1219433904717566104 302
 /wa             https://wa.me/917002904839 302
-/mail           mailto:mahato.rishabhkr60@gmail.com 302
+# /mail           mailto:mahato.rishabhkr60@gmail.com 302 (didn't work, added seperate html)
 
 # --- Projects & Web Tools ---
 /upi            https://rishabhkrmahato.github.io/upi.html 302
@@ -50,7 +50,6 @@
 # ==========================================
 
 # Instant shortcut to ANY of your GitHub repos (e.g. drrkm.pages.dev/gh/repo-name)
-/gh/*        https://github.com/rishabhkrmahato/:splat    302
+/gh/*           https://github.com/rishabhkrmahato/:splat 302
 
-# Catch-all: sends bare domain & typos/deleted links to your GitHub profile, I MADE 404.html instead.
-# /*           https://github.com/rishabhkrmahato           302
+# Catch-all: sends bare domain & typos/deleted links to your GitHub profile (I MADE 404.html instead.)
