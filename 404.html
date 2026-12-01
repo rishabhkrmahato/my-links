@@ -154,7 +154,6 @@
       margin-bottom: 18px;
     }
 
-    /* Interactive inline URL bar + autocomplete */
     .url-form {
       display: flex;
       flex-direction: column;
@@ -162,9 +161,7 @@
       margin-bottom: 18px;
     }
 
-    .input-anchor {
-      position: relative;
-    }
+    .input-anchor { position: relative; }
 
     .url-bar {
       display: flex;
@@ -206,9 +203,7 @@
     }
 
     .url-input:focus,
-    .url-input.edited {
-      color: #ffffff;
-    }
+    .url-input.edited { color: #ffffff; }
 
     .kbd-hint {
       font-family: var(--mono);
@@ -258,9 +253,7 @@
     }
 
     .ac-item:hover,
-    .ac-item.active {
-      background: rgba(34, 211, 238, 0.12);
-    }
+    .ac-item.active { background: rgba(34, 211, 238, 0.12); }
 
     .ac-path {
       color: var(--cyan);
@@ -276,7 +269,7 @@
       white-space: nowrap;
     }
 
-    /* Smart rescue banners (punctuation / lowercase) */
+    /* Trailing-punctuation / uppercase rescue banner */
     .rescue-banner {
       display: none;
       align-items: center;
@@ -346,7 +339,6 @@
       color: #020617;
     }
 
-    /* Main CTA */
     .btn-primary {
       width: 100%;
       display: inline-flex;
@@ -496,7 +488,6 @@
 
     .redirect-panel.paused .resume-btn { display: inline-flex; }
 
-    /* Quick links footer */
     .quick-wrap {
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       padding-top: 16px;
@@ -562,7 +553,7 @@
 
     <h1>Uh-oh — link not found.</h1>
     <p class="subtitle">
-      This short link may be mistyped, expired, or retired. Edit the path below to retry — otherwise you'll return to the link directory.
+      This short link may be mistyped, expired, or retired. Edit the path below to retry — otherwise you'll return to the link hub.
     </p>
 
     <form class="url-form" id="urlForm" autocomplete="off" spellcheck="false">
@@ -613,7 +604,7 @@
       </div>
 
       <div class="redirect-copy">
-        <div class="redirect-label" id="statusText">Returning to link directory…</div>
+        <div class="redirect-label" id="statusText">Returning to link hub…</div>
         <div class="redirect-meta">
           <a class="dest-link" id="fallbackLink" href="/">drrkm.pages.dev/ ↗</a>
         </div>
@@ -626,7 +617,7 @@
     <div class="quick-wrap">
       <span class="quick-label">Quick routes</span>
       <nav class="quick-links" aria-label="Quick links">
-        <a class="chip" href="/">/ (All)</a>
+        <a class="chip" href="/">/ (Hub)</a>
         <a class="chip" href="/web">/web</a>
         <a class="chip" href="/me">/me</a>
         <a class="chip" href="/gh">GitHub ↗</a>
@@ -671,7 +662,7 @@
 
     pathInput.value = initialPath;
 
-    // 1. Smart Trailing-Punctuation & Case-Sensitivity Rescue
+    // 1. Trailing-Punctuation & Case-Sensitivity Rescue
     const rawPathname = isLocalFile ? initialPath : window.location.pathname;
     const strippedPunct = rawPathname.replace(/[.,)\]};:!?'"]+$/g, "");
     const hadPunct = strippedPunct.length > 1 && strippedPunct !== rawPathname;
@@ -702,26 +693,10 @@
       window.location.href = isLocalFile ? (SITE_ORIGIN + clean) : clean;
     }
 
-    // 2. Fuzzy "Did You Mean?" + Autocomplete (powered by static /routes.json)
+    // 2. Zero-Maintenance Fuzzy Matcher + Autocomplete (auto-synced from /routes.json)
     let publicRoutes = [];
     let acMatches = [];
     let acIndex = -1;
-
-    const COMMON_SYNONYMS = {
-      github: "/gh", git: "/gh", repos: "/gh", repo: "/gh",
-      website: "/web", site: "/web", portfolio: "/web", blog: "/web",
-      profile: "/me", gravatar: "/me", bio: "/me", about: "/me",
-      linktree: "/lt", links: "/",
-      youtube: "/yt", ytmusic: "/ytm", music: "/ytm",
-      instagram: "/ig", insta: "/ig", pixels: "/ig/pixels",
-      twitter: "/x", linkedin: "/li", reddit: "/rd", threads: "/th",
-      facebook: "/fb", pinterest: "/pin", twitch: "/tw",
-      stackoverflow: "/stk", gitlab: "/gitl",
-      telegram: "/tg", discord: "/dc", whatsapp: "/wa",
-      email: "/mail", gmail: "/mail", contact: "/mail",
-      payment: "/pay", gpay: "/upi", phonepe: "/upi",
-      maps: "/gmaps", reviews: "/gmaps",
-    };
 
     function levenshtein(a, b) {
       const m = a.length, n = b.length;
@@ -742,38 +717,26 @@
       return dp[n];
     }
 
-    function computeFuzzySuggestions(pathStr) {
+    function computeSuggestions(pathStr) {
       const token = pathStr.replace(/^\/+|\/+$/g, "").replace(/[.,)\]};:!?'"]+$/g, "").toLowerCase();
       if (!token || !publicRoutes.length) return [];
 
-      const scores = new Map();
-      const bump = (p, s) => {
-        if (!scores.has(p) || s < scores.get(p)) scores.set(p, s);
-      };
-
-      // Check friendly word synonyms (e.g., /gthub -> github -> /gh)
-      for (const [word, targetPath] of Object.entries(COMMON_SYNONYMS)) {
-        const d = levenshtein(token, word);
-        if (d <= 2 || (token.length >= 3 && word.startsWith(token))) {
-          bump(targetPath, d * 0.6);
-        }
-      }
-
-      // Check actual public routes from /routes.json
+      const scored = [];
       for (const r of publicRoutes) {
         if (r.dynamic) continue;
         const slug = r.path.replace(/^\/+/, "").toLowerCase();
         if (slug === token) continue;
+
         const d = levenshtein(token, slug);
-        const maxDist = Math.max(1, Math.min(3, Math.floor(Math.max(token.length, slug.length) / 2)));
+        const maxDist = Math.max(1, Math.min(2, Math.floor(Math.max(token.length, slug.length) / 2)));
         if (d <= maxDist) {
-          bump(r.path, d);
-        } else if (slug.startsWith(token) || token.startsWith(slug)) {
-          bump(r.path, 1.5);
+          scored.push([r.path, d]);
+        } else if (token.length >= 2 && (slug.startsWith(token) || token.startsWith(slug))) {
+          scored.push([r.path, 1.5]);
         }
       }
 
-      return [...scores.entries()]
+      return scored
         .sort((a, b) => a[1] - b[1])
         .slice(0, 3)
         .map(([p]) => p)
@@ -813,8 +776,7 @@
     }
 
     function updateAcHighlight() {
-      const items = acList.querySelectorAll(".ac-item");
-      items.forEach((el, i) => el.classList.toggle("active", i === acIndex));
+      acList.querySelectorAll(".ac-item").forEach((el, i) => el.classList.toggle("active", i === acIndex));
     }
 
     acList.addEventListener("pointerdown", (e) => {
@@ -831,7 +793,7 @@
         const data = await res.json();
         publicRoutes = Array.isArray(data.routes) ? data.routes : [];
 
-        const picks = computeFuzzySuggestions(rawPathname);
+        const picks = computeSuggestions(rawPathname);
         if (picks.length) {
           suggestChips.innerHTML = picks
             .map((p) => `<a class="suggest-chip" href="${isLocalFile ? SITE_ORIGIN + p : p}">${p}</a>`)
@@ -918,7 +880,7 @@
       mouseAutoPauseArmed = false;
       lastTime = performance.now();
       panelEl.classList.remove("paused");
-      statusEl.textContent = "Returning to link directory…";
+      statusEl.textContent = "Returning to link hub…";
       hintEl.textContent = "Tap anywhere or press any key to pause again";
     }
 
@@ -975,7 +937,7 @@
         countdownEl.textContent = Math.ceil(remainingMs / 1000);
 
         if (remainingMs <= 0) {
-          statusEl.textContent = "Opening link directory…";
+          statusEl.textContent = "Opening link hub…";
           window.location.replace(TARGET_URL);
           return;
         }

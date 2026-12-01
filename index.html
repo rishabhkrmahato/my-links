@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#000000" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>drrkm.pages.dev · Personal URL Router</title>
+  <title>Dr. Rishabh Kumar Mahato · drrkm.pages.dev</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" href="/favicon.ico" />
   <style>
@@ -26,6 +26,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       min-height: 100dvh;
@@ -33,7 +34,7 @@
       color: var(--text);
       font-family: var(--sans);
       line-height: 1.5;
-      padding: 24px 16px 56px;
+      padding: 26px 16px 52px;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
@@ -60,32 +61,38 @@
       margin: 0 auto;
     }
 
-    /* Header */
-    .topbar {
+    /* Identity Strip */
+    .identity {
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 22px;
+      gap: 14px;
+      margin-bottom: 20px;
       flex-wrap: wrap;
     }
 
-    .brand {
+    .id-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .domain-row {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       font-family: var(--mono);
-      font-size: 0.94rem;
-      font-weight: 700;
-      letter-spacing: 0.01em;
+      font-size: 0.78rem;
+      color: var(--cyan);
+      letter-spacing: 0.02em;
     }
 
     .brand-dot {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: var(--cyan);
-      box-shadow: 0 0 12px var(--cyan);
+      box-shadow: 0 0 11px var(--cyan);
       animation: pulse 2.4s ease-in-out infinite;
     }
 
@@ -94,63 +101,173 @@
       50% { opacity: 0.5; transform: scale(0.84); }
     }
 
+    h1 {
+      font-size: clamp(1.5rem, 3.8vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      background: linear-gradient(135deg, #ffffff 42%, var(--cyan) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .id-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .id-sub .handle {
+      font-family: var(--mono);
+      color: var(--text);
+      font-size: 0.82rem;
+    }
+
     .status-pill {
       font-family: var(--mono);
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 600;
       color: var(--muted);
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border);
       padding: 5px 11px;
       border-radius: 999px;
+      align-self: flex-start;
     }
 
-    /* Command Bar Hero */
-    .router-card {
+    /* Featured Spotlight Cards (/web & /gh) */
+    .spotlight-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .spotlight-card {
       position: relative;
-      background: linear-gradient(180deg, rgba(16, 18, 28, 0.95), rgba(7, 8, 12, 0.98));
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 24px;
-      margin-bottom: 26px;
-      box-shadow:
-        0 0 0 1px rgba(34, 211, 238, 0.05),
-        0 20px 70px rgba(0, 0, 0, 0.9),
-        0 0 50px -24px rgba(34, 211, 238, 0.25);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 18px 15px;
+      border-radius: 18px;
+      background: linear-gradient(160deg, rgba(16, 22, 34, 0.96), rgba(7, 9, 14, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.12);
       overflow: hidden;
+      transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .router-card::before {
+    .spotlight-card.primary-spot {
+      border-color: rgba(34, 211, 238, 0.36);
+      background: linear-gradient(150deg, rgba(14, 28, 38, 0.95), rgba(7, 9, 14, 0.98));
+      box-shadow: 0 14px 44px -22px rgba(34, 211, 238, 0.45);
+    }
+
+    .spotlight-card::before {
       content: "";
       position: absolute;
       top: 0;
       left: 14%;
       right: 14%;
       height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+      opacity: 0.7;
+    }
+
+    .spotlight-card.primary-spot::before {
       background: linear-gradient(90deg, transparent, var(--cyan), var(--blue), transparent);
-      opacity: 0.9;
+      opacity: 0.95;
     }
 
-    h1 {
-      font-size: clamp(1.45rem, 3.6vw, 1.9rem);
+    .spotlight-card:hover {
+      border-color: rgba(34, 211, 238, 0.65);
+      transform: translateY(-2px);
+      box-shadow: 0 18px 46px -20px rgba(34, 211, 238, 0.4);
+    }
+
+    .spot-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .spot-kicker {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--cyan);
+    }
+
+    .spot-arrow {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      color: var(--dim);
+      transition: color 0.15s ease, transform 0.15s ease;
+    }
+
+    .spotlight-card:hover .spot-arrow {
+      color: var(--cyan);
+      transform: translate(2px, -2px);
+    }
+
+    .spot-title {
+      display: inline-block;
+      font-size: 1.12rem;
       font-weight: 800;
-      letter-spacing: -0.03em;
-      margin-bottom: 6px;
-      background: linear-gradient(135deg, #ffffff 40%, var(--cyan) 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+      margin-bottom: 3px;
     }
 
-    .lead {
-      font-size: 0.9rem;
+    .spot-title::after,
+    .alias-primary::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    .spot-dest {
+      font-family: var(--mono);
+      font-size: 0.78rem;
       color: var(--muted);
-      margin-bottom: 18px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .spot-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .spot-path {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+
+    /* Slimmer Command Bar */
+    .router-card {
+      background: linear-gradient(180deg, rgba(14, 17, 26, 0.94), rgba(7, 8, 12, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 15px 16px 13px;
+      margin-bottom: 26px;
+      box-shadow: 0 16px 50px rgba(0, 0, 0, 0.85);
     }
 
     .cmd-form {
       display: flex;
-      gap: 10px;
+      gap: 9px;
       align-items: stretch;
     }
 
@@ -160,8 +277,8 @@
       align-items: center;
       background: #040508;
       border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 14px;
-      padding: 4px 10px 4px 14px;
+      border-radius: 12px;
+      padding: 3px 9px 3px 13px;
       gap: 2px;
       min-width: 0;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -174,7 +291,7 @@
 
     .cmd-host {
       font-family: var(--mono);
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       color: var(--dim);
       flex-shrink: 0;
       user-select: none;
@@ -187,10 +304,10 @@
       border: none;
       outline: none;
       font-family: var(--mono);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 600;
       color: #ffffff;
-      padding: 10px 4px;
+      padding: 9px 4px;
       caret-color: var(--cyan);
     }
 
@@ -212,27 +329,29 @@
     }
 
     .btn {
+      position: relative;
+      z-index: 2;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      border-radius: 12px;
-      font-size: 0.86rem;
+      border-radius: 11px;
+      font-size: 0.85rem;
       font-weight: 700;
       border: 1px solid transparent;
       cursor: pointer;
       text-decoration: none;
-      transition: transform 0.12s ease, filter 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.12s ease, filter 0.15s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
       white-space: nowrap;
     }
 
     .btn:active { transform: scale(0.97); }
 
     .btn-primary {
-      padding: 0 20px;
+      padding: 0 18px;
       background: linear-gradient(135deg, var(--cyan), var(--blue));
       color: #020617;
-      box-shadow: 0 8px 24px -8px rgba(34, 211, 238, 0.55);
+      box-shadow: 0 8px 22px -8px rgba(34, 211, 238, 0.55);
     }
 
     .btn-primary:hover { filter: brightness(1.07); }
@@ -245,26 +364,26 @@
 
     .btn-ghost:hover {
       background: rgba(255, 255, 255, 0.1);
-      border-color: rgba(34, 211, 238, 0.4);
+      border-color: rgba(34, 211, 238, 0.45);
       color: var(--text);
     }
 
     .btn-mini {
       padding: 5px 9px;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       border-radius: 8px;
       font-family: var(--mono);
       font-weight: 600;
     }
 
     .cmd-hint {
-      margin-top: 10px;
+      margin-top: 9px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      font-size: 0.77rem;
+      font-size: 0.75rem;
       color: var(--dim);
       font-family: var(--mono);
     }
@@ -283,13 +402,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 11px;
+      margin-bottom: 10px;
       padding: 0 2px;
     }
 
     .section-title {
       font-family: var(--mono);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.09em;
@@ -310,6 +429,7 @@
     }
 
     .route-card {
+      position: relative;
       background: linear-gradient(180deg, rgba(14, 17, 26, 0.9), rgba(8, 9, 14, 0.96));
       border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: 15px;
@@ -322,8 +442,9 @@
     }
 
     .route-card:hover {
-      border-color: rgba(34, 211, 238, 0.36);
+      border-color: rgba(34, 211, 238, 0.42);
       transform: translateY(-1px);
+      background: linear-gradient(180deg, rgba(17, 22, 34, 0.94), rgba(9, 11, 17, 0.98));
     }
 
     .route-top {
@@ -331,6 +452,7 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 8px;
+      margin-bottom: 2px;
     }
 
     .alias-group {
@@ -350,13 +472,15 @@
       word-break: break-all;
     }
 
-    .alias-primary:hover {
+    .route-card:hover .alias-primary {
       color: var(--cyan);
     }
 
     .alias-alt {
+      position: relative;
+      z-index: 2;
       font-family: var(--mono);
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 600;
       color: var(--cyan);
       background: rgba(34, 211, 238, 0.1);
@@ -364,10 +488,12 @@
       padding: 2px 7px;
       border-radius: 7px;
       text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease;
     }
 
     .alias-alt:hover {
-      background: rgba(34, 211, 238, 0.2);
+      background: rgba(34, 211, 238, 0.24);
+      color: #ffffff;
     }
 
     .route-dest {
@@ -392,14 +518,16 @@
       flex-wrap: wrap;
     }
 
-    .tag-type {
+    .card-arrow {
       font-family: var(--mono);
-      font-size: 0.68rem;
+      font-size: 0.78rem;
       color: var(--dim);
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      padding: 2px 6px;
-      border-radius: 6px;
+      transition: color 0.15s ease, transform 0.15s ease;
+    }
+
+    .route-card:hover .card-arrow {
+      color: var(--cyan);
+      transform: translate(2px, -1px);
     }
 
     /* Dynamic Launcher Cards */
@@ -483,7 +611,7 @@
 
     .empty-state {
       text-align: center;
-      padding: 34px 16px;
+      padding: 32px 16px;
       background: rgba(255, 255, 255, 0.02);
       border: 1px dashed rgba(255, 255, 255, 0.12);
       border-radius: 16px;
@@ -525,13 +653,41 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .modal-title {
       font-family: var(--mono);
       font-size: 0.86rem;
       font-weight: 700;
+      color: var(--cyan);
+    }
+
+    .qr-switcher {
+      display: none;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .qr-switcher.visible { display: flex; }
+
+    .qr-tab {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .qr-tab.active {
+      background: rgba(34, 211, 238, 0.16);
+      border-color: rgba(34, 211, 238, 0.55);
       color: var(--cyan);
     }
 
@@ -600,55 +756,94 @@
       transform: translateX(-50%) translateY(0);
     }
 
+    /* Footer */
     footer {
-      margin-top: 32px;
+      margin-top: 34px;
       padding-top: 16px;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
       font-family: var(--mono);
       font-size: 0.74rem;
       color: var(--dim);
     }
 
-    footer a {
-      color: var(--muted);
-      text-decoration: none;
+    .footer-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
     }
 
-    footer a:hover { color: var(--cyan); }
+    .source-link {
+      font-size: 0.71rem;
+      color: var(--dim);
+      text-decoration: none;
+      border-bottom: 1px dotted rgba(148, 163, 184, 0.55);
+      padding-bottom: 1px;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
 
-    @media (max-width: 560px) {
-      .router-card { padding: 18px 16px; }
+    .source-link:hover {
+      color: var(--cyan);
+      border-bottom-color: var(--cyan);
+    }
+
+    .top-btn {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 8px;
+      padding: 5px 10px;
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .top-btn:hover {
+      color: var(--cyan);
+      border-color: rgba(34, 211, 238, 0.45);
+      background: rgba(34, 211, 238, 0.08);
+    }
+
+    @media (max-width: 600px) {
+      .spotlight-grid { grid-template-columns: 1fr; }
       .cmd-form { flex-direction: column; }
-      .btn-primary { padding: 12px 16px; }
+      .btn-primary { padding: 11px 16px; }
       .kbd { display: none; }
     }
 
     @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
       .brand-dot { animation: none; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="topbar">
-      <div class="brand">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>drrkm.pages.dev</span>
+  <div class="wrap" id="top">
+    <header class="identity">
+      <div class="id-left">
+        <div class="domain-row">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>drrkm.pages.dev</span>
+        </div>
+        <h1>Dr. Rishabh Kumar Mahato</h1>
+        <p class="id-sub">
+          <span class="handle">@rishabhkrm</span> · Geek x Dr. — Personal link hub &amp; URL router.
+        </p>
       </div>
-      <span class="status-pill" id="routeBadge">Personal URL Router</span>
+      <span class="status-pill" id="routeBadge">URL Router</span>
     </header>
 
-    <section class="router-card">
-      <h1>Route directly or browse public links.</h1>
-      <p class="lead">
-        Type any public or private alias and press Enter to jump straight there, or filter the directory below.
-      </p>
+    <!-- Featured Primary Destinations -->
+    <section class="spotlight-grid" id="spotlightGrid" aria-label="Primary destinations"></section>
 
+    <!-- Slim Command Bar -->
+    <section class="router-card">
       <form class="cmd-form" id="cmdForm" autocomplete="off" spellcheck="false">
         <div class="cmd-bar">
           <span class="cmd-host">drrkm.pages.dev/</span>
@@ -656,7 +851,7 @@
             type="text"
             class="cmd-input"
             id="cmdInput"
-            placeholder="type alias or search (e.g. upi, gh, yt)..."
+            placeholder="type alias or search (e.g. upi, yt, mail)..."
             aria-label="Enter short link route or filter directory"
             autocapitalize="off"
             autocorrect="off"
@@ -665,10 +860,9 @@
         </div>
         <button type="submit" class="btn btn-primary" id="goBtn">Open →</button>
       </form>
-
       <div class="cmd-hint">
-        <span id="hintLeft">Press <strong>/</strong> to focus · <strong>Enter</strong> jumps directly to typed route</span>
-        <span id="hintRight">100% static · offline QR</span>
+        <span id="hintLeft">Press <strong>/</strong> to jump in · <strong>Enter</strong> opens any public or unlisted alias</span>
+        <span>zero tracking · offline QR</span>
       </div>
     </section>
 
@@ -676,23 +870,27 @@
 
     <noscript>
       <div class="empty-state">
-        JavaScript is required to load the interactive route directory. Visit <code>/me</code>, <code>/web</code>, <code>/gh</code>, or <code>/upi</code> directly.
+        JavaScript is required to load the interactive directory. Visit <code>/web</code>, <code>/gh</code>, <code>/me</code>, or <code>/upi</code> directly.
       </div>
     </noscript>
 
     <footer>
-      <span>drrkm.pages.dev · zero tracking</span>
-      <span><a href="/web">/web</a> · <a href="/gh">/gh</a> · <a href="/me">/me</a> · <a href="/mail">/mail</a></span>
+      <span>Dr. Rishabh Kumar Mahato · drrkm.pages.dev</span>
+      <div class="footer-right">
+        <a class="source-link" href="/gh/my-links" title="View repository source on GitHub">source</a>
+        <button class="top-btn" id="topBtn" type="button">↑ Top</button>
+      </div>
     </footer>
   </div>
 
-  <!-- Offline QR Modal -->
+  <!-- Offline QR Modal with Multi-Alias Switcher -->
   <div class="modal-backdrop" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
     <div class="modal">
       <div class="modal-head">
         <span class="modal-title" id="qrTitle">QR Code</span>
         <button class="btn btn-ghost btn-mini" id="qrCloseBtn" type="button">Close</button>
       </div>
+      <div class="qr-switcher" id="qrSwitcher"></div>
       <div class="qr-frame">
         <canvas id="qrCanvas" width="224" height="224"></canvas>
       </div>
@@ -710,15 +908,23 @@
     const BASE_URL = "https://drrkm.pages.dev";
     const isLocalFile = window.location.protocol === "file:";
 
+    const SPOTLIGHT_META = {
+      "/web": { kicker: "Primary Website", title: "Personal Website", primary: true },
+      "/gh":  { kicker: "Code & Projects",  title: "GitHub Profile",   primary: false },
+    };
+
     const cmdForm = document.getElementById("cmdForm");
     const cmdInput = document.getElementById("cmdInput");
     const hintLeft = document.getElementById("hintLeft");
     const routeBadge = document.getElementById("routeBadge");
+    const spotlightGrid = document.getElementById("spotlightGrid");
     const directoryEl = document.getElementById("directory");
     const toastEl = document.getElementById("toast");
+    const topBtn = document.getElementById("topBtn");
 
     const qrModal = document.getElementById("qrModal");
     const qrTitle = document.getElementById("qrTitle");
+    const qrSwitcher = document.getElementById("qrSwitcher");
     const qrCanvas = document.getElementById("qrCanvas");
     const qrUrlEl = document.getElementById("qrUrl");
     const qrCloseBtn = document.getElementById("qrCloseBtn");
@@ -726,9 +932,14 @@
     const qrDownloadBtn = document.getElementById("qrDownloadBtn");
 
     let sections = [];
+    let spotlightItems = [];
     let activeQrUrl = "";
     let activeQrSlug = "link";
     let toastTimer = null;
+
+    topBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
 
     function showToast(msg) {
       toastEl.textContent = msg;
@@ -831,7 +1042,7 @@
       }
 
       function formatBits(mask) {
-        const data = mask; // EC Level M = 00
+        const data = mask;
         let rem = data;
         for (let i = 0; i < 10; i++) rem = (rem << 1) ^ (((rem >> 9) & 1) * 0x537);
         return ((data << 10) | rem) ^ 0x5412;
@@ -1065,14 +1276,32 @@
       return { drawToCanvas };
     })();
 
-    function openQr(url, label) {
-      activeQrUrl = url;
-      activeQrSlug = (label || "link").replace(/[^a-z0-9_-]/gi, "-").replace(/^-+|-+$/g, "") || "link";
-      qrTitle.textContent = label || "QR Code";
-      qrUrlEl.textContent = url;
-      qrUrlEl.href = url;
+    function setQrTarget(path) {
+      const cleanPath = path.startsWith("/") ? path : "/" + path;
+      activeQrUrl = BASE_URL + cleanPath;
+      activeQrSlug = cleanPath.replace(/[^a-z0-9_-]/gi, "-").replace(/^-+|-+$/g, "") || "link";
+      qrTitle.textContent = cleanPath;
+      qrUrlEl.textContent = activeQrUrl;
+      qrUrlEl.href = activeQrUrl;
+      QR.drawToCanvas(qrCanvas, activeQrUrl);
+    }
+
+    function openQr(paths) {
+      const list = Array.isArray(paths) ? paths : [paths];
+      if (!list.length) return;
+
+      if (list.length > 1) {
+        qrSwitcher.innerHTML = list
+          .map((p, i) => `<button type="button" class="qr-tab ${i === 0 ? "active" : ""}" data-qr-pick="${escapeHtml(p)}">${escapeHtml(p)}</button>`)
+          .join("");
+        qrSwitcher.classList.add("visible");
+      } else {
+        qrSwitcher.innerHTML = "";
+        qrSwitcher.classList.remove("visible");
+      }
+
       try {
-        QR.drawToCanvas(qrCanvas, url);
+        setQrTarget(list[0]);
         qrModal.classList.add("open");
       } catch (e) {
         showToast(e.message || "Could not generate QR");
@@ -1082,6 +1311,18 @@
     function closeQr() {
       qrModal.classList.remove("open");
     }
+
+    qrSwitcher.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-qr-pick]");
+      if (!btn) return;
+      qrSwitcher.querySelectorAll(".qr-tab").forEach((el) => el.classList.remove("active"));
+      btn.classList.add("active");
+      try {
+        setQrTarget(btn.dataset.qrPick);
+      } catch (err) {
+        showToast(err.message || "Could not generate QR");
+      }
+    });
 
     qrCloseBtn.addEventListener("click", closeQr);
     qrModal.addEventListener("click", (e) => { if (e.target === qrModal) closeQr(); });
@@ -1093,11 +1334,58 @@
       a.click();
     });
 
-    // === Directory Renderer ===
+    // === Render Spotlight & Directory ===
+    function renderSpotlight(filter = "") {
+      const q = filter.trim().toLowerCase().replace(/^\/+/, "");
+      const visible = spotlightItems.filter((it) => {
+        if (!q) return true;
+        return (
+          it.paths.some((p) => p.toLowerCase().includes(q)) ||
+          it.target.toLowerCase().includes(q) ||
+          it.meta.title.toLowerCase().includes(q) ||
+          it.meta.kicker.toLowerCase().includes(q)
+        );
+      });
+
+      if (!visible.length) {
+        spotlightGrid.style.display = "none";
+        return 0;
+      }
+
+      spotlightGrid.style.display = "grid";
+      spotlightGrid.innerHTML = visible.map((it) => {
+        const primary = it.paths[0];
+        const fullPrimary = BASE_URL + primary;
+        const href = isLocalFile ? fullPrimary : primary;
+        return `
+          <article class="spotlight-card ${it.meta.primary ? "primary-spot" : ""}">
+            <div>
+              <div class="spot-top">
+                <span class="spot-kicker">${escapeHtml(it.meta.kicker)}</span>
+                <span class="spot-arrow" aria-hidden="true">↗</span>
+              </div>
+              <a class="spot-title" href="${escapeHtml(href)}">${escapeHtml(it.meta.title)}</a>
+              <div class="spot-dest" title="${escapeHtml(it.target)}">${escapeHtml(cleanDisplayTarget(it.target))}</div>
+            </div>
+            <div class="spot-foot">
+              <span class="spot-path">${escapeHtml(primary)}</span>
+              <div class="route-btns">
+                <button class="btn btn-ghost btn-mini" type="button" data-copy="${escapeHtml(fullPrimary)}">Copy</button>
+                <button class="btn btn-ghost btn-mini" type="button" data-qr-paths="${escapeHtml(JSON.stringify(it.paths))}">QR</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      return visible.length;
+    }
+
     function renderDirectory(filter = "") {
       const q = filter.trim().toLowerCase().replace(/^\/+/, "");
+      const spotMatched = renderSpotlight(q);
       const html = [];
-      let totalMatched = 0;
+      let totalMatched = spotMatched;
 
       for (const sec of sections) {
         const isDynSection = sec.items.every((it) => it.dynamic);
@@ -1148,7 +1436,9 @@
           continue;
         }
 
+        // Skip spotlight items (/web, /gh) so they don't duplicate right below
         const matched = sec.items.filter((it) => {
+          if (it.paths.some((p) => SPOTLIGHT_META[p])) return false;
           if (!q) return true;
           return (
             it.paths.some((p) => p.toLowerCase().includes(q)) ||
@@ -1177,17 +1467,16 @@
                       <div class="route-top">
                         <div class="alias-group">
                           <a class="alias-primary" href="${escapeHtml(isLocalFile ? fullPrimary : primary)}">${escapeHtml(primary)}</a>
-                          ${alts.map((alt) => `<a class="alias-alt" href="${escapeHtml(isLocalFile ? BASE_URL + alt : alt)}" title="Alias for ${escapeHtml(primary)}">${escapeHtml(alt)}</a>`).join("")}
+                          ${alts.map((alt) => `<a class="alias-alt" href="${escapeHtml(isLocalFile ? BASE_URL + alt : alt)}" title="Also opens via ${escapeHtml(alt)}">${escapeHtml(alt)}</a>`).join("")}
                         </div>
-                        <span class="tag-type">${it.isStaticPage ? "page" : "302"}</span>
+                        <span class="card-arrow" aria-hidden="true">↗</span>
                       </div>
                       <div class="route-dest" title="${escapeHtml(it.target)}">${escapeHtml(destLabel)}</div>
                     </div>
                     <div class="route-actions">
                       <div class="route-btns">
                         <button class="btn btn-ghost btn-mini" type="button" data-copy="${escapeHtml(fullPrimary)}">Copy</button>
-                        ${alts.map((alt) => `<button class="btn btn-ghost btn-mini" type="button" data-copy="${escapeHtml(BASE_URL + alt)}">Copy ${escapeHtml(alt)}</button>`).join("")}
-                        <button class="btn btn-ghost btn-mini" type="button" data-qr="${escapeHtml(fullPrimary)}" data-qr-label="${escapeHtml(primary)}">QR</button>
+                        <button class="btn btn-ghost btn-mini" type="button" data-qr-paths="${escapeHtml(JSON.stringify(it.paths))}">QR</button>
                       </div>
                     </div>
                   </article>
@@ -1215,7 +1504,7 @@
       const val = normalizeRoute(cmdInput.value);
       hintLeft.innerHTML = val
         ? `Press <strong>Enter</strong> to open <strong>/${escapeHtml(val)}</strong> directly`
-        : `Press <strong>/</strong> to focus · <strong>Enter</strong> jumps directly to typed route`;
+        : `Press <strong>/</strong> to jump in · <strong>Enter</strong> opens any public or unlisted alias`;
       renderDirectory(val);
     });
 
@@ -1249,16 +1538,20 @@
       }
     });
 
-    // Delegated clicks & dynamic launcher forms
-    directoryEl.addEventListener("click", (e) => {
+    // Delegated Copy / QR handlers across both spotlightGrid & directoryEl
+    function handleCardActionClick(e) {
       const copyBtn = e.target.closest("button[data-copy]");
       if (copyBtn) {
+        e.stopPropagation();
         copyText(copyBtn.dataset.copy);
         return;
       }
-      const qrBtn = e.target.closest("button[data-qr]");
+      const qrBtn = e.target.closest("button[data-qr-paths]");
       if (qrBtn) {
-        openQr(qrBtn.dataset.qr, qrBtn.dataset.qrLabel);
+        e.stopPropagation();
+        try {
+          openQr(JSON.parse(qrBtn.dataset.qrPaths));
+        } catch {}
         return;
       }
       const dynBtn = e.target.closest("button[data-dyn-action]");
@@ -1272,11 +1565,14 @@
           showToast("Type a path after " + prefix);
           return;
         }
-        const full = BASE_URL + prefix + seg;
-        if (dynBtn.dataset.dynAction === "copy") copyText(full);
-        if (dynBtn.dataset.dynAction === "qr") openQr(full, prefix + seg);
+        const path = prefix + seg;
+        if (dynBtn.dataset.dynAction === "copy") copyText(BASE_URL + path);
+        if (dynBtn.dataset.dynAction === "qr") openQr([path]);
       }
-    });
+    }
+
+    spotlightGrid.addEventListener("click", handleCardActionClick);
+    directoryEl.addEventListener("click", handleCardActionClick);
 
     directoryEl.addEventListener("submit", (e) => {
       const form = e.target.closest(".dyn-form");
@@ -1300,6 +1596,20 @@
         if (!res.ok) throw new Error("Failed to load routes");
         const data = await res.json();
         sections = Array.isArray(data.sections) ? data.sections : [];
+
+        // Extract /web first, then /gh into Spotlight cards
+        const foundSpot = {};
+        for (const sec of sections) {
+          for (const it of sec.items) {
+            for (const p of it.paths) {
+              if (SPOTLIGHT_META[p]) {
+                foundSpot[p] = { ...it, meta: SPOTLIGHT_META[p] };
+              }
+            }
+          }
+        }
+        spotlightItems = ["/web", "/gh"].map((k) => foundSpot[k]).filter(Boolean);
+
         if (data.count) {
           routeBadge.textContent = `${data.count} public routes`;
         }

@@ -1,11 +1,23 @@
-# my-links (`drrkm.pages.dev`)
+# my-links · `drrkm.pages.dev`
 
-Personal custom URL redirect hub powered by **Cloudflare Pages** — zero ads, zero tracking, full link ownership.
+Personal custom URL router and redirect hub for **Dr. Rishabh Kumar Mahato** (`@rishabhkrm`), built on **Cloudflare Pages** — zero ads, zero tracking, full link ownership.
 
-* **Permanent Links (`_redirects`):** 100% static redirects with unlimited clicks and full Git history.
-* **Quick Private Links (Workers KV):** Instant (`< 1s`), unlisted root-level short links managed via the password-protected **Link Maker PWA** (`/maker`), requiring zero deploys.
+---
+
+## How It Works
+
+This hub uses a **two-tier architecture** so permanent links stay 100% static while ad-hoc links go live in under a second:
+
+| Tier | Where It Lives | Speed & Deploy | Limits |
+| :--- | :--- | :--- | :--- |
+| **Permanent Public Links** | `_redirects` (Git) | Requires `[deploy]` commit (~30s) | Unlimited clicks · 0 Worker quota · up to 2,100 rules |
+| **Quick Private Links** | Cloudflare Workers KV | Instant (`< 1s`) via `/maker` PWA · **0 deploys** | 100k reads/day · 1k writes/day · unlisted from GitHub |
+
+---
 
 ## Permanent Links
+
+> Auto-synced from [`_redirects`](./_redirects) by GitHub Actions on every push to `main`.
 
 <!-- LINKS:START -->
 
@@ -68,29 +80,64 @@ Personal custom URL redirect hub powered by **Cloudflare Pages** — zero ads, z
 
 <!-- LINKS:END -->
 
-## Repository Layout
+---
+
+## Repository Map
 
 ```text
-.
-├── _redirects                    # Permanent shortlink rules (302 redirects)
+my-links/
+├── _redirects                    # Source of truth for permanent public links (302)
 ├── _routes.json                  # Auto-generated — keeps permanent links 100% static
-├── routes.json                   # Auto-generated public route manifest for index & 404
-├── _headers                      # Blocks search indexing (X-Robots-Tag)
-├── robots.txt                    # Blocks web crawlers
-├── index.html                    # Command-bar router, auto-synced directory & offline QR
-├── 404.html                      # Fuzzy-matching & auto-pause fallback page
-├── mail/                         # Direct email helper route (/mail)
+├── routes.json                   # Auto-generated public directory data (for index & 404)
+├── _headers                      # Sends X-Robots-Tag: noindex, nofollow globally
+├── robots.txt                    # Blocks search engine crawling
+├── index.html                    # Personal link hub, spotlight cards, command bar & offline QR
+├── 404.html                      # Auto-pausing fallback with typo rescue & autocomplete
+├── mail/                         # Direct mailto: helper route (/mail)
 ├── maker/                        # Password-protected Link Maker PWA (/maker)
 ├── functions/
-│   ├── [[path]].js               # Root KV redirect resolver + 404 fallback
-│   └── _api/links.js             # Authenticated KV API for Link Maker
-├── scripts/sync_repo.py          # Syncs README.md, _routes.json & routes.json
+│   ├── [[path]].js               # Root KV resolver for unlisted quick links
+│   └── _api/links.js             # Authenticated KV API powering the Link Maker PWA
+├── scripts/
+│   └── sync_repo.py              # Regenerates README.md, _routes.json & routes.json
 └── .github/workflows/
-    └── sync-and-deploy.yml       # Auto-syncs on every push; deploys on [deploy]
+    └── sync-and-deploy.yml       # Auto-syncs on push; deploys only on [deploy]
 ```
 
-## Workflow
+---
 
-* **Normal commits to `main`:** GitHub Actions automatically updates `README.md`, `_routes.json`, and `routes.json` — **0 Cloudflare deploys used**.
-* **Publish permanent changes live:** Include `[deploy]` in your commit summary (e.g., `[deploy] add /notes`) or run **Sync README & Conditional Deploy** manually from the GitHub **Actions** tab.
-* **Create instant quick links:** Open `https://drrkm.pages.dev/maker` (or share any URL directly to the installed PWA on Android).
+## Maintenance Guide (Future-Me Cheat Sheet)
+
+A quick public-safe reference so this repo still makes instant sense months from now.
+
+### 1. Committing vs. Deploying
+* Hosted on **Cloudflare Pages** under project **`drrkm`** (`drrkm.pages.dev`).
+* **Automatic Git deployments are intentionally turned OFF** in Cloudflare so routine edits never burn the 500 builds/month quota.
+* **Normal commit to `main`:** GitHub Actions runs `scripts/sync_repo.py` to refresh `README.md`, `_routes.json`, and `routes.json` — **0 Cloudflare builds triggered**.
+* **Publish changes live:** Include **`[deploy]`** anywhere in the commit summary (e.g., `[deploy] add /notes`), or trigger **Sync README & Conditional Deploy** manually from the GitHub **Actions** tab.
+* **PC workflow habit:** Always run **`git pull`** (or click **Pull** in GitHub Desktop) before editing locally, because GitHub Actions commits synced files back to `main`.
+
+### 2. Adding New Links
+* **Permanent / public link:** Add a lowercase `302` rule above the `DYNAMIC RULES` banner in [`_redirects`](./_redirects). Grouping multiple aliases to the same destination URL automatically merges them into one clean row in this README and one card on the home page.
+* **Quick / private / temporary link:** Open the installed **DRRKM Links** PWA (at `/maker`) or share any URL straight to it from Android — saves to KV instantly with optional expiry and zero deploys.
+
+### 3. Dashboard Bindings & Secrets Checklist
+If you ever migrate, debug, or rotate credentials, these are the exact names expected by the code *(no secret values are ever stored in this repo)*:
+
+* **Cloudflare Pages → `drrkm` → Settings → Bindings:**
+  * KV Namespace **`DRRKM_LINKS`** bound as variable name **`LINKS`**
+* **Cloudflare Pages → `drrkm` → Settings → Variables and Secrets:**
+  * Encrypted Secret **`ADMIN_TOKEN`** — unlocks `/maker` (update here if you ever forget or want to rotate your password)
+* **GitHub Repo → Settings → Secrets and variables → Actions:**
+  * Repository Secret **`CF_DEPLOY_HOOK`** — Cloudflare Pages deploy hook URL for branch `main`
+
+### 4. Quotas & Limits Worth Remembering
+* **`_routes.json` cap:** Cloudflare allows **100 total include/exclude rules**. Keep permanent links under ~90 so every permanent route bypasses Functions completely (extra rules still work via pass-through, just counting as Function requests).
+* **Workers & KV free tier:** **100,000** Function requests/day and **100,000** KV reads/day (resets daily at **00:00 UTC / 05:30 IST**). Permanent `_redirects` links never touch this quota.
+* **Privacy boundary:** `_redirects` and `routes.json` are public. Never place private or token-bearing URLs in `_redirects` — always use `/maker` (KV) for those.
+
+### 5. Refreshing PWA Icons or Cache on Android
+If you ever tweak files inside `maker/` (like icons or `manifest.webmanifest`):
+1. Bump `CACHE_NAME` in `maker/sw.js` (e.g., `drrkm-maker-v2` → `v3`).
+2. Push with `[deploy]` and wait ~1 minute for Cloudflare to finish.
+3. On Android, uninstall the old **DRRKM Links** icon, reload `/maker` in Chrome, and tap **Install App** again to pull fresh adaptive icons immediately.
