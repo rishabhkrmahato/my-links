@@ -9,8 +9,21 @@
   <link rel="manifest" href="/maker/manifest.webmanifest" />
   <link rel="icon" type="image/png" href="/maker/icon-192.png" />
   <link rel="apple-touch-icon" href="/maker/icon-192.png" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("drrkm_theme_v1");
+        var osLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+        var theme = saved === "light" || saved === "dark" ? saved : (osLight ? "light" : "dark");
+        document.documentElement.dataset.theme = theme;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", theme === "light" ? "#f8fafc" : "#000000");
+      } catch (e) {}
+    })();
+  </script>
   <style>
     :root {
+      color-scheme: dark;
       --bg: #000000;
       --surface: #0a0c12;
       --surface-hi: #111521;
@@ -521,6 +534,195 @@
     .lock-back:hover {
       color: var(--cyan);
     }
+    .theme-btn {
+      width: 30px;
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 0.16s ease, border-color 0.16s ease, background 0.16s ease, transform 0.12s ease;
+    }
+
+    .theme-btn:hover {
+      color: var(--cyan);
+      border-color: var(--border-hi);
+      background: rgba(34, 211, 238, 0.09);
+    }
+
+    .theme-btn:active { transform: scale(0.94); }
+    .theme-btn .icon-moon { display: none; }
+    html[data-theme="light"] .theme-btn .icon-sun { display: none; }
+    html[data-theme="light"] .theme-btn .icon-moon { display: block; }
+
+    /* === Light Mode (Architectural Daylight — Synced with /) === */
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-hi: #f1f5f9;
+      --border: rgba(15, 23, 42, 0.11);
+      --border-hi: rgba(8, 145, 178, 0.55);
+      --text: #0f172a;
+      --muted: #475569;
+      --dim: #64748b;
+      --cyan: #0891b2;
+      --blue: #2563eb;
+      --emerald: #059669;
+      --amber: #b45309;
+      --rose: #e11d48;
+    }
+
+    html[data-theme="light"] body::before {
+      background-image:
+        radial-gradient(circle at 50% -15%, rgba(8, 145, 178, 0.1), transparent 50%),
+        radial-gradient(circle at 88% 12%, rgba(37, 99, 235, 0.06), transparent 38%);
+    }
+
+    html[data-theme="light"] .brand-dot {
+      box-shadow: 0 0 9px rgba(8, 145, 178, 0.45);
+    }
+
+    html[data-theme="light"] .theme-btn {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.13);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+
+    html[data-theme="light"] .theme-btn:hover {
+      background: rgba(8, 145, 178, 0.08);
+    }
+
+    html[data-theme="light"] .card {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.1);
+      box-shadow: 0 12px 34px -18px rgba(15, 23, 42, 0.14);
+    }
+
+    html[data-theme="light"] .input-row,
+    html[data-theme="light"] select {
+      background: #f1f5f9;
+      border-color: rgba(15, 23, 42, 0.13);
+    }
+
+    html[data-theme="light"] .input-row:focus-within,
+    html[data-theme="light"] select:focus {
+      background: #ffffff;
+      border-color: var(--border-hi);
+      box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.14);
+    }
+
+    html[data-theme="light"] select option {
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    html[data-theme="light"] .btn-primary {
+      color: #ffffff;
+      box-shadow: 0 8px 20px -8px rgba(37, 99, 235, 0.45);
+    }
+
+    html[data-theme="light"] .btn-ghost {
+      background: #f8fafc;
+      border-color: rgba(15, 23, 42, 0.13);
+      color: #1e293b;
+    }
+
+    html[data-theme="light"] .btn-ghost:hover:not(:disabled) {
+      background: #e0f2fe;
+      border-color: rgba(8, 145, 178, 0.45);
+      color: #0e7490;
+    }
+
+    html[data-theme="light"] .btn-danger {
+      background: rgba(225, 29, 72, 0.08);
+      border-color: rgba(225, 29, 72, 0.28);
+      color: #be123c;
+    }
+
+    html[data-theme="light"] .btn-danger:hover:not(:disabled) {
+      background: rgba(225, 29, 72, 0.15);
+    }
+
+    html[data-theme="light"] .banner.warn {
+      background: #fffbeb;
+      border-color: rgba(217, 119, 6, 0.35);
+      color: #92400e;
+    }
+
+    html[data-theme="light"] .banner.err {
+      background: #fff1f2;
+      border-color: rgba(225, 29, 72, 0.32);
+      color: #9f1239;
+    }
+
+    html[data-theme="light"] .banner.ok {
+      background: #ecfdf5;
+      border-color: rgba(5, 150, 105, 0.35);
+      color: #065f46;
+    }
+
+    html[data-theme="light"] .result-box {
+      background: #ecfdf5;
+      border-color: rgba(5, 150, 105, 0.35);
+    }
+
+    html[data-theme="light"] .result-url {
+      color: #047857;
+    }
+
+    html[data-theme="light"] .tab.active {
+      background: rgba(8, 145, 178, 0.11);
+      border-color: rgba(8, 145, 178, 0.35);
+      color: #0e7490;
+    }
+
+    html[data-theme="light"] .count-pill {
+      background: rgba(15, 23, 42, 0.07);
+    }
+
+    html[data-theme="light"] .item {
+      background: #f8fafc;
+      border-color: rgba(15, 23, 42, 0.1);
+    }
+
+    html[data-theme="light"] .item:hover {
+      background: #ffffff;
+      border-color: rgba(8, 145, 178, 0.42);
+    }
+
+    html[data-theme="light"] .pill {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.11);
+      color: var(--muted);
+    }
+
+    html[data-theme="light"] .pill-note {
+      background: #eff6ff;
+      border-color: rgba(37, 99, 235, 0.25);
+      color: #1d4ed8;
+    }
+
+    html[data-theme="light"] .pill-exp {
+      background: #fffbeb;
+      border-color: rgba(217, 119, 6, 0.32);
+      color: #b45309;
+    }
+
+    html[data-theme="light"] .toast {
+      background: #0f172a;
+      border-color: rgba(15, 23, 42, 0.2);
+      color: #f8fafc;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.25);
+    }
+
+    html[data-theme="light"] .lock-back {
+      border-top-color: rgba(15, 23, 42, 0.09);
+    }
   </style>
 </head>
 <body>
@@ -533,6 +735,15 @@
       <div class="header-actions">
         <button id="installBtn" class="btn btn-ghost btn-mini hidden" type="button">Install App</button>
         <button id="logoutBtn" class="btn btn-ghost btn-mini hidden" type="button">Lock</button>
+        <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle color theme" title="Switch theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
       </div>
     </header>
 
@@ -652,6 +863,70 @@
   <script>
     const BASE_URL = "https://drrkm.pages.dev";
     const TOKEN_KEY = "drrkm_maker_token_v1";
+
+    // === Theme Controller (respects OS theme, syncs across / and /maker) ===
+    const THEME_KEY = "drrkm_theme_v1";
+    const themeBtn = document.getElementById("themeBtn");
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    const osLightQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
+
+    function getOsTheme() {
+      return osLightQuery && osLightQuery.matches ? "light" : "dark";
+    }
+
+    function applyTheme(theme) {
+      const resolved = theme === "light" ? "light" : "dark";
+      document.documentElement.dataset.theme = resolved;
+      if (themeMeta) {
+        themeMeta.setAttribute("content", resolved === "light" ? "#f8fafc" : "#000000");
+      }
+      if (themeBtn) {
+        const nextLabel = resolved === "light" ? "Switch to dark mode" : "Switch to light mode";
+        themeBtn.setAttribute("aria-label", nextLabel);
+        themeBtn.setAttribute("title", nextLabel);
+      }
+    }
+
+    function resolveCurrentTheme() {
+      try {
+        const saved = localStorage.getItem(THEME_KEY);
+        if (saved === "light" || saved === "dark") return saved;
+      } catch {}
+      return getOsTheme();
+    }
+
+    applyTheme(resolveCurrentTheme());
+
+    if (themeBtn) {
+      themeBtn.addEventListener("click", () => {
+        const current = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+        const next = current === "light" ? "dark" : "light";
+        applyTheme(next);
+        try {
+          if (next === getOsTheme()) {
+            localStorage.removeItem(THEME_KEY);
+          } else {
+            localStorage.setItem(THEME_KEY, next);
+          }
+        } catch {}
+      });
+    }
+
+    if (osLightQuery) {
+      const onOsChange = () => {
+        try {
+          if (!localStorage.getItem(THEME_KEY)) applyTheme(getOsTheme());
+        } catch {
+          applyTheme(getOsTheme());
+        }
+      };
+      if (osLightQuery.addEventListener) osLightQuery.addEventListener("change", onOsChange);
+      else if (osLightQuery.addListener) osLightQuery.addListener(onOsChange);
+    }
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === THEME_KEY) applyTheme(resolveCurrentTheme());
+    });
 
     const $ = (id) => document.getElementById(id);
 
