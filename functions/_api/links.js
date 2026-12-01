@@ -13,6 +13,7 @@ const RESERVED_FIRST_SEGMENTS = new Set([
   "404.html",
   "index",
   "index.html",
+  "routes.json",
   "robots.txt",
   "favicon.ico",
   "favicon.svg",
@@ -28,7 +29,8 @@ function jsonResponse(data, status = 200) {
     status,
     headers: {
       "Content-Type": "application/json; charset=utf-8",
-      "Cache-Control": "no-store",
+      "Cache-Control": "no-store, no-cache, must-revalidate",
+      "Vary": "Authorization",
       "X-Robots-Tag": "noindex, nofollow",
     },
   });
@@ -107,6 +109,15 @@ function generateRandomAlias(length = 5) {
     out += alphabet[bytes[i] % alphabet.length];
   }
   return out;
+}
+
+function extractCreatedAt(raw) {
+  if (!raw || !raw.startsWith("{")) return null;
+  try {
+    return JSON.parse(raw).createdAt || null;
+  } catch {
+    return null;
+  }
 }
 
 async function listAllLinks(kv) {
@@ -201,6 +212,7 @@ export async function onRequestPost({ request, env }) {
   const cleanUrl = parsedUrl.toString();
 
   let alias = normalizeAlias(body.alias);
+  const previousAlias = normalizeAlias(body.previousAlias);
   const overwrite = Boolean(body.overwrite);
   const note = String(body.note || "").trim().slice(0, 140);
   const ttlSeconds = body.ttlSeconds ? Number(body.ttlSeconds) : 0;
@@ -225,22 +237,29 @@ export async function onRequestPost({ request, env }) {
     }
   }
 
+  const isRenaming = Boolean(previousAlias && previousAlias !== alias);
+  const canOverwriteTarget = overwrite && (!previousAlias || previousAlias === alias);
+
   let existingCreatedAt = null;
-  const existingRaw = await env.LINKS.get(alias);
-  if (existingRaw) {
-    if (!overwrite) {
+  const existingTargetRaw = await env.LINKS.get(alias);
+  if (existingTargetRaw) {
+    if (!canOverwriteTarget) {
       return jsonResponse(
-        { ok: false, error: `/${alias} already exists. Click Edit on the existing link or choose another alias.` },
+        {
+          ok: false,
+          error: isRenaming
+            ? `/${alias} already exists. Choose a different new alias.`
+            : `/${alias} already exists. Click Edit on the existing link or choose another alias.`,
+        },
         409
       );
     }
-    if (existingRaw.startsWith("{")) {
-      try {
-        existingCreatedAt = JSON.parse(existingRaw).createdAt || null;
-      } catch {
-        existingCreatedAt = null;
-      }
-    }
+    existingCreatedAt = extractCreatedAt(existingTargetRaw);
+  }
+
+  if (isRenaming) {
+    const prevRaw = await env.LINKS.get(previousAlias);
+    existingCreatedAt = extractCreatedAt(prevRaw) || existingCreatedAt;
   }
 
   const nowIso = new Date().toISOString();
@@ -274,9 +293,17 @@ export async function onRequestPost({ request, env }) {
   }
 
   try {
+    // Write the new/updated key first so data is never lost if put() fails
     await env.LINKS.put(alias, JSON.stringify(record), putOptions);
+
+    // If the alias was renamed during Edit, remove the old key
+    if (isRenaming) {
+      await env.LINKS.delete(previousAlias);
+    }
+
     return jsonResponse({
       ok: true,
+      renamedFrom: isRenaming ? previousAlias : null,
       link: {
         ...record,
         shortUrl: `${BASE_URL}/${alias}`,

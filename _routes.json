@@ -43,6 +43,7 @@
     "/dc",
     "/wa",
     "/upi",
-    "/pay"
+    "/pay",
+    "/_assets/favicon"
   ]
 }

@@ -44,6 +44,10 @@
 # --- Temp & Quick Shares ---
 # Use https://drrkm.pages.dev/maker for instant private KV links (no deploy needed)
 
+# --- Internal & Cross-Repo Assets (Excluded from Public Directory & README) ---
+# Cross-repo dependency -> rishabhkrmahato.github.io (update here if extension/path changes)
+/_assets/favicon https://rishabhkrmahato.github.io/assets/icons/favicon.png 302
+
 # ==========================================
 # DYNAMIC RULES & FALLBACK (KEEP AT BOTTOM!)
 # Add all new links ABOVE this section.

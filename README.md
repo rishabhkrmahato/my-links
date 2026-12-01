@@ -17,7 +17,7 @@ This hub uses a **two-tier architecture** so permanent links stay 100% static wh
 
 ## Permanent Links
 
-> Auto-synced from [`_redirects`](./_redirects) by GitHub Actions on every push to `main`.
+> Auto-synced from [`_redirects`](./_redirects) by GitHub Actions on every push to `main`. Internal routes starting with `/_` (such as `/_assets/favicon`) are excluded automatically.
 
 <!-- LINKS:START -->
 
@@ -86,15 +86,15 @@ This hub uses a **two-tier architecture** so permanent links stay 100% static wh
 
 ```text
 my-links/
-├── _redirects                    # Source of truth for permanent public links (302)
-├── _routes.json                  # Auto-generated — keeps permanent links 100% static
+├── _redirects                    # Permanent public links (302) + internal /_assets/favicon
+├── _routes.json                  # Auto-generated — keeps permanent & internal routes 100% static
 ├── routes.json                   # Auto-generated public directory data (for index & 404)
 ├── _headers                      # Sends X-Robots-Tag: noindex, nofollow globally
 ├── robots.txt                    # Blocks search engine crawling
-├── index.html                    # Personal link hub, spotlight cards, command bar & offline QR
+├── index.html                    # Personal link hub, Emerald/Violet spotlights, router & offline QR
 ├── 404.html                      # Auto-pausing fallback with typo rescue & autocomplete
 ├── mail/                         # Direct mailto: helper route (/mail)
-├── maker/                        # Password-protected Link Maker PWA (/maker)
+├── maker/                        # Password-protected Link Maker PWA (/maker, self-contained icons)
 ├── functions/
 │   ├── [[path]].js               # Root KV resolver for unlisted quick links
 │   └── _api/links.js             # Authenticated KV API powering the Link Maker PWA
@@ -117,11 +117,19 @@ A quick public-safe reference so this repo still makes instant sense months from
 * **Publish changes live:** Include **`[deploy]`** anywhere in the commit summary (e.g., `[deploy] add /notes`), or trigger **Sync README & Conditional Deploy** manually from the GitHub **Actions** tab.
 * **PC workflow habit:** Always run **`git pull`** (or click **Pull** in GitHub Desktop) before editing locally, because GitHub Actions commits synced files back to `main`.
 
-### 2. Adding New Links
-* **Permanent / public link:** Add a lowercase `302` rule above the `DYNAMIC RULES` banner in [`_redirects`](./_redirects). Grouping multiple aliases to the same destination URL automatically merges them into one clean row in this README and one card on the home page.
-* **Quick / private / temporary link:** Open the installed **DRRKM Links** PWA (at `/maker`) or share any URL straight to it from Android — saves to KV instantly with optional expiry and zero deploys.
+### 2. Cross-Repo Dependencies
+* **Personal Brand Favicon (`/_assets/favicon`):** Public pages (`index.html`, `404.html`, and `mail/index.html`) load their tab icon through the internal redirect `/_assets/favicon` → `https://rishabhkrmahato.github.io/assets/icons/favicon.png` (single source of truth in the main website repo; automatically hidden from the public hub & README tables by its `/_` prefix while remaining 100% static in `_routes.json`).
+* **Keeping it synced:**
+  * Updating the icon image with the **same filename & extension** (`favicon.png`) in `rishabhkrmahato.github.io` propagates here automatically with **zero commits**.
+  * If you ever change the **extension or path** (e.g., `favicon.png` → `favicon.svg` or `.ico`), update the single `/_assets/favicon` line in [`_redirects`](./_redirects) and push with `[deploy]`.
+* **Local exception (`/maker`):** The Link Maker PWA intentionally keeps its own local cyan chain-link icons inside `maker/` (`icon-192.png`, `icon-512.png`, `icon-maskable-*.png`) so the installed Android app stays visually distinct and self-contained offline.
 
-### 3. Dashboard Bindings & Secrets Checklist
+### 3. Adding New Links
+* **Permanent / public link:** Add a lowercase `302` rule above the `Internal & Cross-Repo Assets` / `DYNAMIC RULES` blocks in [`_redirects`](./_redirects). Grouping multiple aliases to the same destination URL automatically merges them into one clean row in this README and one card on the home page (with an alias switcher inside the QR modal).
+* **Internal non-public redirect:** Prefix with `/_` (e.g., `/_assets/...`) — `sync_repo.py` keeps it static in `_routes.json` while omitting it from `README.md` and `routes.json`.
+* **Quick / private / temporary link:** Open the installed **DRRKM Links** PWA (at `/maker`) or share any URL straight to it from Android — saves to KV instantly with optional expiry, alias rename support, and zero deploys.
+
+### 4. Dashboard Bindings & Secrets Checklist
 If you ever migrate, debug, or rotate credentials, these are the exact names expected by the code *(no secret values are ever stored in this repo)*:
 
 * **Cloudflare Pages → `drrkm` → Settings → Bindings:**
@@ -131,13 +139,13 @@ If you ever migrate, debug, or rotate credentials, these are the exact names exp
 * **GitHub Repo → Settings → Secrets and variables → Actions:**
   * Repository Secret **`CF_DEPLOY_HOOK`** — Cloudflare Pages deploy hook URL for branch `main`
 
-### 4. Quotas & Limits Worth Remembering
-* **`_routes.json` cap:** Cloudflare allows **100 total include/exclude rules**. Keep permanent links under ~90 so every permanent route bypasses Functions completely (extra rules still work via pass-through, just counting as Function requests).
+### 5. Quotas & Limits Worth Remembering
+* **`_routes.json` cap:** Cloudflare allows **100 total include/exclude rules**. Keep permanent + internal links under ~88 so every static route bypasses Functions completely (extra rules still work via pass-through, just counting as Function requests).
 * **Workers & KV free tier:** **100,000** Function requests/day and **100,000** KV reads/day (resets daily at **00:00 UTC / 05:30 IST**). Permanent `_redirects` links never touch this quota.
 * **Privacy boundary:** `_redirects` and `routes.json` are public. Never place private or token-bearing URLs in `_redirects` — always use `/maker` (KV) for those.
 
-### 5. Refreshing PWA Icons or Cache on Android
+### 6. Refreshing PWA Icons or Cache on Android
 If you ever tweak files inside `maker/` (like icons or `manifest.webmanifest`):
-1. Bump `CACHE_NAME` in `maker/sw.js` (e.g., `drrkm-maker-v2` → `v3`).
+1. Bump `CACHE_NAME` in `maker/sw.js` (e.g., `drrkm-maker-v4` → `v5`).
 2. Push with `[deploy]` and wait ~1 minute for Cloudflare to finish.
-3. On Android, uninstall the old **DRRKM Links** icon, reload `/maker` in Chrome, and tap **Install App** again to pull fresh adaptive icons immediately.
+3. Tap **Refresh** inside `/maker` for code updates, or uninstall & reinstall the **DRRKM Links** PWA on Android to force an immediate adaptive-icon refresh.

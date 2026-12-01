@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex, nofollow" />
   <title>Link Maker · drrkm.pages.dev</title>
   <link rel="manifest" href="/maker/manifest.webmanifest" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" href="/maker/icon-192.png" />
   <link rel="apple-touch-icon" href="/maker/icon-192.png" />
   <style>
     :root {
@@ -82,6 +82,16 @@
       border-radius: 50%;
       background: var(--cyan);
       box-shadow: 0 0 12px var(--cyan);
+    }
+
+    .brand-home {
+      color: var(--text);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .brand-home:hover {
+      color: var(--cyan);
     }
 
     .brand span.sub {
@@ -494,6 +504,23 @@
       font-size: 0.88rem;
       margin-bottom: 16px;
     }
+
+    .lock-back {
+      display: block;
+      text-align: center;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--dim);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .lock-back:hover {
+      color: var(--cyan);
+    }
   </style>
 </head>
 <body>
@@ -501,7 +528,7 @@
     <header>
       <div class="brand">
         <span class="brand-dot" aria-hidden="true"></span>
-        <span>drrkm.pages.dev <span class="sub">/maker</span></span>
+        <span><a class="brand-home" href="/" title="Back to drrkm.pages.dev">drrkm.pages.dev</a> <span class="sub">/maker</span></span>
       </div>
       <div class="header-actions">
         <button id="installBtn" class="btn btn-ghost btn-mini hidden" type="button">Install App</button>
@@ -528,6 +555,7 @@
         </div>
         <div id="loginError" class="banner err"></div>
       </form>
+      <a class="lock-back" href="/">← Back to drrkm.pages.dev</a>
     </section>
 
     <!-- MAIN APP -->
@@ -775,6 +803,18 @@
       return Array.from(arr, (b) => chars[b % chars.length]).join("");
     }
 
+    function randomUniqueSlug(len = 5) {
+      const taken = new Set([
+        ...kvLinks.map((l) => l.alias.toLowerCase()),
+        ...staticLinks.map((r) => r.path.replace(/^\/+|\/+$/g, "").toLowerCase()),
+      ]);
+      for (let i = 0; i < 12; i++) {
+        const candidate = randomSlug(len);
+        if (!taken.has(candidate)) return candidate;
+      }
+      return randomSlug(len + 2);
+    }
+
     function escapeHtml(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
@@ -809,6 +849,7 @@
     // API calls
     async function apiFetch(path, options = {}) {
       const res = await fetch(path, {
+        cache: "no-store",
         ...options,
         headers: {
           ...(options.headers || {}),
@@ -840,7 +881,7 @@
     async function loadKvLinks(silent = false) {
       refreshBtn.disabled = true;
       try {
-        const data = await apiFetch("/_api/links");
+        const data = await apiFetch("/_api/links?_t=" + Date.now());
         kvLinks = data.links || [];
         kvCount.textContent = String(kvLinks.length);
         if (activeTab === "kv") renderList();
@@ -910,19 +951,34 @@
 
     // Form events
     pasteBtn.addEventListener("click", async () => {
+      if (!navigator.clipboard || typeof navigator.clipboard.readText !== "function") {
+        urlInput.focus();
+        urlInput.select();
+        showToast("Clipboard API unavailable — press Ctrl+V");
+        return;
+      }
       try {
-        const txt = await navigator.clipboard.readText();
-        if (txt) {
-          urlInput.value = txt.trim();
-          aliasInput.focus();
+        const raw = await navigator.clipboard.readText();
+        const txt = (raw || "").trim();
+        if (!txt) {
+          urlInput.focus();
+          showToast("Clipboard has no text");
+          return;
         }
+        // If clipboard contains a sentence with a URL, pull out the URL cleanly
+        const urlMatch = txt.match(/https?:\/\/[^\s"'<>]+/i);
+        urlInput.value = urlMatch ? urlMatch[0] : txt;
+        showToast("Pasted from clipboard");
+        aliasInput.focus();
       } catch {
-        showToast("Clipboard permission blocked — paste manually");
+        urlInput.focus();
+        urlInput.select();
+        showToast("Clipboard blocked — allow site permission or press Ctrl+V");
       }
     });
 
     randomBtn.addEventListener("click", () => {
-      aliasInput.value = randomSlug(5);
+      aliasInput.value = randomUniqueSlug(5);
       checkStaticConflict();
     });
 
@@ -937,7 +993,6 @@
       formHeading.textContent = "Create Instant Link";
       saveBtn.textContent = "Create & Copy Link";
       cancelEditBtn.classList.add("hidden");
-      aliasInput.readOnly = false;
       linkForm.reset();
       showBanner(conflictBanner, "");
       showBanner(formError, "");
@@ -958,19 +1013,21 @@
       const alias = sanitizeAliasLive(aliasInput.value).replace(/\/+$/, "");
       const note = noteInput.value.trim();
       const ttlSeconds = Number(ttlSelect.value) || 0;
+      const prevAlias = editingAlias;
 
       saveBtn.disabled = true;
-      saveBtn.textContent = editingAlias ? "Saving..." : "Creating...";
+      saveBtn.textContent = prevAlias ? "Saving..." : "Creating...";
 
       try {
         const data = await apiFetch("/_api/links", {
           method: "POST",
           body: JSON.stringify({
             alias,
+            previousAlias: prevAlias || "",
             url: dest,
             note,
             ttlSeconds,
-            overwrite: Boolean(editingAlias),
+            overwrite: Boolean(prevAlias && alias === prevAlias),
           }),
         });
 
@@ -980,9 +1037,16 @@
         resultBox.classList.add("visible");
         if (navigator.share) shareResultBtn.classList.remove("hidden");
 
+        // Update local list immediately (avoids Cloudflare KV list() eventual-consistency lag)
+        kvLinks = kvLinks.filter(
+          (l) => l.alias !== data.link.alias && (!prevAlias || l.alias !== prevAlias)
+        );
+        kvLinks.unshift(data.link);
+        kvCount.textContent = String(kvLinks.length);
+        if (activeTab === "kv") renderList();
+
         await copyText(lastCreatedUrl);
         resetEditMode();
-        await loadKvLinks(true);
       } catch (err) {
         showBanner(formError, err.message);
       } finally {
@@ -1017,9 +1081,16 @@
       renderList();
     });
 
-    refreshBtn.addEventListener("click", () => {
-      loadKvLinks(false);
-      loadStaticLinks();
+    refreshBtn.addEventListener("click", async () => {
+      refreshBtn.disabled = true;
+      refreshBtn.textContent = "Reloading...";
+      try {
+        if ("caches" in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map((k) => caches.delete(k)));
+        }
+      } catch {}
+      window.location.reload();
     });
 
     searchInput.addEventListener("input", renderList);
@@ -1132,11 +1203,13 @@
         cancelEditBtn.classList.remove("hidden");
         urlInput.value = found.url;
         aliasInput.value = found.alias;
-        aliasInput.readOnly = true;
         noteInput.value = found.note || "";
         ttlSelect.value = "0";
+        showBanner(formError, "");
+        checkStaticConflict();
         window.scrollTo({ top: 0, behavior: "smooth" });
-        urlInput.focus();
+        aliasInput.focus();
+        aliasInput.select();
         return;
       }
 
@@ -1146,9 +1219,12 @@
         btn.disabled = true;
         try {
           await apiFetch("/_api/links?alias=" + encodeURIComponent(alias), { method: "DELETE" });
+          // Remove immediately from UI (avoids Cloudflare KV list() eventual-consistency ghost)
+          kvLinks = kvLinks.filter((l) => l.alias !== alias);
+          kvCount.textContent = String(kvLinks.length);
+          if (activeTab === "kv") renderList();
           showToast("Deleted /" + alias);
           if (editingAlias === alias) resetEditMode();
-          await loadKvLinks(true);
         } catch (err) {
           showToast(err.message);
           btn.disabled = false;

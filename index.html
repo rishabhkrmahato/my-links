@@ -6,8 +6,7 @@
   <meta name="theme-color" content="#000000" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Dr. Rishabh Kumar Mahato · drrkm.pages.dev</title>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="icon" href="/favicon.ico" />
+  <link rel="icon" href="/_assets/favicon" />
   <style>
     :root {
       --bg: #000000;
@@ -21,6 +20,9 @@
       --cyan: #22d3ee;
       --blue: #3b82f6;
       --emerald: #34d399;
+      --emerald-deep: #10b981;
+      --violet: #a78bfa;
+      --violet-deep: #8b5cf6;
       --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
       --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
@@ -157,32 +159,71 @@
       transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .spotlight-card.primary-spot {
-      border-color: rgba(34, 211, 238, 0.36);
-      background: linear-gradient(150deg, rgba(14, 28, 38, 0.95), rgba(7, 9, 14, 0.98));
-      box-shadow: 0 14px 44px -22px rgba(34, 211, 238, 0.45);
-    }
-
     .spotlight-card::before {
       content: "";
       position: absolute;
       top: 0;
-      left: 14%;
-      right: 14%;
+      left: 12%;
+      right: 12%;
       height: 2px;
       background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
-      opacity: 0.7;
+      opacity: 0.9;
     }
 
-    .spotlight-card.primary-spot::before {
-      background: linear-gradient(90deg, transparent, var(--cyan), var(--blue), transparent);
-      opacity: 0.95;
+    /* Palette A: Emerald for Personal Website (/web) */
+    .spotlight-card.spot-web {
+      border-color: rgba(16, 185, 129, 0.36);
+      background: linear-gradient(155deg, rgba(6, 36, 28, 0.92), rgba(7, 10, 12, 0.98));
+      box-shadow: 0 14px 44px -22px rgba(16, 185, 129, 0.45);
     }
 
-    .spotlight-card:hover {
-      border-color: rgba(34, 211, 238, 0.65);
+    .spotlight-card.spot-web::before {
+      background: linear-gradient(90deg, transparent, var(--emerald-deep), var(--emerald), transparent);
+    }
+
+    .spotlight-card.spot-web:hover {
+      border-color: rgba(52, 211, 153, 0.68);
       transform: translateY(-2px);
-      box-shadow: 0 18px 46px -20px rgba(34, 211, 238, 0.4);
+      box-shadow: 0 18px 48px -20px rgba(16, 185, 129, 0.52);
+    }
+
+    .spotlight-card.spot-web .spot-kicker,
+    .spotlight-card.spot-web .spot-path,
+    .spotlight-card.spot-web:hover .spot-arrow {
+      color: var(--emerald);
+    }
+
+    .spotlight-card.spot-web .btn-ghost:hover {
+      border-color: rgba(52, 211, 153, 0.55);
+      background: rgba(16, 185, 129, 0.14);
+    }
+
+    /* Palette A: Soft Electric Violet for GitHub Profile (/gh) */
+    .spotlight-card.spot-gh {
+      border-color: rgba(139, 92, 246, 0.36);
+      background: linear-gradient(155deg, rgba(26, 16, 46, 0.92), rgba(8, 8, 13, 0.98));
+      box-shadow: 0 14px 44px -22px rgba(139, 92, 246, 0.42);
+    }
+
+    .spotlight-card.spot-gh::before {
+      background: linear-gradient(90deg, transparent, var(--violet-deep), var(--violet), transparent);
+    }
+
+    .spotlight-card.spot-gh:hover {
+      border-color: rgba(167, 139, 250, 0.68);
+      transform: translateY(-2px);
+      box-shadow: 0 18px 48px -20px rgba(139, 92, 246, 0.5);
+    }
+
+    .spotlight-card.spot-gh .spot-kicker,
+    .spotlight-card.spot-gh .spot-path,
+    .spotlight-card.spot-gh:hover .spot-arrow {
+      color: var(--violet);
+    }
+
+    .spotlight-card.spot-gh .btn-ghost:hover {
+      border-color: rgba(167, 139, 250, 0.55);
+      background: rgba(139, 92, 246, 0.14);
     }
 
     .spot-top {
@@ -210,7 +251,6 @@
     }
 
     .spotlight-card:hover .spot-arrow {
-      color: var(--cyan);
       transform: translate(2px, -2px);
     }
 
@@ -909,8 +949,8 @@
     const isLocalFile = window.location.protocol === "file:";
 
     const SPOTLIGHT_META = {
-      "/web": { kicker: "Primary Website", title: "Personal Website", primary: true },
-      "/gh":  { kicker: "Code & Projects",  title: "GitHub Profile",   primary: false },
+      "/web": { kicker: "Primary Website", title: "Personal Website", themeClass: "spot-web" },
+      "/gh":  { kicker: "Code & Projects",  title: "GitHub Profile",   themeClass: "spot-gh" },
     };
 
     const cmdForm = document.getElementById("cmdForm");
@@ -1358,7 +1398,7 @@
         const fullPrimary = BASE_URL + primary;
         const href = isLocalFile ? fullPrimary : primary;
         return `
-          <article class="spotlight-card ${it.meta.primary ? "primary-spot" : ""}">
+          <article class="spotlight-card ${it.meta.themeClass || ""}">
             <div>
               <div class="spot-top">
                 <span class="spot-kicker">${escapeHtml(it.meta.kicker)}</span>

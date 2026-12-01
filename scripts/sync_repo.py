@@ -2,6 +2,11 @@
 """
 Syncs README.md, _routes.json, and routes.json from _redirects.
 Run automatically by GitHub Actions on every push to main (or manually anytime).
+
+Notes:
+- Any route starting with "/_" (e.g., "/_assets/favicon") is treated as an internal
+  route: it is excluded from README.md and public routes.json, while STILL being
+  added to _routes.json excludes so it stays 100% static (0 Worker quota).
 """
 
 from __future__ import annotations
@@ -41,14 +46,16 @@ SECTION_RE = re.compile(r"^#\s*---\s*(.+?)\s*---\s*$")
 DYNAMIC_BANNER_RE = re.compile(r"^#\s*DYNAMIC\s+RULES", re.IGNORECASE)
 
 
-def parse_redirects(text: str) -> tuple[list[dict], list[dict]]:
+def parse_redirects(text: str) -> tuple[list[dict], list[dict], list[dict]]:
     """
-    Returns (sections, all_routes).
-    sections: [{"title": str, "items": [{"path": str, "target": str, "status": str, "dynamic": bool, ...}]}]
+    Returns (public_sections, public_routes, internal_routes).
+    Routes starting with '/_' go to internal_routes so they stay static in _routes.json
+    without appearing in README.md or public routes.json.
     """
     sections: list[dict] = []
     current_section: dict | None = None
-    all_routes: list[dict] = []
+    public_routes: list[dict] = []
+    internal_routes: list[dict] = []
 
     def ensure_section(title: str) -> dict:
         for sec in sections:
@@ -83,6 +90,20 @@ def parse_redirects(text: str) -> tuple[list[dict], list[dict]]:
             continue
 
         is_dynamic = ("*" in path) or (":" in path)
+        is_internal = path.startswith("/_")
+
+        if is_internal:
+            internal_routes.append(
+                {
+                    "path": path,
+                    "target": target,
+                    "status": status,
+                    "dynamic": is_dynamic,
+                    "section": "Internal",
+                }
+            )
+            continue
+
         if current_section is None:
             current_section = ensure_section("Links")
 
@@ -94,11 +115,11 @@ def parse_redirects(text: str) -> tuple[list[dict], list[dict]]:
             "section": current_section["title"],
         }
         current_section["items"].append(item)
-        all_routes.append(item)
+        public_routes.append(item)
 
     # Include static helper page /mail if mail/index.html exists and /mail isn't in _redirects
     mail_page = ROOT / "mail" / "index.html"
-    if mail_page.exists() and not any(r["path"] == "/mail" for r in all_routes):
+    if mail_page.exists() and not any(r["path"] == "/mail" for r in public_routes):
         sec = ensure_section("Messaging & Contact")
         mail_item = {
             "path": "/mail",
@@ -109,10 +130,10 @@ def parse_redirects(text: str) -> tuple[list[dict], list[dict]]:
             "isStaticPage": True,
         }
         sec["items"].append(mail_item)
-        all_routes.append(mail_item)
+        public_routes.append(mail_item)
 
     sections = [s for s in sections if s["items"]]
-    return sections, all_routes
+    return sections, public_routes, internal_routes
 
 
 def group_section_items(items: list[dict]) -> list[dict]:
@@ -197,11 +218,11 @@ def update_readme(sections: list[dict]) -> None:
     README_PATH.write_text(updated.rstrip() + "\n", encoding="utf-8", newline="\n")
 
 
-def update_routes_json(all_routes: list[dict]) -> None:
+def update_routes_json(all_static_routes: list[dict]) -> None:
     """
     Cloudflare Pages _routes.json supports at most 100 total rules (include + exclude).
-    We include ["/*"] (1 rule) and exclude up to 99 static & permanent paths so
-    permanent links stay 100% static (unlimited clicks, 0 Function invocations).
+    We include ["/*"] (1 rule) and exclude up to 99 static & permanent paths (including
+    internal /_* routes) so every static redirect stays at 0 Function invocations.
     """
     excludes: list[str] = []
     seen: set[str] = set()
@@ -223,11 +244,11 @@ def update_routes_json(all_routes: list[dict]) -> None:
         add_exclude(base)
 
     # Prioritize wildcard rules like /gh/* and /io/* first, then individual static routes
-    for r in all_routes:
+    for r in all_static_routes:
         if r["dynamic"] and r["path"].endswith("/*"):
             add_exclude(r["path"])
 
-    for r in all_routes:
+    for r in all_static_routes:
         if not r["dynamic"]:
             add_exclude(r["path"])
 
@@ -241,10 +262,10 @@ def update_routes_json(all_routes: list[dict]) -> None:
     )
 
 
-def update_public_routes_json(sections: list[dict], all_routes: list[dict]) -> None:
+def update_public_routes_json(sections: list[dict], public_routes: list[dict]) -> None:
     """
     Writes root /routes.json (public directory manifest used by index.html, 404.html,
-    and /maker). Keeping it at the root avoids referencing /maker in public HTML/JS.
+    and /maker). Internal /_* routes are intentionally omitted.
     """
     grouped_sections = [
         {
@@ -262,7 +283,7 @@ def update_public_routes_json(sections: list[dict], all_routes: list[dict]) -> N
             "dynamic": bool(r["dynamic"]),
             "isStaticPage": bool(r.get("isStaticPage")),
         }
-        for r in all_routes
+        for r in public_routes
     ]
 
     payload = {
@@ -280,11 +301,14 @@ def main() -> None:
     if not REDIRECTS_PATH.exists():
         raise SystemExit("_redirects file not found.")
     redirects_text = REDIRECTS_PATH.read_text(encoding="utf-8")
-    sections, all_routes = parse_redirects(redirects_text)
+    sections, public_routes, internal_routes = parse_redirects(redirects_text)
     update_readme(sections)
-    update_routes_json(all_routes)
-    update_public_routes_json(sections, all_routes)
-    print(f"Synced {len(all_routes)} permanent routes across {len(sections)} sections.")
+    update_routes_json(public_routes + internal_routes)
+    update_public_routes_json(sections, public_routes)
+    print(
+        f"Synced {len(public_routes)} public routes ({len(internal_routes)} internal) "
+        f"across {len(sections)} sections."
+    )
 
 
 if __name__ == "__main__":
