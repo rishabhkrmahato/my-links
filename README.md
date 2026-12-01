@@ -57,13 +57,14 @@ Personal custom URL redirect hub powered by **Cloudflare Pages** — zero ads, z
 
 | Short URL | Destination |
 | :--- | :--- |
-| [https://drrkm.pages.dev/upi](https://drrkm.pages.dev/upi) | <https://rishabhkrmahato.github.io/upi.html> |
+| [https://drrkm.pages.dev/upi](https://drrkm.pages.dev/upi)<br>[https://drrkm.pages.dev/pay](https://drrkm.pages.dev/pay) | <https://rishabhkrmahato.github.io/upi.html> |
 
 ### Dynamic Shortcuts
 
 | Short URL | Destination |
 | :--- | :--- |
 | `https://drrkm.pages.dev/gh/*` | `https://github.com/rishabhkrmahato/:splat` |
+| `https://drrkm.pages.dev/io/*` | `https://rishabhkrmahato.github.io/:splat` |
 
 <!-- LINKS:END -->
 
@@ -73,21 +74,23 @@ Personal custom URL redirect hub powered by **Cloudflare Pages** — zero ads, z
 .
 ├── _redirects                    # Permanent shortlink rules (302 redirects)
 ├── _routes.json                  # Auto-generated — keeps permanent links 100% static
+├── routes.json                   # Auto-generated public route manifest for index & 404
 ├── _headers                      # Blocks search indexing (X-Robots-Tag)
 ├── robots.txt                    # Blocks web crawlers
-├── 404.html                      # Interactive fallback page for unmapped routes
+├── index.html                    # Command-bar router, auto-synced directory & offline QR
+├── 404.html                      # Fuzzy-matching & auto-pause fallback page
 ├── mail/                         # Direct email helper route (/mail)
 ├── maker/                        # Password-protected Link Maker PWA (/maker)
 ├── functions/
 │   ├── [[path]].js               # Root KV redirect resolver + 404 fallback
 │   └── _api/links.js             # Authenticated KV API for Link Maker
-├── scripts/sync_repo.py          # Syncs README.md, _routes.json & static-routes.json
+├── scripts/sync_repo.py          # Syncs README.md, _routes.json & routes.json
 └── .github/workflows/
     └── sync-and-deploy.yml       # Auto-syncs on every push; deploys on [deploy]
 ```
 
 ## Workflow
 
-* **Normal commits to `main`:** GitHub Actions automatically updates `README.md`, `_routes.json`, and `maker/static-routes.json` — **0 Cloudflare deploys used**.
-* **Publish permanent changes live:** Include `[deploy]` in your commit summary (e.g., `add /notes [deploy]`) or run **Sync & Conditional Deploy** manually from the GitHub **Actions** tab.
+* **Normal commits to `main`:** GitHub Actions automatically updates `README.md`, `_routes.json`, and `routes.json` — **0 Cloudflare deploys used**.
+* **Publish permanent changes live:** Include `[deploy]` in your commit summary (e.g., `[deploy] add /notes`) or run **Sync README & Conditional Deploy** manually from the GitHub **Actions** tab.
 * **Create instant quick links:** Open `https://drrkm.pages.dev/maker` (or share any URL directly to the installed PWA on Android).

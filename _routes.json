@@ -5,15 +5,20 @@
   ],
   "exclude": [
     "/",
+    "/index.html",
     "/404.html",
+    "/routes.json",
     "/robots.txt",
     "/favicon.ico",
     "/favicon.svg",
+    "/apple-touch-icon.png",
+    "/apple-touch-icon-precomposed.png",
     "/mail",
     "/mail/*",
     "/maker",
     "/maker/*",
     "/gh/*",
+    "/io/*",
     "/me",
     "/gh",
     "/web",
@@ -37,6 +42,7 @@
     "/tg",
     "/dc",
     "/wa",
-    "/upi"
+    "/upi",
+    "/pay"
   ]
 }

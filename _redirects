@@ -20,10 +20,10 @@
 /th             https://www.threads.net/@rishabhkrm 302
 /fb             https://www.facebook.com/rishabhkrm 302
 /pin            https://www.pinterest.com/rishabhkrmahato/ 302
-# /tg             https://t.me/rishabhkrm 302
 /tw             https://twitch.tv/rishabhkrm 302
 /stk            https://stackoverflow.com/users/13811022/rishabhkrm 302
 /gitl           https://gitlab.com/rishabhkrm 302
+# (/tg is listed under Messaging & Contact)
 
 # --- Gaming, Media & Reviews ---
 /steam          https://steamcommunity.com/id/rishabhkrm 302
@@ -32,24 +32,27 @@
 /gmaps          https://www.google.com/maps/contrib/117507521715756662572/ 302
 
 # --- Messaging & Contact ---
-# !!!
 /tg             https://t.me/rishabhkrm 302
 /dc             https://discord.com/users/1219433904717566104 302
 /wa             https://wa.me/917002904839 302
-# /mail           mailto:mahato.rishabhkr60@gmail.com 302 (didn't work, added seperate html)
+# /mail         handled via static mail/index.html (mailto redirects aren't supported in _redirects)
 
 # --- Projects & Web Tools ---
 /upi            https://rishabhkrmahato.github.io/upi.html 302
+/pay            https://rishabhkrmahato.github.io/upi.html 302
 
 # --- Temp & Quick Shares ---
-# /1
+# Use https://drrkm.pages.dev/maker for instant private KV links (no deploy needed)
 
 # ==========================================
 # DYNAMIC RULES & FALLBACK (KEEP AT BOTTOM!)
 # Add all new links ABOVE this section.
 # ==========================================
 
-# Instant shortcut to ANY of your GitHub repos (e.g. drrkm.pages.dev/gh/repo-name)
+# Instant shortcut to ANY of your GitHub repos (e.g. drrkm.pages.dev/gh/my-links)
 /gh/*           https://github.com/rishabhkrmahato/:splat 302
 
-# Catch-all: sends bare domain & typos/deleted links to your GitHub profile (I MADE 404.html instead.)
+# Instant shortcut to ANY page/tool on your GitHub Pages site (e.g. drrkm.pages.dev/io/upi.html)
+/io/*           https://rishabhkrmahato.github.io/:splat 302
+
+# Bare root (/) serves index.html; unmapped paths check KV, then fall back to 404.html.

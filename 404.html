@@ -4,7 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#000000" />
+  <meta name="robots" content="noindex, nofollow" />
   <title>Route Not Found · drrkm.pages.dev</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" href="/favicon.ico" />
   <style>
     :root {
       --bg: #000000;
@@ -37,7 +40,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Architectural grid + billboard top glow */
     body::before {
       content: "";
       position: fixed;
@@ -66,7 +68,6 @@
         0 0 0 1px rgba(34, 211, 238, 0.06),
         0 24px 80px rgba(0, 0, 0, 0.92),
         0 0 60px -20px rgba(34, 211, 238, 0.22);
-      overflow: hidden;
       animation: cardIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
@@ -86,13 +87,12 @@
       to   { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* Top bar */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       flex-wrap: wrap;
     }
 
@@ -105,6 +105,7 @@
       font-weight: 600;
       letter-spacing: 0.02em;
       color: var(--text);
+      text-decoration: none;
     }
 
     .brand-dot {
@@ -134,9 +135,8 @@
       border-radius: 999px;
     }
 
-    /* Headline */
     h1 {
-      font-size: clamp(1.65rem, 4.5vw, 2.15rem);
+      font-size: clamp(1.65rem, 4.5vw, 2.1rem);
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.15;
@@ -149,17 +149,21 @@
 
     .subtitle {
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       line-height: 1.55;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
-    /* Interactive inline URL bar */
+    /* Interactive inline URL bar + autocomplete */
     .url-form {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
       margin-bottom: 18px;
+    }
+
+    .input-anchor {
+      position: relative;
     }
 
     .url-bar {
@@ -219,8 +223,61 @@
       user-select: none;
     }
 
-    /* Smart lowercase suggestion pill */
-    .case-banner {
+    /* Autocomplete dropdown */
+    .ac-list {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: #0b0e16;
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      border-radius: 13px;
+      padding: 5px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.92);
+      z-index: 30;
+    }
+
+    .ac-list.open { display: block; }
+
+    .ac-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: transparent;
+      border: none;
+      border-radius: 9px;
+      padding: 8px 10px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.82rem;
+    }
+
+    .ac-item:hover,
+    .ac-item.active {
+      background: rgba(34, 211, 238, 0.12);
+    }
+
+    .ac-path {
+      color: var(--cyan);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .ac-dest {
+      color: var(--dim);
+      font-size: 0.74rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Smart rescue banners (punctuation / lowercase) */
+    .rescue-banner {
       display: none;
       align-items: center;
       justify-content: space-between;
@@ -230,15 +287,15 @@
       border: 1px solid rgba(52, 211, 153, 0.28);
       border-radius: 12px;
       padding: 10px 14px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       color: #cbd5e1;
     }
 
-    .case-banner.visible { display: flex; }
+    .rescue-banner.visible { display: flex; }
 
-    .case-fix-btn {
+    .rescue-btn {
       font-family: var(--mono);
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       font-weight: 700;
       color: #022c22;
       background: var(--emerald);
@@ -250,12 +307,46 @@
       transition: transform 0.15s ease, filter 0.15s ease;
     }
 
-    .case-fix-btn:hover {
+    .rescue-btn:hover {
       filter: brightness(1.08);
       transform: translateY(-1px);
     }
 
-    /* Main glowy CTA */
+    /* Fuzzy "Did you mean?" pills */
+    .suggest-box {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: rgba(34, 211, 238, 0.06);
+      border: 1px solid rgba(34, 211, 238, 0.22);
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .suggest-box.visible { display: flex; }
+
+    .suggest-chip {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--cyan);
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      border-radius: 8px;
+      padding: 4px 10px;
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .suggest-chip:hover {
+      background: var(--cyan);
+      color: #020617;
+    }
+
+    /* Main CTA */
     .btn-primary {
       width: 100%;
       display: inline-flex;
@@ -290,7 +381,7 @@
       border: 1px solid rgba(34, 211, 238, 0.18);
       border-radius: 16px;
       padding: 14px 16px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
       transition: border-color 0.25s ease, background 0.25s ease;
     }
 
@@ -330,9 +421,7 @@
       transition: stroke 0.2s ease;
     }
 
-    .redirect-panel.paused .ring-progress {
-      stroke: var(--amber);
-    }
+    .redirect-panel.paused .ring-progress { stroke: var(--amber); }
 
     .ring-num {
       position: absolute;
@@ -343,9 +432,7 @@
       color: #ffffff;
     }
 
-    .redirect-panel.paused .ring-num {
-      color: var(--amber);
-    }
+    .redirect-panel.paused .ring-num { color: var(--amber); }
 
     .redirect-copy {
       flex: 1;
@@ -400,7 +487,6 @@
       border-radius: 9px;
       padding: 7px 11px;
       cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
     .resume-btn:hover {
@@ -413,7 +499,7 @@
     /* Quick links footer */
     .quick-wrap {
       border-top: 1px solid rgba(255, 255, 255, 0.08);
-      padding-top: 18px;
+      padding-top: 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -422,7 +508,7 @@
     }
 
     .quick-label {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       color: var(--dim);
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -437,10 +523,10 @@
 
     .chip {
       font-family: var(--mono);
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       color: var(--muted);
       text-decoration: none;
-      padding: 6px 11px;
+      padding: 6px 10px;
       border-radius: 9px;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.09);
@@ -467,35 +553,43 @@
 <body>
   <main class="card">
     <div class="topbar">
-      <div class="brand">
+      <a class="brand" href="/">
         <span class="brand-dot" aria-hidden="true"></span>
         <span>drrkm.pages.dev</span>
-      </div>
+      </a>
       <span class="badge">404 · Unmapped Route</span>
     </div>
 
     <h1>Uh-oh — link not found.</h1>
     <p class="subtitle">
-      This short link may be mistyped, uppercase-sensitive, or retired. Edit the path directly below to retry — otherwise you'll fall back to the owner's GitHub.
+      This short link may be mistyped, expired, or retired. Edit the path below to retry — otherwise you'll return to the link directory.
     </p>
 
     <form class="url-form" id="urlForm" autocomplete="off" spellcheck="false">
-      <div class="url-bar">
-        <span class="url-host">drrkm.pages.dev</span>
-        <input
-          type="text"
-          class="url-input"
-          id="pathInput"
-          aria-label="Edit short link path"
-          autocapitalize="off"
-          autocorrect="off"
-        />
-        <span class="kbd-hint" title="Press / to edit">/</span>
+      <div class="input-anchor">
+        <div class="url-bar">
+          <span class="url-host">drrkm.pages.dev</span>
+          <input
+            type="text"
+            class="url-input"
+            id="pathInput"
+            aria-label="Edit short link path"
+            autocapitalize="off"
+            autocorrect="off"
+          />
+          <span class="kbd-hint" title="Press / to edit">/</span>
+        </div>
+        <div class="ac-list" id="acList" role="listbox"></div>
       </div>
 
-      <div class="case-banner" id="caseBanner">
-        <span>Links are case-sensitive.</span>
-        <a class="case-fix-btn" id="caseFixBtn" href="#">Try lowercase →</a>
+      <div class="rescue-banner" id="rescueBanner">
+        <span id="rescueMsg">Looks like an extra character or uppercase letter.</span>
+        <a class="rescue-btn" id="rescueBtn" href="#">Try clean path →</a>
+      </div>
+
+      <div class="suggest-box" id="suggestBox">
+        <span>Did you mean:</span>
+        <div id="suggestChips" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
       </div>
 
       <button class="btn-primary" id="primaryBtn" type="submit">
@@ -519,11 +613,9 @@
       </div>
 
       <div class="redirect-copy">
-        <div class="redirect-label" id="statusText">Falling back to owner's GitHub…</div>
+        <div class="redirect-label" id="statusText">Returning to link directory…</div>
         <div class="redirect-meta">
-          <a class="dest-link" id="fallbackLink" href="https://github.com/rishabhkrmahato">
-            github.com/rishabhkrmahato ↗
-          </a>
+          <a class="dest-link" id="fallbackLink" href="/">drrkm.pages.dev/ ↗</a>
         </div>
         <span class="pause-hint" id="pauseHint">Move mouse, tap anywhere, or press any key to pause</span>
       </div>
@@ -532,25 +624,26 @@
     </div>
 
     <div class="quick-wrap">
-      <span class="quick-label">Looking for these?</span>
+      <span class="quick-label">Quick routes</span>
       <nav class="quick-links" aria-label="Quick links">
-        <a class="chip" href="https://gravatar.com/rishabhkrm">/me</a>
-        <a class="chip" href="https://www.youtube.com/@rishabhkrm">/yt</a>
-        <a class="chip" href="https://www.instagram.com/rishabhkrm.pixels">/ig/pixels</a>
+        <a class="chip" href="/">/ (All)</a>
+        <a class="chip" href="/web">/web</a>
+        <a class="chip" href="/me">/me</a>
+        <a class="chip" href="/gh">GitHub ↗</a>
       </nav>
     </div>
 
     <noscript>
       <p style="margin-top:16px;font-size:0.85rem;color:#94a3b8;">
-        Auto-redirect needs JavaScript. Visit <a href="https://github.com/rishabhkrmahato" style="color:#22d3ee;">github.com/rishabhkrmahato</a>.
+        Auto-redirect needs JavaScript. Visit <a href="/" style="color:#22d3ee;">drrkm.pages.dev</a> or <a href="https://github.com/rishabhkrmahato" style="color:#22d3ee;">GitHub</a>.
       </p>
     </noscript>
   </main>
 
   <script>
-    // === Easy Config ===
-    const TARGET_URL = "https://github.com/rishabhkrmahato";
     const SITE_ORIGIN = "https://drrkm.pages.dev";
+    const isLocalFile = window.location.protocol === "file:";
+    const TARGET_URL = isLocalFile ? (SITE_ORIGIN + "/") : "/";
     const SECONDS = 5;
 
     const panelEl      = document.getElementById("redirectPanel");
@@ -563,45 +656,201 @@
     const urlForm      = document.getElementById("urlForm");
     const pathInput    = document.getElementById("pathInput");
     const primaryBtn   = document.getElementById("primaryBtn");
-    const caseBanner   = document.getElementById("caseBanner");
-    const caseFixBtn   = document.getElementById("caseFixBtn");
+    const rescueBanner = document.getElementById("rescueBanner");
+    const rescueMsg    = document.getElementById("rescueMsg");
+    const rescueBtn    = document.getElementById("rescueBtn");
+    const suggestBox   = document.getElementById("suggestBox");
+    const suggestChips = document.getElementById("suggestChips");
+    const acList       = document.getElementById("acList");
 
     fallbackLink.href = TARGET_URL;
 
-    // Detect current mistyped path (clean demo path when previewed locally from VS Code)
-    const isLocalFile = window.location.protocol === "file:";
     const initialPath = isLocalFile
       ? "/example-typo"
       : ((window.location.pathname + window.location.search) || "/");
 
     pathInput.value = initialPath;
 
-    // Show smart lowercase helper if path has uppercase letters (e.g. /YT -> /yt)
-    const lowerPath = initialPath.toLowerCase();
-    if (!isLocalFile && initialPath !== lowerPath) {
-      caseFixBtn.textContent = `Try ${lowerPath} →`;
-      caseFixBtn.href = lowerPath;
-      caseBanner.classList.add("visible");
+    // 1. Smart Trailing-Punctuation & Case-Sensitivity Rescue
+    const rawPathname = isLocalFile ? initialPath : window.location.pathname;
+    const strippedPunct = rawPathname.replace(/[.,)\]};:!?'"]+$/g, "");
+    const hadPunct = strippedPunct.length > 1 && strippedPunct !== rawPathname;
+    const lowered = strippedPunct.toLowerCase();
+    const hadUpper = lowered !== strippedPunct;
+
+    if (!isLocalFile && (hadPunct || hadUpper)) {
+      if (hadPunct && hadUpper) {
+        rescueMsg.textContent = "Trimmed trailing punctuation & uppercase letters.";
+      } else if (hadPunct) {
+        rescueMsg.textContent = "Chat apps sometimes attach trailing punctuation.";
+      } else {
+        rescueMsg.textContent = "Short links are case-sensitive.";
+      }
+      rescueBtn.textContent = `Try ${lowered} →`;
+      rescueBtn.href = lowered;
+      rescueBanner.classList.add("visible");
     }
 
     function normalizePath(val) {
-      let clean = val.trim();
-      clean = clean.replace(/^https?:\/\/[^/]+/i, ""); // strip if full URL pasted
+      let clean = val.trim().replace(/^https?:\/\/[^/]+/i, "");
       if (!clean.startsWith("/")) clean = "/" + clean;
       return clean;
     }
 
     function navigateToPath(raw) {
       const clean = normalizePath(raw);
-      const dest = isLocalFile ? (SITE_ORIGIN + clean) : clean;
-      window.location.href = dest;
+      window.location.href = isLocalFile ? (SITE_ORIGIN + clean) : clean;
     }
 
-    // Track whether the user has modified the path yet
+    // 2. Fuzzy "Did You Mean?" + Autocomplete (powered by static /routes.json)
+    let publicRoutes = [];
+    let acMatches = [];
+    let acIndex = -1;
+
+    const COMMON_SYNONYMS = {
+      github: "/gh", git: "/gh", repos: "/gh", repo: "/gh",
+      website: "/web", site: "/web", portfolio: "/web", blog: "/web",
+      profile: "/me", gravatar: "/me", bio: "/me", about: "/me",
+      linktree: "/lt", links: "/",
+      youtube: "/yt", ytmusic: "/ytm", music: "/ytm",
+      instagram: "/ig", insta: "/ig", pixels: "/ig/pixels",
+      twitter: "/x", linkedin: "/li", reddit: "/rd", threads: "/th",
+      facebook: "/fb", pinterest: "/pin", twitch: "/tw",
+      stackoverflow: "/stk", gitlab: "/gitl",
+      telegram: "/tg", discord: "/dc", whatsapp: "/wa",
+      email: "/mail", gmail: "/mail", contact: "/mail",
+      payment: "/pay", gpay: "/upi", phonepe: "/upi",
+      maps: "/gmaps", reviews: "/gmaps",
+    };
+
+    function levenshtein(a, b) {
+      const m = a.length, n = b.length;
+      if (!m) return n;
+      if (!n) return m;
+      const dp = Array.from({ length: n + 1 }, (_, i) => i);
+      for (let i = 1; i <= m; i++) {
+        let prev = dp[0];
+        dp[0] = i;
+        for (let j = 1; j <= n; j++) {
+          const tmp = dp[j];
+          dp[j] = a[i - 1] === b[j - 1]
+            ? prev
+            : 1 + Math.min(prev, dp[j], dp[j - 1]);
+          prev = tmp;
+        }
+      }
+      return dp[n];
+    }
+
+    function computeFuzzySuggestions(pathStr) {
+      const token = pathStr.replace(/^\/+|\/+$/g, "").replace(/[.,)\]};:!?'"]+$/g, "").toLowerCase();
+      if (!token || !publicRoutes.length) return [];
+
+      const scores = new Map();
+      const bump = (p, s) => {
+        if (!scores.has(p) || s < scores.get(p)) scores.set(p, s);
+      };
+
+      // Check friendly word synonyms (e.g., /gthub -> github -> /gh)
+      for (const [word, targetPath] of Object.entries(COMMON_SYNONYMS)) {
+        const d = levenshtein(token, word);
+        if (d <= 2 || (token.length >= 3 && word.startsWith(token))) {
+          bump(targetPath, d * 0.6);
+        }
+      }
+
+      // Check actual public routes from /routes.json
+      for (const r of publicRoutes) {
+        if (r.dynamic) continue;
+        const slug = r.path.replace(/^\/+/, "").toLowerCase();
+        if (slug === token) continue;
+        const d = levenshtein(token, slug);
+        const maxDist = Math.max(1, Math.min(3, Math.floor(Math.max(token.length, slug.length) / 2)));
+        if (d <= maxDist) {
+          bump(r.path, d);
+        } else if (slug.startsWith(token) || token.startsWith(slug)) {
+          bump(r.path, 1.5);
+        }
+      }
+
+      return [...scores.entries()]
+        .sort((a, b) => a[1] - b[1])
+        .slice(0, 3)
+        .map(([p]) => p)
+        .filter((p) => p !== lowered);
+    }
+
+    function renderAutocomplete(query) {
+      const q = query.trim().replace(/^\/+/, "").toLowerCase();
+      if (!publicRoutes.length || !q) {
+        acList.classList.remove("open");
+        acMatches = [];
+        acIndex = -1;
+        return;
+      }
+
+      acMatches = publicRoutes
+        .filter((r) => !r.dynamic && (r.path.toLowerCase().includes(q) || r.target.toLowerCase().includes(q)))
+        .slice(0, 5);
+
+      if (!acMatches.length) {
+        acList.classList.remove("open");
+        acIndex = -1;
+        return;
+      }
+
+      acIndex = -1;
+      acList.innerHTML = acMatches.map((r, i) => {
+        const shortDest = r.target.replace(/^https?:\/\/(www\.)?/i, "").replace(/\/$/, "");
+        return `
+          <button type="button" class="ac-item" data-idx="${i}" data-path="${r.path}">
+            <span class="ac-path">${r.path}</span>
+            <span class="ac-dest">${shortDest}</span>
+          </button>
+        `;
+      }).join("");
+      acList.classList.add("open");
+    }
+
+    function updateAcHighlight() {
+      const items = acList.querySelectorAll(".ac-item");
+      items.forEach((el, i) => el.classList.toggle("active", i === acIndex));
+    }
+
+    acList.addEventListener("pointerdown", (e) => {
+      const item = e.target.closest(".ac-item");
+      if (!item) return;
+      e.preventDefault();
+      navigateToPath(item.dataset.path);
+    });
+
+    (async function loadPublicRoutes() {
+      try {
+        const res = await fetch("/routes.json", { cache: "no-cache" });
+        if (!res.ok) return;
+        const data = await res.json();
+        publicRoutes = Array.isArray(data.routes) ? data.routes : [];
+
+        const picks = computeFuzzySuggestions(rawPathname);
+        if (picks.length) {
+          suggestChips.innerHTML = picks
+            .map((p) => `<a class="suggest-chip" href="${isLocalFile ? SITE_ORIGIN + p : p}">${p}</a>`)
+            .join("");
+          suggestBox.classList.add("visible");
+        }
+      } catch {}
+    })();
+
+    // 3. Inline URL Bar Editing
     let hasEdited = false;
 
     pathInput.addEventListener("focus", () => {
       pauseRedirect("Paused while editing");
+      if (hasEdited) renderAutocomplete(pathInput.value);
+    });
+
+    pathInput.addEventListener("blur", () => {
+      setTimeout(() => acList.classList.remove("open"), 120);
     });
 
     pathInput.addEventListener("input", () => {
@@ -609,15 +858,32 @@
       pathInput.classList.toggle("edited", hasEdited);
       primaryBtn.textContent = hasEdited ? "Try Fixed Link →" : "Fix & Retry Link";
       pauseRedirect("Paused while editing");
+      renderAutocomplete(pathInput.value);
     });
 
-    // Clicking primary button focuses & selects the path first; once edited, navigates!
+    pathInput.addEventListener("keydown", (e) => {
+      if (!acList.classList.contains("open") || !acMatches.length) return;
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        acIndex = (acIndex + 1) % acMatches.length;
+        updateAcHighlight();
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        acIndex = (acIndex - 1 + acMatches.length) % acMatches.length;
+        updateAcHighlight();
+      } else if (e.key === "Enter" && acIndex >= 0) {
+        e.preventDefault();
+        navigateToPath(acMatches[acIndex].path);
+      } else if (e.key === "Escape") {
+        acList.classList.remove("open");
+      }
+    });
+
     urlForm.addEventListener("submit", (e) => {
       e.preventDefault();
       if (!hasEdited) {
         pauseRedirect("Paused — edit the path and press Enter");
         pathInput.focus();
-        // Highlight everything after the leading slash so typing replaces immediately
         const start = pathInput.value.startsWith("/") ? 1 : 0;
         pathInput.setSelectionRange(start, pathInput.value.length);
         primaryBtn.textContent = "Try Fixed Link →";
@@ -628,8 +894,8 @@
       navigateToPath(pathInput.value);
     });
 
-    // === Silky SVG Countdown + Human-First Auto-Pause ===
-    const CIRCUMFERENCE = 2 * Math.PI * 20; // 125.66
+    // 4. Silky SVG Countdown + Human-First Auto-Pause
+    const CIRCUMFERENCE = 2 * Math.PI * 20;
     const TOTAL_MS = SECONDS * 1000;
     let remainingMs = TOTAL_MS;
     let paused = false;
@@ -649,11 +915,10 @@
 
     function resumeRedirect() {
       paused = false;
-      // Keep mouse-move auto-pause off after manual Resume so cursor movement won't re-pause
       mouseAutoPauseArmed = false;
       lastTime = performance.now();
       panelEl.classList.remove("paused");
-      statusEl.textContent = "Falling back to owner's GitHub…";
+      statusEl.textContent = "Returning to link directory…";
       hintEl.textContent = "Tap anywhere or press any key to pause again";
     }
 
@@ -662,7 +927,6 @@
       resumeRedirect();
     });
 
-    // 1. Desktop: pause after intentional mouse movement (> 55px), ignoring initial 350ms settle
     let mouseAutoPauseArmed = false;
     let lastMouseX = null;
     let lastMouseY = null;
@@ -682,14 +946,12 @@
       lastMouseY = e.clientY;
     }, { passive: true });
 
-    // 2. Mobile & Desktop: tap/click anywhere (except direct links & Resume) pauses immediately
     document.addEventListener("pointerdown", (e) => {
       if (paused) return;
       if (e.target.closest("a, #resumeBtn")) return;
       pauseRedirect("Paused — take your time");
     });
 
-    // 3. Keyboard: '/' jumps straight into editing; any other key pauses immediately
     document.addEventListener("keydown", (e) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.key === "/" && document.activeElement !== pathInput) {
@@ -705,7 +967,6 @@
       }
     });
 
-    // Animation loop
     function tick(now) {
       if (!paused) {
         remainingMs = Math.max(0, remainingMs - (now - lastTime));
@@ -714,7 +975,7 @@
         countdownEl.textContent = Math.ceil(remainingMs / 1000);
 
         if (remainingMs <= 0) {
-          statusEl.textContent = "Opening GitHub…";
+          statusEl.textContent = "Opening link directory…";
           window.location.replace(TARGET_URL);
           return;
         }

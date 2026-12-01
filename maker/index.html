@@ -827,7 +827,7 @@
 
     async function loadStaticLinks() {
       try {
-        const res = await fetch("/maker/static-routes.json", { cache: "no-cache" });
+        const res = await fetch("/routes.json", { cache: "no-cache" });
         if (!res.ok) return;
         const data = await res.json();
         staticLinks = Array.isArray(data.routes) ? data.routes : [];

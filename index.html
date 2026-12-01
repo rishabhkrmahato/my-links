@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>drrkm.pages.dev · Personal URL Router</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" href="/favicon.ico" />
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #0a0c12;
+      --surface-hi: #111521;
+      --border: rgba(255, 255, 255, 0.11);
+      --border-hi: rgba(34, 211, 238, 0.5);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --dim: #64748b;
+      --cyan: #22d3ee;
+      --blue: #3b82f6;
+      --emerald: #34d399;
+      --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.5;
+      padding: 24px 16px 56px;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 50% -14%, rgba(34, 211, 238, 0.2), transparent 50%),
+        radial-gradient(circle at 86% 14%, rgba(59, 130, 246, 0.12), transparent 38%),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      mask-image: radial-gradient(ellipse 90% 70% at 50% 20%, #000 45%, transparent 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 0.94rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan);
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.84); }
+    }
+
+    .status-pill {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    /* Command Bar Hero */
+    .router-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(16, 18, 28, 0.95), rgba(7, 8, 12, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      margin-bottom: 26px;
+      box-shadow:
+        0 0 0 1px rgba(34, 211, 238, 0.05),
+        0 20px 70px rgba(0, 0, 0, 0.9),
+        0 0 50px -24px rgba(34, 211, 238, 0.25);
+      overflow: hidden;
+    }
+
+    .router-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 14%;
+      right: 14%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--cyan), var(--blue), transparent);
+      opacity: 0.9;
+    }
+
+    h1 {
+      font-size: clamp(1.45rem, 3.6vw, 1.9rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 6px;
+      background: linear-gradient(135deg, #ffffff 40%, var(--cyan) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .lead {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .cmd-form {
+      display: flex;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .cmd-bar {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      background: #040508;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 4px 10px 4px 14px;
+      gap: 2px;
+      min-width: 0;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cmd-bar:focus-within {
+      border-color: var(--border-hi);
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.13);
+    }
+
+    .cmd-host {
+      font-family: var(--mono);
+      font-size: 0.88rem;
+      color: var(--dim);
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .cmd-input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-family: var(--mono);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #ffffff;
+      padding: 10px 4px;
+      caret-color: var(--cyan);
+    }
+
+    .cmd-input::placeholder {
+      color: var(--dim);
+      font-weight: 400;
+    }
+
+    .kbd {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--dim);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 7px;
+      padding: 3px 8px;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.12s ease, filter 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .btn-primary {
+      padding: 0 20px;
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      color: #020617;
+      box-shadow: 0 8px 24px -8px rgba(34, 211, 238, 0.55);
+    }
+
+    .btn-primary:hover { filter: brightness(1.07); }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.045);
+      border-color: rgba(255, 255, 255, 0.11);
+      color: var(--muted);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(34, 211, 238, 0.4);
+      color: var(--text);
+    }
+
+    .btn-mini {
+      padding: 5px 9px;
+      font-size: 0.74rem;
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-weight: 600;
+    }
+
+    .cmd-hint {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.77rem;
+      color: var(--dim);
+      font-family: var(--mono);
+    }
+
+    .cmd-hint strong {
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    /* Sections */
+    .section {
+      margin-bottom: 24px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 11px;
+      padding: 0 2px;
+    }
+
+    .section-title {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--cyan);
+    }
+
+    .section-count {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--dim);
+    }
+
+    /* Route Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(262px, 1fr));
+      gap: 10px;
+    }
+
+    .route-card {
+      background: linear-gradient(180deg, rgba(14, 17, 26, 0.9), rgba(8, 9, 14, 0.96));
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 15px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.16s ease, transform 0.16s ease, background 0.16s ease;
+    }
+
+    .route-card:hover {
+      border-color: rgba(34, 211, 238, 0.36);
+      transform: translateY(-1px);
+    }
+
+    .route-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .alias-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .alias-primary {
+      font-family: var(--mono);
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .alias-primary:hover {
+      color: var(--cyan);
+    }
+
+    .alias-alt {
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--cyan);
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      padding: 2px 7px;
+      border-radius: 7px;
+      text-decoration: none;
+    }
+
+    .alias-alt:hover {
+      background: rgba(34, 211, 238, 0.2);
+    }
+
+    .route-dest {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--dim);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .route-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .route-btns {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tag-type {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--dim);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    /* Dynamic Launcher Cards */
+    .dyn-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 10px;
+    }
+
+    .dyn-card {
+      background: linear-gradient(180deg, rgba(16, 20, 32, 0.92), rgba(8, 10, 16, 0.98));
+      border: 1px solid rgba(34, 211, 238, 0.22);
+      border-radius: 16px;
+      padding: 15px;
+    }
+
+    .dyn-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .dyn-title {
+      font-family: var(--mono);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+
+    .dyn-target {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--dim);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .dyn-form {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .dyn-input-wrap {
+      flex: 1;
+      min-width: 170px;
+      display: flex;
+      align-items: center;
+      background: #040508;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 10px;
+      padding: 2px 8px;
+    }
+
+    .dyn-input-wrap:focus-within {
+      border-color: var(--border-hi);
+    }
+
+    .dyn-prefix {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--dim);
+      user-select: none;
+    }
+
+    .dyn-input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #ffffff;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      padding: 7px 3px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 34px 16px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px dashed rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .empty-state code {
+      font-family: var(--mono);
+      color: var(--cyan);
+    }
+
+    /* QR Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      place-items: center;
+      padding: 20px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open { display: grid; }
+
+    .modal {
+      width: 100%;
+      max-width: 360px;
+      background: linear-gradient(180deg, #101420, #07080d);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      border-radius: 22px;
+      padding: 22px;
+      text-align: center;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.95);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-family: var(--mono);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+
+    .qr-frame {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 12px;
+      display: inline-block;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .qr-frame canvas {
+      display: block;
+      width: 224px;
+      height: 224px;
+      image-rendering: pixelated;
+    }
+
+    .modal-url {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--text);
+      word-break: break-all;
+      margin-bottom: 16px;
+      display: block;
+      text-decoration: none;
+    }
+
+    .modal-url:hover { color: var(--cyan); }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .modal-actions .btn {
+      flex: 1;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: #101522;
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      padding: 9px 16px;
+      border-radius: 999px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.85);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 80;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--dim);
+    }
+
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    footer a:hover { color: var(--cyan); }
+
+    @media (max-width: 560px) {
+      .router-card { padding: 18px 16px; }
+      .cmd-form { flex-direction: column; }
+      .btn-primary { padding: 12px 16px; }
+      .kbd { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .brand-dot { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>drrkm.pages.dev</span>
+      </div>
+      <span class="status-pill" id="routeBadge">Personal URL Router</span>
+    </header>
+
+    <section class="router-card">
+      <h1>Route directly or browse public links.</h1>
+      <p class="lead">
+        Type any public or private alias and press Enter to jump straight there, or filter the directory below.
+      </p>
+
+      <form class="cmd-form" id="cmdForm" autocomplete="off" spellcheck="false">
+        <div class="cmd-bar">
+          <span class="cmd-host">drrkm.pages.dev/</span>
+          <input
+            type="text"
+            class="cmd-input"
+            id="cmdInput"
+            placeholder="type alias or search (e.g. upi, gh, yt)..."
+            aria-label="Enter short link route or filter directory"
+            autocapitalize="off"
+            autocorrect="off"
+          />
+          <span class="kbd" title="Press / to focus">/</span>
+        </div>
+        <button type="submit" class="btn btn-primary" id="goBtn">Open →</button>
+      </form>
+
+      <div class="cmd-hint">
+        <span id="hintLeft">Press <strong>/</strong> to focus · <strong>Enter</strong> jumps directly to typed route</span>
+        <span id="hintRight">100% static · offline QR</span>
+      </div>
+    </section>
+
+    <main id="directory" aria-live="polite"></main>
+
+    <noscript>
+      <div class="empty-state">
+        JavaScript is required to load the interactive route directory. Visit <code>/me</code>, <code>/web</code>, <code>/gh</code>, or <code>/upi</code> directly.
+      </div>
+    </noscript>
+
+    <footer>
+      <span>drrkm.pages.dev · zero tracking</span>
+      <span><a href="/web">/web</a> · <a href="/gh">/gh</a> · <a href="/me">/me</a> · <a href="/mail">/mail</a></span>
+    </footer>
+  </div>
+
+  <!-- Offline QR Modal -->
+  <div class="modal-backdrop" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <span class="modal-title" id="qrTitle">QR Code</span>
+        <button class="btn btn-ghost btn-mini" id="qrCloseBtn" type="button">Close</button>
+      </div>
+      <div class="qr-frame">
+        <canvas id="qrCanvas" width="224" height="224"></canvas>
+      </div>
+      <a class="modal-url" id="qrUrl" href="#" target="_blank" rel="noopener"></a>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="qrCopyBtn" type="button">Copy URL</button>
+        <button class="btn btn-primary" id="qrDownloadBtn" type="button">Download PNG</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const BASE_URL = "https://drrkm.pages.dev";
+    const isLocalFile = window.location.protocol === "file:";
+
+    const cmdForm = document.getElementById("cmdForm");
+    const cmdInput = document.getElementById("cmdInput");
+    const hintLeft = document.getElementById("hintLeft");
+    const routeBadge = document.getElementById("routeBadge");
+    const directoryEl = document.getElementById("directory");
+    const toastEl = document.getElementById("toast");
+
+    const qrModal = document.getElementById("qrModal");
+    const qrTitle = document.getElementById("qrTitle");
+    const qrCanvas = document.getElementById("qrCanvas");
+    const qrUrlEl = document.getElementById("qrUrl");
+    const qrCloseBtn = document.getElementById("qrCloseBtn");
+    const qrCopyBtn = document.getElementById("qrCopyBtn");
+    const qrDownloadBtn = document.getElementById("qrDownloadBtn");
+
+    let sections = [];
+    let activeQrUrl = "";
+    let activeQrSlug = "link";
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2000);
+    }
+
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      showToast("Copied " + text.replace(/^https?:\/\//, ""));
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function cleanDisplayTarget(url) {
+      return String(url || "").replace(/^https?:\/\/(www\.)?/i, "").replace(/\/$/, "");
+    }
+
+    function normalizeRoute(raw) {
+      return String(raw || "")
+        .trim()
+        .replace(/^https?:\/\/[^/]+/i, "")
+        .replace(/^\/+/, "");
+    }
+
+    function navigateTo(path) {
+      const clean = "/" + normalizeRoute(path);
+      window.location.href = isLocalFile ? BASE_URL + clean : clean;
+    }
+
+    // === Pure-JS ISO/IEC 18004 QR Code Generator (Byte mode, EC Level M, V1–V10) ===
+    const QR = (() => {
+      const PARAMS = [
+        null,
+        [26, 10, 1, 16, 0, 0],
+        [44, 16, 1, 28, 0, 0],
+        [70, 26, 1, 44, 0, 0],
+        [100, 18, 2, 32, 0, 0],
+        [134, 24, 2, 43, 0, 0],
+        [172, 16, 4, 27, 0, 0],
+        [196, 18, 4, 31, 0, 0],
+        [242, 22, 2, 38, 2, 39],
+        [292, 22, 3, 36, 2, 37],
+        [346, 26, 4, 43, 1, 44],
+      ];
+      const ALIGN = [
+        [], [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34],
+        [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50],
+      ];
+      const VER_INFO = { 7: 0x07c94, 8: 0x085bc, 9: 0x09a99, 10: 0x0a4d3 };
+      const EXP = new Uint8Array(512);
+      const LOG = new Uint8Array(256);
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        EXP[i] = x;
+        LOG[x] = i;
+        x <<= 1;
+        if (x & 0x100) x ^= 0x11d;
+      }
+      for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+
+      const gfMul = (a, b) => (a && b ? EXP[LOG[a] + LOG[b]] : 0);
+
+      function rsEncode(data, ecLen) {
+        let poly = [1];
+        for (let i = 0; i < ecLen; i++) {
+          const nxt = new Array(poly.length + 1).fill(0);
+          const f = EXP[i];
+          for (let j = 0; j < poly.length; j++) {
+            nxt[j] ^= poly[j];
+            nxt[j + 1] ^= gfMul(poly[j], f);
+          }
+          poly = nxt;
+        }
+        const rem = new Array(ecLen).fill(0);
+        for (const b of data) {
+          const factor = b ^ rem.shift();
+          rem.push(0);
+          if (factor) {
+            for (let i = 0; i < ecLen; i++) rem[i] ^= gfMul(poly[i + 1], factor);
+          }
+        }
+        return rem;
+      }
+
+      function formatBits(mask) {
+        const data = mask; // EC Level M = 00
+        let rem = data;
+        for (let i = 0; i < 10; i++) rem = (rem << 1) ^ (((rem >> 9) & 1) * 0x537);
+        return ((data << 10) | rem) ^ 0x5412;
+      }
+
+      function encode(text) {
+        const raw = new TextEncoder().encode(text);
+        const n = raw.length;
+        let ver = 0;
+        for (let v = 1; v <= 10; v++) {
+          const [, , g1b, g1d, g2b, g2d] = PARAMS[v];
+          const cap = g1b * g1d + g2b * g2d;
+          const cb = v < 10 ? 8 : 16;
+          if (4 + cb + n * 8 <= cap * 8) { ver = v; break; }
+        }
+        if (!ver) throw new Error("URL too long for QR");
+
+        const [, ecLen, g1b, g1d, g2b, g2d] = PARAMS[ver];
+        const cap = g1b * g1d + g2b * g2d;
+        const cb = ver < 10 ? 8 : 16;
+        const bits = [];
+        const push = (val, len) => {
+          for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+        };
+
+        push(0b0100, 4);
+        push(n, cb);
+        for (const b of raw) push(b, 8);
+        push(0, Math.min(4, cap * 8 - bits.length));
+        while (bits.length % 8) bits.push(0);
+
+        const cw = [];
+        for (let i = 0; i < bits.length; i += 8) {
+          let v = 0;
+          for (let j = 0; j < 8; j++) v = (v << 1) | bits[i + j];
+          cw.push(v);
+        }
+        for (let tog = 0; cw.length < cap; tog ^= 1) cw.push(tog ? 0x11 : 0xec);
+
+        const bData = [], bEc = [];
+        let idx = 0;
+        for (let i = 0; i < g1b; i++) {
+          const blk = cw.slice(idx, idx + g1d); idx += g1d;
+          bData.push(blk); bEc.push(rsEncode(blk, ecLen));
+        }
+        for (let i = 0; i < g2b; i++) {
+          const blk = cw.slice(idx, idx + g2d); idx += g2d;
+          bData.push(blk); bEc.push(rsEncode(blk, ecLen));
+        }
+
+        const finalCw = [];
+        const maxD = Math.max(...bData.map((b) => b.length));
+        for (let i = 0; i < maxD; i++) {
+          for (const b of bData) if (i < b.length) finalCw.push(b[i]);
+        }
+        for (let i = 0; i < ecLen; i++) {
+          for (const b of bEc) finalCw.push(b[i]);
+        }
+
+        const size = 17 + 4 * ver;
+        const grid = Array.from({ length: size }, () => new Uint8Array(size));
+        const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
+        const setFunc = (r, c, val) => { grid[r][c] = val ? 1 : 0; isFunc[r][c] = 1; };
+
+        const drawFinder = (r0, c0) => {
+          for (let dr = -1; dr <= 7; dr++) {
+            for (let dc = -1; dc <= 7; dc++) {
+              const r = r0 + dr, c = c0 + dc;
+              if (r >= 0 && r < size && c >= 0 && c < size) {
+                const inOut = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+                const onB = dr === 0 || dr === 6 || dc === 0 || dc === 6;
+                const inC = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
+                setFunc(r, c, inOut && (onB || inC));
+              }
+            }
+          }
+        };
+        drawFinder(0, 0);
+        drawFinder(0, size - 7);
+        drawFinder(size - 7, 0);
+
+        for (let i = 8; i < size - 8; i++) {
+          setFunc(6, i, i % 2 === 0);
+          setFunc(i, 6, i % 2 === 0);
+        }
+
+        const pos = ALIGN[ver];
+        if (pos.length) {
+          const last = pos[pos.length - 1];
+          for (const r0 of pos) {
+            for (const c0 of pos) {
+              if ((r0 === 6 && c0 === 6) || (r0 === 6 && c0 === last) || (r0 === last && c0 === 6)) continue;
+              for (let dr = -2; dr <= 2; dr++) {
+                for (let dc = -2; dc <= 2; dc++) {
+                  setFunc(r0 + dr, c0 + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
+                }
+              }
+            }
+          }
+        }
+
+        for (let i = 0; i < 9; i++) {
+          if (i !== 6) { setFunc(8, i, 0); setFunc(i, 8, 0); }
+        }
+        for (let i = 0; i < 8; i++) {
+          setFunc(8, size - 1 - i, 0);
+          setFunc(size - 1 - i, 8, 0);
+        }
+        setFunc(size - 8, 8, 1);
+
+        if (ver >= 7) {
+          const vb = VER_INFO[ver];
+          for (let i = 0; i < 18; i++) {
+            const bit = (vb >> i) & 1;
+            const r = Math.floor(i / 3), c = size - 11 + (i % 3);
+            setFunc(r, c, bit);
+            setFunc(c, r, bit);
+          }
+        }
+
+        const dataBits = [];
+        for (const byte of finalCw) {
+          for (let i = 7; i >= 0; i--) dataBits.push((byte >> i) & 1);
+        }
+
+        let bi = 0, up = true;
+        for (let col = size - 1; col > 0; col -= 2) {
+          if (col === 6) col--;
+          for (let step = 0; step < size; step++) {
+            const r = up ? size - 1 - step : step;
+            for (let dc = 0; dc >= -1; dc--) {
+              const c = col + dc;
+              if (!isFunc[r][c]) grid[r][c] = bi < dataBits.length ? dataBits[bi++] : 0;
+            }
+          }
+          up = !up;
+        }
+
+        const maskCond = (m, r, c) => {
+          switch (m) {
+            case 0: return (r + c) % 2 === 0;
+            case 1: return r % 2 === 0;
+            case 2: return c % 3 === 0;
+            case 3: return (r + c) % 3 === 0;
+            case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+            case 5: return ((r * c) % 2) + ((r * c) % 3) === 0;
+            case 6: return (((r * c) % 2) + ((r * c) % 3)) % 2 === 0;
+            default: return (((r + c) % 2) + ((r * c) % 3)) % 2 === 0;
+          }
+        };
+
+        const coords1 = [
+          [8, 0], [8, 1], [8, 2], [8, 3], [8, 4], [8, 5], [8, 7], [8, 8],
+          [7, 8], [5, 8], [4, 8], [3, 8], [2, 8], [1, 8], [0, 8],
+        ];
+
+        const score = (mat) => {
+          let pen = 0, dark = 0;
+          for (let r = 0; r < size; r++) {
+            let run = 1;
+            dark += mat[r][0];
+            for (let c = 1; c < size; c++) {
+              dark += mat[r][c];
+              if (mat[r][c] === mat[r][c - 1]) run++;
+              else { if (run >= 5) pen += run - 2; run = 1; }
+            }
+            if (run >= 5) pen += run - 2;
+          }
+          for (let c = 0; c < size; c++) {
+            let run = 1;
+            for (let r = 1; r < size; r++) {
+              if (mat[r][c] === mat[r - 1][c]) run++;
+              else { if (run >= 5) pen += run - 2; run = 1; }
+            }
+            if (run >= 5) pen += run - 2;
+          }
+          for (let r = 0; r < size - 1; r++) {
+            for (let c = 0; c < size - 1; c++) {
+              const v = mat[r][c];
+              if (v === mat[r][c + 1] && v === mat[r + 1][c] && v === mat[r + 1][c + 1]) pen += 3;
+            }
+          }
+          pen += Math.floor(Math.abs(dark * 20 - size * size * 10) / (size * size)) * 10;
+          return pen;
+        };
+
+        let bestMat = null, bestPen = Infinity;
+        for (let m = 0; m < 8; m++) {
+          const mat = grid.map((row) => new Uint8Array(row));
+          for (let r = 0; r < size; r++) {
+            for (let c = 0; c < size; c++) {
+              if (!isFunc[r][c] && maskCond(m, r, c)) mat[r][c] ^= 1;
+            }
+          }
+          const fb = formatBits(m);
+          for (let i = 0; i < 15; i++) {
+            const [r, c] = coords1[i];
+            mat[r][c] = (fb >> (14 - i)) & 1;
+          }
+          for (let i = 0; i < 7; i++) mat[size - 1 - i][8] = (fb >> (14 - i)) & 1;
+          for (let i = 0; i < 8; i++) mat[8][size - 8 + i] = (fb >> (7 - i)) & 1;
+          const p = score(mat);
+          if (p < bestPen) { bestPen = p; bestMat = mat; }
+        }
+        return bestMat;
+      }
+
+      function drawToCanvas(canvas, text) {
+        const mat = encode(text);
+        const n = mat.length;
+        const quiet = 4;
+        const total = n + quiet * 2;
+        const px = 448;
+        const scale = Math.floor(px / total);
+        const actual = scale * total;
+        canvas.width = actual;
+        canvas.height = actual;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, actual, actual);
+        ctx.fillStyle = "#000000";
+        for (let r = 0; r < n; r++) {
+          for (let c = 0; c < n; c++) {
+            if (mat[r][c]) {
+              ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
+            }
+          }
+        }
+      }
+
+      return { drawToCanvas };
+    })();
+
+    function openQr(url, label) {
+      activeQrUrl = url;
+      activeQrSlug = (label || "link").replace(/[^a-z0-9_-]/gi, "-").replace(/^-+|-+$/g, "") || "link";
+      qrTitle.textContent = label || "QR Code";
+      qrUrlEl.textContent = url;
+      qrUrlEl.href = url;
+      try {
+        QR.drawToCanvas(qrCanvas, url);
+        qrModal.classList.add("open");
+      } catch (e) {
+        showToast(e.message || "Could not generate QR");
+      }
+    }
+
+    function closeQr() {
+      qrModal.classList.remove("open");
+    }
+
+    qrCloseBtn.addEventListener("click", closeQr);
+    qrModal.addEventListener("click", (e) => { if (e.target === qrModal) closeQr(); });
+    qrCopyBtn.addEventListener("click", () => copyText(activeQrUrl));
+    qrDownloadBtn.addEventListener("click", () => {
+      const a = document.createElement("a");
+      a.download = `drrkm-${activeQrSlug}-qr.png`;
+      a.href = qrCanvas.toDataURL("image/png");
+      a.click();
+    });
+
+    // === Directory Renderer ===
+    function renderDirectory(filter = "") {
+      const q = filter.trim().toLowerCase().replace(/^\/+/, "");
+      const html = [];
+      let totalMatched = 0;
+
+      for (const sec of sections) {
+        const isDynSection = sec.items.every((it) => it.dynamic);
+
+        if (isDynSection) {
+          const matchedDyn = sec.items.filter((it) => {
+            if (!q) return true;
+            return (
+              it.paths.some((p) => p.toLowerCase().includes(q)) ||
+              it.target.toLowerCase().includes(q) ||
+              sec.title.toLowerCase().includes(q)
+            );
+          });
+          if (!matchedDyn.length) continue;
+          totalMatched += matchedDyn.length;
+
+          html.push(`
+            <section class="section">
+              <div class="section-head">
+                <h2 class="section-title">${escapeHtml(sec.title)}</h2>
+                <span class="section-count">wildcard launchers</span>
+              </div>
+              <div class="dyn-grid">
+                ${matchedDyn.map((it) => {
+                  const prefix = it.paths[0].replace(/\*$/, "");
+                  const placeholder = prefix === "/gh/" ? "my-links" : prefix === "/io/" ? "upi.html" : "path";
+                  return `
+                    <div class="dyn-card" data-dyn-prefix="${escapeHtml(prefix)}">
+                      <div class="dyn-meta">
+                        <span class="dyn-title">${escapeHtml(it.paths[0])}</span>
+                        <span class="dyn-target" title="${escapeHtml(it.target)}">${escapeHtml(cleanDisplayTarget(it.target))}</span>
+                      </div>
+                      <form class="dyn-form">
+                        <div class="dyn-input-wrap">
+                          <span class="dyn-prefix">${escapeHtml(prefix)}</span>
+                          <input class="dyn-input" type="text" placeholder="${escapeHtml(placeholder)}" autocapitalize="off" autocorrect="off" spellcheck="false" />
+                        </div>
+                        <button class="btn btn-primary btn-mini" type="submit">Go</button>
+                        <button class="btn btn-ghost btn-mini" type="button" data-dyn-action="copy">Copy</button>
+                        <button class="btn btn-ghost btn-mini" type="button" data-dyn-action="qr">QR</button>
+                      </form>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </section>
+          `);
+          continue;
+        }
+
+        const matched = sec.items.filter((it) => {
+          if (!q) return true;
+          return (
+            it.paths.some((p) => p.toLowerCase().includes(q)) ||
+            it.target.toLowerCase().includes(q) ||
+            sec.title.toLowerCase().includes(q)
+          );
+        });
+        if (!matched.length) continue;
+        totalMatched += matched.length;
+
+        html.push(`
+          <section class="section">
+            <div class="section-head">
+              <h2 class="section-title">${escapeHtml(sec.title)}</h2>
+              <span class="section-count">${matched.length}</span>
+            </div>
+            <div class="grid">
+              ${matched.map((it) => {
+                const primary = it.paths[0];
+                const alts = it.paths.slice(1);
+                const fullPrimary = BASE_URL + primary;
+                const destLabel = it.isStaticPage ? "Direct email helper" : cleanDisplayTarget(it.target);
+                return `
+                  <article class="route-card">
+                    <div>
+                      <div class="route-top">
+                        <div class="alias-group">
+                          <a class="alias-primary" href="${escapeHtml(isLocalFile ? fullPrimary : primary)}">${escapeHtml(primary)}</a>
+                          ${alts.map((alt) => `<a class="alias-alt" href="${escapeHtml(isLocalFile ? BASE_URL + alt : alt)}" title="Alias for ${escapeHtml(primary)}">${escapeHtml(alt)}</a>`).join("")}
+                        </div>
+                        <span class="tag-type">${it.isStaticPage ? "page" : "302"}</span>
+                      </div>
+                      <div class="route-dest" title="${escapeHtml(it.target)}">${escapeHtml(destLabel)}</div>
+                    </div>
+                    <div class="route-actions">
+                      <div class="route-btns">
+                        <button class="btn btn-ghost btn-mini" type="button" data-copy="${escapeHtml(fullPrimary)}">Copy</button>
+                        ${alts.map((alt) => `<button class="btn btn-ghost btn-mini" type="button" data-copy="${escapeHtml(BASE_URL + alt)}">Copy ${escapeHtml(alt)}</button>`).join("")}
+                        <button class="btn btn-ghost btn-mini" type="button" data-qr="${escapeHtml(fullPrimary)}" data-qr-label="${escapeHtml(primary)}">QR</button>
+                      </div>
+                    </div>
+                  </article>
+                `;
+              }).join("")}
+            </div>
+          </section>
+        `);
+      }
+
+      if (!totalMatched && q) {
+        directoryEl.innerHTML = `
+          <div class="empty-state">
+            No public route matches <code>/${escapeHtml(q)}</code>.<br />
+            Press <strong>Enter</strong> above to try <code>drrkm.pages.dev/${escapeHtml(q)}</code> directly (works for unlisted private links too).
+          </div>
+        `;
+      } else {
+        directoryEl.innerHTML = html.join("");
+      }
+    }
+
+    // Command Bar interactions
+    cmdInput.addEventListener("input", () => {
+      const val = normalizeRoute(cmdInput.value);
+      hintLeft.innerHTML = val
+        ? `Press <strong>Enter</strong> to open <strong>/${escapeHtml(val)}</strong> directly`
+        : `Press <strong>/</strong> to focus · <strong>Enter</strong> jumps directly to typed route`;
+      renderDirectory(val);
+    });
+
+    cmdForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = normalizeRoute(cmdInput.value);
+      if (!val) {
+        cmdInput.focus();
+        return;
+      }
+      navigateTo(val);
+    });
+
+    // Global shortcuts: '/' focuses command bar, 'Escape' closes modal or clears filter
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (qrModal.classList.contains("open")) {
+          closeQr();
+        } else if (document.activeElement === cmdInput && cmdInput.value) {
+          cmdInput.value = "";
+          cmdInput.dispatchEvent(new Event("input"));
+        }
+        return;
+      }
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const tag = (e.target.tagName || "").toLowerCase();
+      if (e.key === "/" && tag !== "input" && tag !== "textarea") {
+        e.preventDefault();
+        cmdInput.focus();
+        cmdInput.select();
+      }
+    });
+
+    // Delegated clicks & dynamic launcher forms
+    directoryEl.addEventListener("click", (e) => {
+      const copyBtn = e.target.closest("button[data-copy]");
+      if (copyBtn) {
+        copyText(copyBtn.dataset.copy);
+        return;
+      }
+      const qrBtn = e.target.closest("button[data-qr]");
+      if (qrBtn) {
+        openQr(qrBtn.dataset.qr, qrBtn.dataset.qrLabel);
+        return;
+      }
+      const dynBtn = e.target.closest("button[data-dyn-action]");
+      if (dynBtn) {
+        const card = dynBtn.closest(".dyn-card");
+        const prefix = card.dataset.dynPrefix;
+        const input = card.querySelector(".dyn-input");
+        const seg = input.value.trim().replace(/^\/+/, "");
+        if (!seg) {
+          input.focus();
+          showToast("Type a path after " + prefix);
+          return;
+        }
+        const full = BASE_URL + prefix + seg;
+        if (dynBtn.dataset.dynAction === "copy") copyText(full);
+        if (dynBtn.dataset.dynAction === "qr") openQr(full, prefix + seg);
+      }
+    });
+
+    directoryEl.addEventListener("submit", (e) => {
+      const form = e.target.closest(".dyn-form");
+      if (!form) return;
+      e.preventDefault();
+      const card = form.closest(".dyn-card");
+      const prefix = card.dataset.dynPrefix;
+      const input = form.querySelector(".dyn-input");
+      const seg = input.value.trim().replace(/^\/+/, "");
+      if (!seg) {
+        input.focus();
+        return;
+      }
+      navigateTo(prefix + seg);
+    });
+
+    // Boot: load auto-synced /routes.json
+    (async function loadRoutes() {
+      try {
+        const res = await fetch("/routes.json", { cache: "no-cache" });
+        if (!res.ok) throw new Error("Failed to load routes");
+        const data = await res.json();
+        sections = Array.isArray(data.sections) ? data.sections : [];
+        if (data.count) {
+          routeBadge.textContent = `${data.count} public routes`;
+        }
+        renderDirectory();
+      } catch {
+        directoryEl.innerHTML = `<div class="empty-state">Could not load route directory. Type any alias above to navigate directly.</div>`;
+      }
+    })();
+  </script>
+</body>
+</html>

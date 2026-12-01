@@ -1,0 +1,478 @@
+{
+  "baseUrl": "https://drrkm.pages.dev",
+  "count": 28,
+  "sections": [
+    {
+      "title": "Identity & Main Hubs",
+      "items": [
+        {
+          "paths": [
+            "/me"
+          ],
+          "target": "https://gravatar.com/rishabhkrm",
+          "status": "302",
+          "dynamic": false,
+          "isStaticPage": false
+        },
+        {
+          "paths": [
+            "/gh"
+          ],
+          "target": "https://github.com/rishabhkrmahato",
+          "status": "302",
+          "dynamic": false,
+          "isStaticPage": false
+        },
+        {
+          "paths": [
+            "/web"
+          ],
+          "target": "https://rishabhkrmahato.github.io",
+          "status": "302",
+          "dynamic": false,
+          "isStaticPage": false
+        },
+        {
+          "paths": [
+            "/lt"
+          ],
+          "target": "https://linktr.ee/rishabhkrm",
+          "status": "302",
+          "dynamic": false,
+          "isStaticPage": false
+        }
+      ]
+    },
+    {
+      "title": "Socials",
+      "items": [
+        {
+          "paths": [
+            "/yt"
+          ],
+          "target": "https://www.youtube.com/@rishabhkrm",
+          "status": "302",
+          "dynamic": false,
+          "isStaticPage": false
+        },
+        {
+          "paths": [
+            "/ig/pixels"
+          ],
+          "target": "https://www.instagram.com/rishabhkrm.pixels",
+          "status": "302",
+          "dynamic": false,
+          "isStaticPage": false
+        },
+        {
+          "paths": [
+            "/ig"
+          ],
+          "target": "https://www.instagram.com/rishabhkrm",
+          "status": "302",
+          "dynamic": false,
+          "isStaticPage": false
+        },
+        {
+          "paths": [
+            "/x"
+          ],
+          "target": "https://x.com/rishabhkrm",
+          "status": "302",
+          "dynamic": false,
+          "isStaticPage": false
+        },
+        {
+          "paths": [
+            "/li"
+          ],
+          "target": "https://www.linkedin.com/in/rishabhkrm",
+          "status": "302",
+          "dynamic": false,
+          "isStaticPage": false
+        },
+        {
+          "paths": [
+            "/rd"
+          ],
+          "target": "https://www.reddit.com/user/REDACTED",
+          "status": "302",
+          "dynamic": false,
+          "isStaticPage": false
+        },
+        {
+          "paths": [
+            "/th"
+          ],
+          "target": "https://www.threads.net/@rishabhkrm",
+          "status": "302",
+          "dynamic": false,
+          "isStaticPage": false
+        },
+        {
+          "paths": [
+            "/fb"
+          ],
+          "target": "https://www.facebook.com/rishabhkrm",
+          "status": "302",
+          "dynamic": false,
+          "isStaticPage": false
+        },
+        {
+          "paths": [
+            "/pin"
+          ],
+          "target": "https://www.pinterest.com/rishabhkrmahato/",
+          "status": "302",
+          "dynamic": false,
+          "isStaticPage": false
+        },
+        {
+          "paths": [
+            "/tw"
+          ],
+          "target": "https://twitch.tv/rishabhkrm",
+          "status": "302",
+          "dynamic": false,
+          "isStaticPage": false
+        },
+        {
+          "paths": [
+            "/stk"
+          ],
+          "target": "https://stackoverflow.com/users/13811022/rishabhkrm",
+          "status": "302",
+          "dynamic": false,
+          "isStaticPage": false
+        },
+        {
+          "paths": [
+            "/gitl"
+          ],
+          "target": "https://gitlab.com/rishabhkrm",
+          "status": "302",
+          "dynamic": false,
+          "isStaticPage": false
+        }
+      ]
+    },
+    {
+      "title": "Gaming, Media & Reviews",
+      "items": [
+        {
+          "paths": [
+            "/steam"
+          ],
+          "target": "https://steamcommunity.com/id/rishabhkrm",
+          "status": "302",
+          "dynamic": false,
+          "isStaticPage": false
+        },
+        {
+          "paths": [
+            "/simkl"
+          ],
+          "target": "https://simkl.com/9146065",
+          "status": "302",
+          "dynamic": false,
+          "isStaticPage": false
+        },
+        {
+          "paths": [
+            "/ytm"
+          ],
+          "target": "https://music.youtube.com/@rishabhkrm",
+          "status": "302",
+          "dynamic": false,
+          "isStaticPage": false
+        },
+        {
+          "paths": [
+            "/gmaps"
+          ],
+          "target": "https://www.google.com/maps/contrib/117507521715756662572/",
+          "status": "302",
+          "dynamic": false,
+          "isStaticPage": false
+        }
+      ]
+    },
+    {
+      "title": "Messaging & Contact",
+      "items": [
+        {
+          "paths": [
+            "/tg"
+          ],
+          "target": "https://t.me/rishabhkrm",
+          "status": "302",
+          "dynamic": false,
+          "isStaticPage": false
+        },
+        {
+          "paths": [
+            "/dc"
+          ],
+          "target": "https://discord.com/users/1219433904717566104",
+          "status": "302",
+          "dynamic": false,
+          "isStaticPage": false
+        },
+        {
+          "paths": [
+            "/wa"
+          ],
+          "target": "https://wa.me/917002904839",
+          "status": "302",
+          "dynamic": false,
+          "isStaticPage": false
+        },
+        {
+          "paths": [
+            "/mail"
+          ],
+          "target": "Direct email helper (mail/index.html)",
+          "status": "page",
+          "dynamic": false,
+          "isStaticPage": true
+        }
+      ]
+    },
+    {
+      "title": "Projects & Web Tools",
+      "items": [
+        {
+          "paths": [
+            "/upi",
+            "/pay"
+          ],
+          "target": "https://rishabhkrmahato.github.io/upi.html",
+          "status": "302",
+          "dynamic": false,
+          "isStaticPage": false
+        }
+      ]
+    },
+    {
+      "title": "Dynamic Shortcuts",
+      "items": [
+        {
+          "paths": [
+            "/gh/*"
+          ],
+          "target": "https://github.com/rishabhkrmahato/:splat",
+          "status": "302",
+          "dynamic": true,
+          "isStaticPage": false
+        },
+        {
+          "paths": [
+            "/io/*"
+          ],
+          "target": "https://rishabhkrmahato.github.io/:splat",
+          "status": "302",
+          "dynamic": true,
+          "isStaticPage": false
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "path": "/me",
+      "target": "https://gravatar.com/rishabhkrm",
+      "section": "Identity & Main Hubs",
+      "dynamic": false,
+      "isStaticPage": false
+    },
+    {
+      "path": "/gh",
+      "target": "https://github.com/rishabhkrmahato",
+      "section": "Identity & Main Hubs",
+      "dynamic": false,
+      "isStaticPage": false
+    },
+    {
+      "path": "/web",
+      "target": "https://rishabhkrmahato.github.io",
+      "section": "Identity & Main Hubs",
+      "dynamic": false,
+      "isStaticPage": false
+    },
+    {
+      "path": "/lt",
+      "target": "https://linktr.ee/rishabhkrm",
+      "section": "Identity & Main Hubs",
+      "dynamic": false,
+      "isStaticPage": false
+    },
+    {
+      "path": "/yt",
+      "target": "https://www.youtube.com/@rishabhkrm",
+      "section": "Socials",
+      "dynamic": false,
+      "isStaticPage": false
+    },
+    {
+      "path": "/ig/pixels",
+      "target": "https://www.instagram.com/rishabhkrm.pixels",
+      "section": "Socials",
+      "dynamic": false,
+      "isStaticPage": false
+    },
+    {
+      "path": "/ig",
+      "target": "https://www.instagram.com/rishabhkrm",
+      "section": "Socials",
+      "dynamic": false,
+      "isStaticPage": false
+    },
+    {
+      "path": "/x",
+      "target": "https://x.com/rishabhkrm",
+      "section": "Socials",
+      "dynamic": false,
+      "isStaticPage": false
+    },
+    {
+      "path": "/li",
+      "target": "https://www.linkedin.com/in/rishabhkrm",
+      "section": "Socials",
+      "dynamic": false,
+      "isStaticPage": false
+    },
+    {
+      "path": "/rd",
+      "target": "https://www.reddit.com/user/REDACTED",
+      "section": "Socials",
+      "dynamic": false,
+      "isStaticPage": false
+    },
+    {
+      "path": "/th",
+      "target": "https://www.threads.net/@rishabhkrm",
+      "section": "Socials",
+      "dynamic": false,
+      "isStaticPage": false
+    },
+    {
+      "path": "/fb",
+      "target": "https://www.facebook.com/rishabhkrm",
+      "section": "Socials",
+      "dynamic": false,
+      "isStaticPage": false
+    },
+    {
+      "path": "/pin",
+      "target": "https://www.pinterest.com/rishabhkrmahato/",
+      "section": "Socials",
+      "dynamic": false,
+      "isStaticPage": false
+    },
+    {
+      "path": "/tw",
+      "target": "https://twitch.tv/rishabhkrm",
+      "section": "Socials",
+      "dynamic": false,
+      "isStaticPage": false
+    },
+    {
+      "path": "/stk",
+      "target": "https://stackoverflow.com/users/13811022/rishabhkrm",
+      "section": "Socials",
+      "dynamic": false,
+      "isStaticPage": false
+    },
+    {
+      "path": "/gitl",
+      "target": "https://gitlab.com/rishabhkrm",
+      "section": "Socials",
+      "dynamic": false,
+      "isStaticPage": false
+    },
+    {
+      "path": "/steam",
+      "target": "https://steamcommunity.com/id/rishabhkrm",
+      "section": "Gaming, Media & Reviews",
+      "dynamic": false,
+      "isStaticPage": false
+    },
+    {
+      "path": "/simkl",
+      "target": "https://simkl.com/9146065",
+      "section": "Gaming, Media & Reviews",
+      "dynamic": false,
+      "isStaticPage": false
+    },
+    {
+      "path": "/ytm",
+      "target": "https://music.youtube.com/@rishabhkrm",
+      "section": "Gaming, Media & Reviews",
+      "dynamic": false,
+      "isStaticPage": false
+    },
+    {
+      "path": "/gmaps",
+      "target": "https://www.google.com/maps/contrib/117507521715756662572/",
+      "section": "Gaming, Media & Reviews",
+      "dynamic": false,
+      "isStaticPage": false
+    },
+    {
+      "path": "/tg",
+      "target": "https://t.me/rishabhkrm",
+      "section": "Messaging & Contact",
+      "dynamic": false,
+      "isStaticPage": false
+    },
+    {
+      "path": "/dc",
+      "target": "https://discord.com/users/1219433904717566104",
+      "section": "Messaging & Contact",
+      "dynamic": false,
+      "isStaticPage": false
+    },
+    {
+      "path": "/wa",
+      "target": "https://wa.me/917002904839",
+      "section": "Messaging & Contact",
+      "dynamic": false,
+      "isStaticPage": false
+    },
+    {
+      "path": "/upi",
+      "target": "https://rishabhkrmahato.github.io/upi.html",
+      "section": "Projects & Web Tools",
+      "dynamic": false,
+      "isStaticPage": false
+    },
+    {
+      "path": "/pay",
+      "target": "https://rishabhkrmahato.github.io/upi.html",
+      "section": "Projects & Web Tools",
+      "dynamic": false,
+      "isStaticPage": false
+    },
+    {
+      "path": "/gh/*",
+      "target": "https://github.com/rishabhkrmahato/:splat",
+      "section": "Dynamic Shortcuts",
+      "dynamic": true,
+      "isStaticPage": false
+    },
+    {
+      "path": "/io/*",
+      "target": "https://rishabhkrmahato.github.io/:splat",
+      "section": "Dynamic Shortcuts",
+      "dynamic": true,
+      "isStaticPage": false
+    },
+    {
+      "path": "/mail",
+      "target": "Direct email helper (mail/index.html)",
+      "section": "Messaging & Contact",
+      "dynamic": false,
+      "isStaticPage": true
+    }
+  ]
+}
