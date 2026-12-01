@@ -1,5 +1,5 @@
 {
-  "name": "DRRKM Link Maker",
+  "name": "DRRKM Links",
   "short_name": "DRRKM Links",
   "description": "Instant private custom URL maker for drrkm.pages.dev",
   "start_url": "/maker/",
@@ -13,13 +13,25 @@
       "src": "/maker/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "/maker/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/maker/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/maker/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ],
   "share_target": {

@@ -1,10 +1,12 @@
-const CACHE_NAME = "drrkm-maker-v1";
+const CACHE_NAME = "drrkm-maker-v2";
 const SHELL_FILES = [
   "/maker/",
   "/maker/index.html",
   "/maker/manifest.webmanifest",
   "/maker/icon-192.png",
-  "/maker/icon-512.png"
+  "/maker/icon-512.png",
+  "/maker/icon-maskable-192.png",
+  "/maker/icon-maskable-512.png"
 ];
 
 self.addEventListener("install", (event) => {
@@ -25,12 +27,10 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
-  // Never cache API calls or non-GET requests
   if (event.request.method !== "GET" || url.pathname.startsWith("/_api/")) {
     return;
   }
 
-  // Network-first for /maker/ so updates arrive immediately while still supporting offline shell
   if (url.pathname.startsWith("/maker/")) {
     event.respondWith(
       fetch(event.request)
