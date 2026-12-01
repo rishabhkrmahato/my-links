@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Link Maker · drrkm.pages.dev</title>
+  <link rel="manifest" href="/maker/manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/maker/icon-192.png" />
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #0a0c12;
+      --surface-hi: #111521;
+      --border: rgba(255, 255, 255, 0.11);
+      --border-hi: rgba(34, 211, 238, 0.45);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --dim: #64748b;
+      --cyan: #22d3ee;
+      --blue: #3b82f6;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.5;
+      padding: 18px 14px 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 50% -15%, rgba(34, 211, 238, 0.18), transparent 48%),
+        radial-gradient(circle at 88% 12%, rgba(59, 130, 246, 0.11), transparent 36%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan);
+    }
+
+    .brand span.sub {
+      color: var(--dim);
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(15, 18, 28, 0.96), rgba(7, 8, 12, 0.99));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.85);
+    }
+
+    .card-title {
+      font-size: 0.82rem;
+      font-family: var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .field {
+      margin-bottom: 13px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .input-row {
+      display: flex;
+      align-items: center;
+      background: #040508;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 12px;
+      padding: 4px 6px 4px 12px;
+      gap: 6px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .input-row:focus-within {
+      border-color: var(--border-hi);
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.12);
+    }
+
+    .prefix {
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      color: var(--dim);
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    input[type="text"],
+    input[type="url"],
+    input[type="password"],
+    select {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-size: 0.92rem;
+      padding: 9px 4px;
+      font-family: var(--sans);
+      min-width: 0;
+    }
+
+    input.mono {
+      font-family: var(--mono);
+      font-size: 0.88rem;
+    }
+
+    select {
+      background: #040508;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 12px;
+      padding: 11px 12px;
+      cursor: pointer;
+    }
+
+    select option {
+      background: #0a0c12;
+      color: var(--text);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 165px;
+      gap: 10px;
+    }
+
+    @media (max-width: 540px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 11px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.12s ease, filter 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      color: #020617;
+      box-shadow: 0 8px 22px -6px rgba(34, 211, 238, 0.45);
+    }
+
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.07); }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.13);
+      color: var(--text);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .btn-mini {
+      padding: 6px 10px;
+      font-size: 0.76rem;
+      border-radius: 8px;
+      font-family: var(--mono);
+    }
+
+    .btn-danger {
+      background: rgba(251, 113, 133, 0.1);
+      border-color: rgba(251, 113, 133, 0.28);
+      color: var(--rose);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: rgba(251, 113, 133, 0.2);
+    }
+
+    .actions-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .actions-row .btn-primary {
+      flex: 1;
+      padding: 12px 16px;
+      font-size: 0.92rem;
+    }
+
+    .banner {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+
+    .banner.visible { display: block; }
+    .banner.warn {
+      background: rgba(251, 191, 36, 0.09);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: #fde68a;
+    }
+    .banner.err {
+      background: rgba(251, 113, 133, 0.1);
+      border: 1px solid rgba(251, 113, 133, 0.35);
+      color: #fecdd3;
+    }
+    .banner.ok {
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: #a7f3d0;
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(52, 211, 153, 0.08);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+
+    .result-box.visible { display: block; }
+
+    .result-url {
+      font-family: var(--mono);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--emerald);
+      word-break: break-all;
+      margin-bottom: 10px;
+      display: block;
+      text-decoration: none;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .tab-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .tab {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      background: rgba(34, 211, 238, 0.12);
+      border-color: rgba(34, 211, 238, 0.35);
+      color: var(--cyan);
+    }
+
+    .count-pill {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-left: 5px;
+    }
+
+    .search-bar {
+      margin-bottom: 12px;
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .item {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 14px;
+      padding: 13px 14px;
+      transition: border-color 0.15s ease;
+    }
+
+    .item:hover {
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .item-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .item-short {
+      font-family: var(--mono);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--cyan);
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .item-short:hover { text-decoration: underline; }
+
+    .item-target {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      word-break: break-all;
+      margin-bottom: 8px;
+    }
+
+    .item-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 0.73rem;
+      color: var(--dim);
+    }
+
+    .pill {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .pill-note {
+      color: #e2e8f0;
+      background: rgba(59, 130, 246, 0.12);
+      border-color: rgba(59, 130, 246, 0.3);
+      font-family: var(--sans);
+    }
+
+    .pill-exp {
+      color: var(--amber);
+      background: rgba(251, 191, 36, 0.08);
+      border-color: rgba(251, 191, 36, 0.28);
+    }
+
+    .item-btns {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 28px 12px;
+      color: var(--dim);
+      font-size: 0.88rem;
+    }
+
+    .hidden { display: none !important; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #111827;
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.85);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 50;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .lock-card {
+      max-width: 440px;
+      margin: 48px auto 0;
+    }
+
+    .lock-desc {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>drrkm.pages.dev <span class="sub">/maker</span></span>
+      </div>
+      <div class="header-actions">
+        <button id="installBtn" class="btn btn-ghost btn-mini hidden" type="button">Install App</button>
+        <button id="logoutBtn" class="btn btn-ghost btn-mini hidden" type="button">Lock</button>
+      </div>
+    </header>
+
+    <!-- LOCK SCREEN -->
+    <section id="lockSection" class="card lock-card">
+      <div class="card-title"><span>Unlock Link Maker</span></div>
+      <p class="lock-desc">
+        Enter your <code>ADMIN_TOKEN</code> once to unlock private KV quick links on this device.
+      </p>
+      <form id="loginForm">
+        <div class="field">
+          <label for="tokenInput">Admin Token</label>
+          <div class="input-row">
+            <input id="tokenInput" type="password" class="mono" placeholder="Paste your ADMIN_TOKEN" autocomplete="current-password" required />
+            <button id="toggleTokenBtn" class="btn btn-ghost btn-mini" type="button">Show</button>
+          </div>
+        </div>
+        <div class="actions-row">
+          <button id="unlockBtn" class="btn btn-primary" type="submit">Unlock</button>
+        </div>
+        <div id="loginError" class="banner err"></div>
+      </form>
+    </section>
+
+    <!-- MAIN APP -->
+    <main id="appSection" class="hidden">
+      <!-- CREATE / EDIT CARD -->
+      <section class="card">
+        <div class="card-title">
+          <span id="formHeading">Create Instant Link</span>
+          <button id="cancelEditBtn" class="btn btn-ghost btn-mini hidden" type="button">Cancel Edit</button>
+        </div>
+
+        <form id="linkForm" autocomplete="off">
+          <div class="field">
+            <label for="urlInput">Destination URL</label>
+            <div class="input-row">
+              <input id="urlInput" type="text" class="mono" placeholder="https://example.com/very/long/url" required />
+              <button id="pasteBtn" class="btn btn-ghost btn-mini" type="button">Paste</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="aliasInput">Custom Alias (leave blank for random 5-char slug)</label>
+            <div class="input-row">
+              <span class="prefix">drrkm.pages.dev/</span>
+              <input id="aliasInput" type="text" class="mono" placeholder="notes" autocapitalize="off" autocorrect="off" spellcheck="false" />
+              <button id="randomBtn" class="btn btn-ghost btn-mini" type="button" title="Generate random slug">Random</button>
+            </div>
+            <div id="conflictBanner" class="banner warn"></div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="noteInput">Note / Label (optional — helps you remember)</label>
+              <div class="input-row">
+                <input id="noteInput" type="text" placeholder="e.g. Anatomy notes PDF" maxlength="140" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="ttlSelect">Auto-Expire</label>
+              <select id="ttlSelect">
+                <option value="0">Never</option>
+                <option value="3600">1 hour</option>
+                <option value="86400">24 hours</option>
+                <option value="604800">7 days</option>
+                <option value="2592000">30 days</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="actions-row">
+            <button id="saveBtn" class="btn btn-primary" type="submit">Create &amp; Copy Link</button>
+          </div>
+
+          <div id="formError" class="banner err"></div>
+        </form>
+
+        <div id="resultBox" class="result-box">
+          <a id="resultUrl" class="result-url" href="#" target="_blank" rel="noopener"></a>
+          <div class="item-btns">
+            <button id="copyResultBtn" class="btn btn-primary btn-mini" type="button">Copy URL</button>
+            <button id="shareResultBtn" class="btn btn-ghost btn-mini hidden" type="button">Share</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- LINKS LIST CARD -->
+      <section class="card">
+        <div class="tabs">
+          <div class="tab-group">
+            <button id="tabKv" class="tab active" type="button">
+              Quick Links <span id="kvCount" class="count-pill">0</span>
+            </button>
+            <button id="tabStatic" class="tab" type="button">
+              Permanent <span id="staticCount" class="count-pill">0</span>
+            </button>
+          </div>
+          <button id="refreshBtn" class="btn btn-ghost btn-mini" type="button">Refresh</button>
+        </div>
+
+        <div class="search-bar">
+          <div class="input-row">
+            <input id="searchInput" type="text" placeholder="Search by alias, URL, or note..." />
+          </div>
+        </div>
+
+        <div id="linksList" class="list"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const BASE_URL = "https://drrkm.pages.dev";
+    const TOKEN_KEY = "drrkm_maker_token_v1";
+
+    const $ = (id) => document.getElementById(id);
+
+    const lockSection = $("lockSection");
+    const appSection = $("appSection");
+    const logoutBtn = $("logoutBtn");
+    const installBtn = $("installBtn");
+    const loginForm = $("loginForm");
+    const tokenInput = $("tokenInput");
+    const toggleTokenBtn = $("toggleTokenBtn");
+    const unlockBtn = $("unlockBtn");
+    const loginError = $("loginError");
+
+    const linkForm = $("linkForm");
+    const formHeading = $("formHeading");
+    const cancelEditBtn = $("cancelEditBtn");
+    const urlInput = $("urlInput");
+    const pasteBtn = $("pasteBtn");
+    const aliasInput = $("aliasInput");
+    const randomBtn = $("randomBtn");
+    const noteInput = $("noteInput");
+    const ttlSelect = $("ttlSelect");
+    const saveBtn = $("saveBtn");
+    const conflictBanner = $("conflictBanner");
+    const formError = $("formError");
+    const resultBox = $("resultBox");
+    const resultUrl = $("resultUrl");
+    const copyResultBtn = $("copyResultBtn");
+    const shareResultBtn = $("shareResultBtn");
+
+    const tabKv = $("tabKv");
+    const tabStatic = $("tabStatic");
+    const kvCount = $("kvCount");
+    const staticCount = $("staticCount");
+    const refreshBtn = $("refreshBtn");
+    const searchInput = $("searchInput");
+    const linksList = $("linksList");
+    const toastEl = $("toast");
+
+    let token = localStorage.getItem(TOKEN_KEY) || "";
+    let kvLinks = [];
+    let staticLinks = [];
+    let activeTab = "kv";
+    let editingAlias = null;
+    let lastCreatedUrl = "";
+    let deferredInstallPrompt = null;
+
+    // 1. Register Service Worker for PWA + Android Web Share Target
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/maker/sw.js", { scope: "/maker/" }).catch(() => {});
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      installBtn.classList.remove("hidden");
+    });
+
+    installBtn.addEventListener("click", async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      installBtn.classList.add("hidden");
+    });
+
+    // 2. Capture incoming Android Share Target params (?title=...&text=...&url=...)
+    (function captureShareTarget() {
+      const params = new URLSearchParams(window.location.search);
+      const sharedUrl = params.get("url") || "";
+      const sharedText = params.get("text") || "";
+      const sharedTitle = params.get("title") || "";
+      if (!sharedUrl && !sharedText && !sharedTitle) return;
+
+      const urlMatch = (sharedUrl + " " + sharedText).match(/https?:\/\/[^\s"'<>]+/i);
+      if (urlMatch) {
+        urlInput.value = urlMatch[0];
+      } else if (sharedUrl) {
+        urlInput.value = sharedUrl;
+      }
+
+      const cleanedTitle = sharedTitle.trim() || sharedText.replace(/https?:\/\/[^\s"'<>]+/gi, "").trim();
+      if (cleanedTitle) {
+        noteInput.value = cleanedTitle.slice(0, 140);
+      }
+
+      window.history.replaceState({}, "", "/maker/");
+    })();
+
+    // Helpers
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
+
+    function showBanner(el, msg) {
+      if (!msg) {
+        el.textContent = "";
+        el.classList.remove("visible");
+      } else {
+        el.textContent = msg;
+        el.classList.add("visible");
+      }
+    }
+
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("Copied: " + text);
+        return true;
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        showToast("Copied: " + text);
+        return true;
+      }
+    }
+
+    function formatDateDDMMYYYY(iso) {
+      if (!iso) return "";
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return "";
+      const dd = String(d.getDate()).padStart(2, "0");
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const yyyy = d.getFullYear();
+      return `${dd}-${mm}-${yyyy}`;
+    }
+
+    function sanitizeAliasLive(raw) {
+      return raw
+        .toLowerCase()
+        .replace(/^https?:\/\/[^/]+/i, "")
+        .replace(/^\/+/, "")
+        .replace(/\s+/g, "-")
+        .replace(/[^a-z0-9/_-]/g, "");
+    }
+
+    function randomSlug(len = 5) {
+      const chars = "abcdefghjkmnpqrstuvwxyz23456789";
+      const arr = new Uint8Array(len);
+      crypto.getRandomValues(arr);
+      return Array.from(arr, (b) => chars[b % chars.length]).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function checkStaticConflict() {
+      const val = sanitizeAliasLive(aliasInput.value).replace(/\/+$/, "");
+      if (!val) {
+        showBanner(conflictBanner, "");
+        return;
+      }
+      const match = staticLinks.find((r) => {
+        const p = r.path.replace(/^\/+/, "");
+        if (p.endsWith("/*")) {
+          return val.startsWith(p.slice(0, -1));
+        }
+        return p === val;
+      });
+      if (match) {
+        showBanner(
+          conflictBanner,
+          `Heads up: /${val} is already a permanent link in _redirects (${match.target}). Permanent links always win over quick links.`
+        );
+      } else {
+        showBanner(conflictBanner, "");
+      }
+    }
+
+    // API calls
+    async function apiFetch(path, options = {}) {
+      const res = await fetch(path, {
+        ...options,
+        headers: {
+          ...(options.headers || {}),
+          Authorization: "Bearer " + token,
+          "Content-Type": "application/json",
+        },
+      });
+      const data = await res.json().catch(() => ({ ok: false, error: `HTTP ${res.status}` }));
+      if (!res.ok || !data.ok) {
+        const err = new Error(data.error || `Request failed (${res.status})`);
+        err.status = res.status;
+        throw err;
+      }
+      return data;
+    }
+
+    async function loadStaticLinks() {
+      try {
+        const res = await fetch("/maker/static-routes.json", { cache: "no-cache" });
+        if (!res.ok) return;
+        const data = await res.json();
+        staticLinks = Array.isArray(data.routes) ? data.routes : [];
+        staticCount.textContent = String(staticLinks.length);
+        checkStaticConflict();
+        if (activeTab === "static") renderList();
+      } catch {}
+    }
+
+    async function loadKvLinks(silent = false) {
+      refreshBtn.disabled = true;
+      try {
+        const data = await apiFetch("/_api/links");
+        kvLinks = data.links || [];
+        kvCount.textContent = String(kvLinks.length);
+        if (activeTab === "kv") renderList();
+        if (!silent) showToast("Synced " + kvLinks.length + " quick links");
+      } catch (err) {
+        if (err.status === 401) {
+          lockApp("Session expired or token changed. Please unlock again.");
+        } else {
+          showToast(err.message);
+        }
+      } finally {
+        refreshBtn.disabled = false;
+      }
+    }
+
+    function unlockApp() {
+      lockSection.classList.add("hidden");
+      appSection.classList.remove("hidden");
+      logoutBtn.classList.remove("hidden");
+      if (urlInput.value && !aliasInput.value) {
+        aliasInput.focus();
+      }
+    }
+
+    function lockApp(reason = "") {
+      token = "";
+      localStorage.removeItem(TOKEN_KEY);
+      appSection.classList.add("hidden");
+      logoutBtn.classList.add("hidden");
+      lockSection.classList.remove("hidden");
+      tokenInput.value = "";
+      showBanner(loginError, reason);
+    }
+
+    // Auth events
+    toggleTokenBtn.addEventListener("click", () => {
+      const hidden = tokenInput.type === "password";
+      tokenInput.type = hidden ? "text" : "password";
+      toggleTokenBtn.textContent = hidden ? "Hide" : "Show";
+    });
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      showBanner(loginError, "");
+      token = tokenInput.value.trim();
+      if (!token) return;
+      unlockBtn.disabled = true;
+      unlockBtn.textContent = "Verifying...";
+      try {
+        const data = await apiFetch("/_api/links");
+        localStorage.setItem(TOKEN_KEY, token);
+        kvLinks = data.links || [];
+        kvCount.textContent = String(kvLinks.length);
+        unlockApp();
+        renderList();
+        loadStaticLinks();
+      } catch (err) {
+        token = "";
+        showBanner(loginError, err.message);
+      } finally {
+        unlockBtn.disabled = false;
+        unlockBtn.textContent = "Unlock";
+      }
+    });
+
+    logoutBtn.addEventListener("click", () => lockApp());
+
+    // Form events
+    pasteBtn.addEventListener("click", async () => {
+      try {
+        const txt = await navigator.clipboard.readText();
+        if (txt) {
+          urlInput.value = txt.trim();
+          aliasInput.focus();
+        }
+      } catch {
+        showToast("Clipboard permission blocked — paste manually");
+      }
+    });
+
+    randomBtn.addEventListener("click", () => {
+      aliasInput.value = randomSlug(5);
+      checkStaticConflict();
+    });
+
+    aliasInput.addEventListener("input", () => {
+      const clean = sanitizeAliasLive(aliasInput.value);
+      if (aliasInput.value !== clean) aliasInput.value = clean;
+      checkStaticConflict();
+    });
+
+    function resetEditMode() {
+      editingAlias = null;
+      formHeading.textContent = "Create Instant Link";
+      saveBtn.textContent = "Create & Copy Link";
+      cancelEditBtn.classList.add("hidden");
+      aliasInput.readOnly = false;
+      linkForm.reset();
+      showBanner(conflictBanner, "");
+      showBanner(formError, "");
+    }
+
+    cancelEditBtn.addEventListener("click", resetEditMode);
+
+    linkForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      showBanner(formError, "");
+
+      let dest = urlInput.value.trim();
+      if (!dest) return;
+      if (!/^https?:\/\//i.test(dest)) {
+        dest = "https://" + dest;
+      }
+
+      const alias = sanitizeAliasLive(aliasInput.value).replace(/\/+$/, "");
+      const note = noteInput.value.trim();
+      const ttlSeconds = Number(ttlSelect.value) || 0;
+
+      saveBtn.disabled = true;
+      saveBtn.textContent = editingAlias ? "Saving..." : "Creating...";
+
+      try {
+        const data = await apiFetch("/_api/links", {
+          method: "POST",
+          body: JSON.stringify({
+            alias,
+            url: dest,
+            note,
+            ttlSeconds,
+            overwrite: Boolean(editingAlias),
+          }),
+        });
+
+        lastCreatedUrl = data.link.shortUrl;
+        resultUrl.textContent = lastCreatedUrl;
+        resultUrl.href = lastCreatedUrl;
+        resultBox.classList.add("visible");
+        if (navigator.share) shareResultBtn.classList.remove("hidden");
+
+        await copyText(lastCreatedUrl);
+        resetEditMode();
+        await loadKvLinks(true);
+      } catch (err) {
+        showBanner(formError, err.message);
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = editingAlias ? "Save Changes" : "Create & Copy Link";
+      }
+    });
+
+    copyResultBtn.addEventListener("click", () => {
+      if (lastCreatedUrl) copyText(lastCreatedUrl);
+    });
+
+    shareResultBtn.addEventListener("click", async () => {
+      if (!lastCreatedUrl || !navigator.share) return;
+      try {
+        await navigator.share({ url: lastCreatedUrl });
+      } catch {}
+    });
+
+    // Tabs & Search
+    tabKv.addEventListener("click", () => {
+      activeTab = "kv";
+      tabKv.classList.add("active");
+      tabStatic.classList.remove("active");
+      renderList();
+    });
+
+    tabStatic.addEventListener("click", () => {
+      activeTab = "static";
+      tabStatic.classList.add("active");
+      tabKv.classList.remove("active");
+      renderList();
+    });
+
+    refreshBtn.addEventListener("click", () => {
+      loadKvLinks(false);
+      loadStaticLinks();
+    });
+
+    searchInput.addEventListener("input", renderList);
+
+    function renderList() {
+      const q = searchInput.value.trim().toLowerCase();
+
+      if (activeTab === "kv") {
+        const filtered = kvLinks.filter((l) => {
+          if (!q) return true;
+          return (
+            l.alias.toLowerCase().includes(q) ||
+            l.url.toLowerCase().includes(q) ||
+            (l.note || "").toLowerCase().includes(q)
+          );
+        });
+
+        if (!filtered.length) {
+          linksList.innerHTML = `<div class="empty">${
+            kvLinks.length ? "No matching quick links." : "No private quick links yet. Create your first one above!"
+          }</div>`;
+          return;
+        }
+
+        linksList.innerHTML = filtered
+          .map((l) => {
+            const created = formatDateDDMMYYYY(l.createdAt);
+            const expires = l.expiresAt ? formatDateDDMMYYYY(l.expiresAt) : "";
+            return `
+              <article class="item" data-alias="${escapeHtml(l.alias)}">
+                <div class="item-top">
+                  <a class="item-short" href="${escapeHtml(l.shortUrl)}" target="_blank" rel="noopener">/${escapeHtml(l.alias)}</a>
+                  <div class="item-btns">
+                    <button class="btn btn-ghost btn-mini" data-action="copy" data-url="${escapeHtml(l.shortUrl)}">Copy</button>
+                    <button class="btn btn-ghost btn-mini" data-action="edit" data-alias="${escapeHtml(l.alias)}">Edit</button>
+                    <button class="btn btn-danger btn-mini" data-action="delete" data-alias="${escapeHtml(l.alias)}">Del</button>
+                  </div>
+                </div>
+                <div class="item-target">${escapeHtml(l.url)}</div>
+                <div class="item-meta">
+                  <div class="badges">
+                    ${l.note ? `<span class="pill pill-note">${escapeHtml(l.note)}</span>` : ""}
+                    ${created ? `<span class="pill">${created}</span>` : ""}
+                    ${expires ? `<span class="pill pill-exp">Expires ${expires}</span>` : ""}
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+        return;
+      }
+
+      // Permanent links tab
+      const filteredStatic = staticLinks.filter((r) => {
+        if (!q) return true;
+        return (
+          r.path.toLowerCase().includes(q) ||
+          r.target.toLowerCase().includes(q) ||
+          r.section.toLowerCase().includes(q)
+        );
+      });
+
+      if (!filteredStatic.length) {
+        linksList.innerHTML = `<div class="empty">No matching permanent links.</div>`;
+        return;
+      }
+
+      linksList.innerHTML = filteredStatic
+        .map((r) => {
+          const full = BASE_URL + r.path;
+          return `
+            <article class="item">
+              <div class="item-top">
+                <a class="item-short" href="${escapeHtml(full)}" target="_blank" rel="noopener">${escapeHtml(r.path)}</a>
+                <div class="item-btns">
+                  <button class="btn btn-ghost btn-mini" data-action="copy" data-url="${escapeHtml(full)}">Copy</button>
+                </div>
+              </div>
+              <div class="item-target">${escapeHtml(r.target)}</div>
+              <div class="item-meta">
+                <div class="badges">
+                  <span class="pill">${escapeHtml(r.section)}</span>
+                  <span class="pill">_redirects</span>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    // Delegate row button clicks
+    linksList.addEventListener("click", async (e) => {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn) return;
+      const action = btn.dataset.action;
+
+      if (action === "copy") {
+        copyText(btn.dataset.url);
+        return;
+      }
+
+      if (action === "edit") {
+        const found = kvLinks.find((l) => l.alias === btn.dataset.alias);
+        if (!found) return;
+        editingAlias = found.alias;
+        formHeading.textContent = "Edit /" + found.alias;
+        saveBtn.textContent = "Save Changes";
+        cancelEditBtn.classList.remove("hidden");
+        urlInput.value = found.url;
+        aliasInput.value = found.alias;
+        aliasInput.readOnly = true;
+        noteInput.value = found.note || "";
+        ttlSelect.value = "0";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        urlInput.focus();
+        return;
+      }
+
+      if (action === "delete") {
+        const alias = btn.dataset.alias;
+        if (!confirm(`Delete /${alias}? This link will stop working immediately.`)) return;
+        btn.disabled = true;
+        try {
+          await apiFetch("/_api/links?alias=" + encodeURIComponent(alias), { method: "DELETE" });
+          showToast("Deleted /" + alias);
+          if (editingAlias === alias) resetEditMode();
+          await loadKvLinks(true);
+        } catch (err) {
+          showToast(err.message);
+          btn.disabled = false;
+        }
+      }
+    });
+
+    // Boot
+    (async function init() {
+      loadStaticLinks();
+      if (token) {
+        unlockApp();
+        await loadKvLinks(true);
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+name: Sync README & Conditional Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: "Trigger Cloudflare Pages deploy?"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Sync README, _routes.json, and static-routes.json
+        run: python3 scripts/sync_repo.py
+
+      - name: Commit synced files if changed
+        run: |
+          if git diff --quiet README.md _routes.json maker/static-routes.json; then
+            echo "No generated files changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md _routes.json maker/static-routes.json
+          git commit -m "chore: sync README and routes [skip ci]"
+          git push
+
+  deploy:
+    needs: sync
+    if: |
+      github.actor != 'github-actions[bot]' &&
+      (
+        (github.event_name == 'workflow_dispatch' && inputs.deploy == true) ||
+        contains(github.event.head_commit.message, '[deploy]')
+      )
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Cloudflare Pages Deploy Hook
+        env:
+          CF_DEPLOY_HOOK: ${{ secrets.CF_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$CF_DEPLOY_HOOK" ]; then
+            echo "::error::CF_DEPLOY_HOOK secret is missing in GitHub repo settings."
+            exit 1
+          fi
+          curl -fsS -X POST "$CF_DEPLOY_HOOK"
+          echo ""
+          echo "Cloudflare Pages deploy triggered successfully."

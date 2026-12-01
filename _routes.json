@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "include": [
+    "/*"
+  ],
+  "exclude": [
+    "/",
+    "/404.html",
+    "/robots.txt",
+    "/favicon.ico",
+    "/favicon.svg",
+    "/mail",
+    "/mail/*",
+    "/maker",
+    "/maker/*",
+    "/gh/*",
+    "/me",
+    "/gh",
+    "/web",
+    "/lt",
+    "/yt",
+    "/ig/pixels",
+    "/ig",
+    "/x",
+    "/li",
+    "/rd",
+    "/th",
+    "/fb",
+    "/pin",
+    "/tw",
+    "/stk",
+    "/gitl",
+    "/steam",
+    "/simkl",
+    "/ytm",
+    "/gmaps",
+    "/tg",
+    "/dc",
+    "/wa",
+    "/upi"
+  ]
+}
