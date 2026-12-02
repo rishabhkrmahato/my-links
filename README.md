@@ -39,7 +39,6 @@ This hub uses a **two-tier architecture** so permanent links stay 100% static wh
 | [https://drrkm.pages.dev/ig](https://drrkm.pages.dev/ig) | <https://www.instagram.com/rishabhkrm> |
 | [https://drrkm.pages.dev/x](https://drrkm.pages.dev/x) | <https://x.com/rishabhkrm> |
 | [https://drrkm.pages.dev/li](https://drrkm.pages.dev/li) | <https://www.linkedin.com/in/rishabhkrm> |
-| [https://drrkm.pages.dev/rd](https://drrkm.pages.dev/rd) | <https://www.reddit.com/user/REDACTED> |
 | [https://drrkm.pages.dev/th](https://drrkm.pages.dev/th) | <https://www.threads.net/@rishabhkrm> |
 | [https://drrkm.pages.dev/fb](https://drrkm.pages.dev/fb) | <https://www.facebook.com/rishabhkrm> |
 | [https://drrkm.pages.dev/pin](https://drrkm.pages.dev/pin) | <https://www.pinterest.com/rishabhkrmahato/> |

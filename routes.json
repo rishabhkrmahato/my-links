@@ -1,6 +1,6 @@
 {
   "baseUrl": "https://drrkm.pages.dev",
-  "count": 28,
+  "count": 27,
   "sections": [
     {
       "title": "Identity & Main Hubs",
@@ -87,15 +87,6 @@
             "/li"
           ],
           "target": "https://www.linkedin.com/in/rishabhkrm",
-          "status": "302",
-          "dynamic": false,
-          "isStaticPage": false
-        },
-        {
-          "paths": [
-            "/rd"
-          ],
-          "target": "https://www.reddit.com/user/REDACTED",
           "status": "302",
           "dynamic": false,
           "isStaticPage": false
@@ -337,13 +328,6 @@
     {
       "path": "/li",
       "target": "https://www.linkedin.com/in/rishabhkrm",
-      "section": "Socials",
-      "dynamic": false,
-      "isStaticPage": false
-    },
-    {
-      "path": "/rd",
-      "target": "https://www.reddit.com/user/REDACTED",
       "section": "Socials",
       "dynamic": false,
       "isStaticPage": false
