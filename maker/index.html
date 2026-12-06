@@ -7,8 +7,9 @@
   <meta name="robots" content="noindex, nofollow" />
   <title>Link Maker · drrkm.pages.dev</title>
   <link rel="manifest" href="/maker/manifest.webmanifest" />
-  <link rel="icon" type="image/png" href="/maker/icon-192.png" />
-  <link rel="apple-touch-icon" href="/maker/icon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="/maker/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/maker/icon-192.png" />
+  <link rel="apple-touch-icon" href="/maker/icon-maskable-192.png" />
   <script>
     (function () {
       try {
@@ -499,12 +500,91 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 50;
+      z-index: 80;
     }
 
     .toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
+    }
+
+    /* Offline QR Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      place-items: center;
+      padding: 20px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open { display: grid; }
+
+    .modal {
+      width: 100%;
+      max-width: 360px;
+      background: linear-gradient(180deg, #101420, #07080d);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      border-radius: 22px;
+      padding: 22px;
+      text-align: center;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.95);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-family: var(--mono);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+
+    .qr-frame {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 12px;
+      display: inline-block;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .qr-frame canvas {
+      display: block;
+      width: 224px;
+      height: 224px;
+      image-rendering: pixelated;
+    }
+
+    .modal-url {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--text);
+      word-break: break-all;
+      margin-bottom: 16px;
+      display: block;
+      text-decoration: none;
+    }
+
+    .modal-url:hover { color: var(--cyan); }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .modal-actions .btn {
+      flex: 1;
+      padding: 10px 12px;
+      font-size: 0.82rem;
     }
 
     .lock-card {
@@ -723,6 +803,21 @@
     html[data-theme="light"] .lock-back {
       border-top-color: rgba(15, 23, 42, 0.09);
     }
+
+    html[data-theme="light"] .modal-backdrop {
+      background: rgba(15, 23, 42, 0.48);
+    }
+
+    html[data-theme="light"] .modal {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.12);
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
+    }
+
+    html[data-theme="light"] .qr-frame {
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
   </style>
 </head>
 <body>
@@ -734,6 +829,7 @@
       </div>
       <div class="header-actions">
         <button id="installBtn" class="btn btn-ghost btn-mini hidden" type="button">Install App</button>
+        <button id="hardReloadBtn" class="btn btn-ghost btn-mini" type="button" title="Clear PWA cache &amp; reload app">Update</button>
         <button id="logoutBtn" class="btn btn-ghost btn-mini hidden" type="button">Lock</button>
         <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle color theme" title="Switch theme">
           <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -808,6 +904,7 @@
             <div class="field">
               <label for="ttlSelect">Auto-Expire</label>
               <select id="ttlSelect">
+                <option id="ttlKeepOption" value="keep" hidden disabled>Keep existing expiry</option>
                 <option value="0">Never</option>
                 <option value="3600">1 hour</option>
                 <option value="86400">24 hours</option>
@@ -828,6 +925,7 @@
           <a id="resultUrl" class="result-url" href="#" target="_blank" rel="noopener"></a>
           <div class="item-btns">
             <button id="copyResultBtn" class="btn btn-primary btn-mini" type="button">Copy URL</button>
+            <button id="qrResultBtn" class="btn btn-ghost btn-mini" type="button">QR</button>
             <button id="shareResultBtn" class="btn btn-ghost btn-mini hidden" type="button">Share</button>
           </div>
         </div>
@@ -856,6 +954,24 @@
         <div id="linksList" class="list"></div>
       </section>
     </main>
+  </div>
+
+  <!-- Offline QR Modal -->
+  <div class="modal-backdrop" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <span class="modal-title" id="qrTitle">QR Code</span>
+        <button class="btn btn-ghost btn-mini" id="qrCloseBtn" type="button">Close</button>
+      </div>
+      <div class="qr-frame">
+        <canvas id="qrCanvas" width="224" height="224"></canvas>
+      </div>
+      <a class="modal-url" id="qrUrl" href="#" target="_blank" rel="noopener"></a>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="qrCopyBtn" type="button">Copy URL</button>
+        <button class="btn btn-primary" id="qrDownloadBtn" type="button">Download PNG</button>
+      </div>
+    </div>
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -932,6 +1048,7 @@
 
     const lockSection = $("lockSection");
     const appSection = $("appSection");
+    const hardReloadBtn = $("hardReloadBtn");
     const logoutBtn = $("logoutBtn");
     const installBtn = $("installBtn");
     const loginForm = $("loginForm");
@@ -949,12 +1066,14 @@
     const randomBtn = $("randomBtn");
     const noteInput = $("noteInput");
     const ttlSelect = $("ttlSelect");
+    const ttlKeepOption = $("ttlKeepOption");
     const saveBtn = $("saveBtn");
     const conflictBanner = $("conflictBanner");
     const formError = $("formError");
     const resultBox = $("resultBox");
     const resultUrl = $("resultUrl");
     const copyResultBtn = $("copyResultBtn");
+    const qrResultBtn = $("qrResultBtn");
     const shareResultBtn = $("shareResultBtn");
 
     const tabKv = $("tabKv");
@@ -966,13 +1085,25 @@
     const linksList = $("linksList");
     const toastEl = $("toast");
 
+    const qrModal = $("qrModal");
+    const qrTitle = $("qrTitle");
+    const qrCanvas = $("qrCanvas");
+    const qrUrlEl = $("qrUrl");
+    const qrCloseBtn = $("qrCloseBtn");
+    const qrCopyBtn = $("qrCopyBtn");
+    const qrDownloadBtn = $("qrDownloadBtn");
+
     let token = localStorage.getItem(TOKEN_KEY) || "";
     let kvLinks = [];
     let staticLinks = [];
     let activeTab = "kv";
     let editingAlias = null;
+    let editingExpiresAt = null;
     let lastCreatedUrl = "";
     let deferredInstallPrompt = null;
+    let activeQrUrl = "";
+    let activeQrSlug = "link";
+    let lastFocus = null;
 
     // 1. Register Service Worker for PWA + Android Web Share Target
     if ("serviceWorker" in navigator) {
@@ -1071,6 +1202,12 @@
         .replace(/[^a-z0-9/_-]/g, "");
     }
 
+    function finalizeAlias(raw) {
+      return sanitizeAliasLive(raw)
+        .replace(/\/{2,}/g, "/")
+        .replace(/^[/\-_]+|[/\-_]+$/g, "");
+    }
+
     function randomSlug(len = 5) {
       const chars = "abcdefghjkmnpqrstuvwxyz23456789";
       const arr = new Uint8Array(len);
@@ -1099,7 +1236,7 @@
     }
 
     function checkStaticConflict() {
-      const val = sanitizeAliasLive(aliasInput.value).replace(/\/+$/, "");
+      const val = finalizeAlias(aliasInput.value);
       if (!val) {
         showBanner(conflictBanner, "");
         return;
@@ -1120,6 +1257,389 @@
         showBanner(conflictBanner, "");
       }
     }
+
+    // === Pure-JS ISO/IEC 18004 QR Code Generator (Byte mode, EC Level M, V1–V10) ===
+    const QR = (() => {
+      const PARAMS = [
+        null,
+        [26, 10, 1, 16, 0, 0],
+        [44, 16, 1, 28, 0, 0],
+        [70, 26, 1, 44, 0, 0],
+        [100, 18, 2, 32, 0, 0],
+        [134, 24, 2, 43, 0, 0],
+        [172, 16, 4, 27, 0, 0],
+        [196, 18, 4, 31, 0, 0],
+        [242, 22, 2, 38, 2, 39],
+        [292, 22, 3, 36, 2, 37],
+        [346, 26, 4, 43, 1, 44],
+      ];
+      const ALIGN = [
+        [], [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34],
+        [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50],
+      ];
+      const VER_INFO = { 7: 0x07c94, 8: 0x085bc, 9: 0x09a99, 10: 0x0a4d3 };
+      const EXP = new Uint8Array(512);
+      const LOG = new Uint8Array(256);
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        EXP[i] = x;
+        LOG[x] = i;
+        x <<= 1;
+        if (x & 0x100) x ^= 0x11d;
+      }
+      for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+
+      const gfMul = (a, b) => (a && b ? EXP[LOG[a] + LOG[b]] : 0);
+
+      function rsEncode(data, ecLen) {
+        let poly = [1];
+        for (let i = 0; i < ecLen; i++) {
+          const nxt = new Array(poly.length + 1).fill(0);
+          const f = EXP[i];
+          for (let j = 0; j < poly.length; j++) {
+            nxt[j] ^= poly[j];
+            nxt[j + 1] ^= gfMul(poly[j], f);
+          }
+          poly = nxt;
+        }
+        const rem = new Array(ecLen).fill(0);
+        for (const b of data) {
+          const factor = b ^ rem.shift();
+          rem.push(0);
+          if (factor) {
+            for (let i = 0; i < ecLen; i++) rem[i] ^= gfMul(poly[i + 1], factor);
+          }
+        }
+        return rem;
+      }
+
+      function formatBits(mask) {
+        const data = mask;
+        let rem = data;
+        for (let i = 0; i < 10; i++) rem = (rem << 1) ^ (((rem >> 9) & 1) * 0x537);
+        return ((data << 10) | rem) ^ 0x5412;
+      }
+
+      function encode(text) {
+        const raw = new TextEncoder().encode(text);
+        const n = raw.length;
+        let ver = 0;
+        for (let v = 1; v <= 10; v++) {
+          const [, , g1b, g1d, g2b, g2d] = PARAMS[v];
+          const cap = g1b * g1d + g2b * g2d;
+          const cb = v < 10 ? 8 : 16;
+          if (4 + cb + n * 8 <= cap * 8) { ver = v; break; }
+        }
+        if (!ver) throw new Error("URL too long for QR");
+
+        const [, ecLen, g1b, g1d, g2b, g2d] = PARAMS[ver];
+        const cap = g1b * g1d + g2b * g2d;
+        const cb = ver < 10 ? 8 : 16;
+        const bits = [];
+        const push = (val, len) => {
+          for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+        };
+
+        push(0b0100, 4);
+        push(n, cb);
+        for (const b of raw) push(b, 8);
+        push(0, Math.min(4, cap * 8 - bits.length));
+        while (bits.length % 8) bits.push(0);
+
+        const cw = [];
+        for (let i = 0; i < bits.length; i += 8) {
+          let v = 0;
+          for (let j = 0; j < 8; j++) v = (v << 1) | bits[i + j];
+          cw.push(v);
+        }
+        for (let tog = 0; cw.length < cap; tog ^= 1) cw.push(tog ? 0x11 : 0xec);
+
+        const bData = [], bEc = [];
+        let idx = 0;
+        for (let i = 0; i < g1b; i++) {
+          const blk = cw.slice(idx, idx + g1d); idx += g1d;
+          bData.push(blk); bEc.push(rsEncode(blk, ecLen));
+        }
+        for (let i = 0; i < g2b; i++) {
+          const blk = cw.slice(idx, idx + g2d); idx += g2d;
+          bData.push(blk); bEc.push(rsEncode(blk, ecLen));
+        }
+
+        const finalCw = [];
+        const maxD = Math.max(...bData.map((b) => b.length));
+        for (let i = 0; i < maxD; i++) {
+          for (const b of bData) if (i < b.length) finalCw.push(b[i]);
+        }
+        for (let i = 0; i < ecLen; i++) {
+          for (const b of bEc) finalCw.push(b[i]);
+        }
+
+        const size = 17 + 4 * ver;
+        const grid = Array.from({ length: size }, () => new Uint8Array(size));
+        const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
+        const setFunc = (r, c, val) => { grid[r][c] = val ? 1 : 0; isFunc[r][c] = 1; };
+
+        const drawFinder = (r0, c0) => {
+          for (let dr = -1; dr <= 7; dr++) {
+            for (let dc = -1; dc <= 7; dc++) {
+              const r = r0 + dr, c = c0 + dc;
+              if (r >= 0 && r < size && c >= 0 && c < size) {
+                const inOut = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+                const onB = dr === 0 || dr === 6 || dc === 0 || dc === 6;
+                const inC = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
+                setFunc(r, c, inOut && (onB || inC));
+              }
+            }
+          }
+        };
+        drawFinder(0, 0);
+        drawFinder(0, size - 7);
+        drawFinder(size - 7, 0);
+
+        for (let i = 8; i < size - 8; i++) {
+          setFunc(6, i, i % 2 === 0);
+          setFunc(i, 6, i % 2 === 0);
+        }
+
+        const pos = ALIGN[ver];
+        if (pos.length) {
+          const last = pos[pos.length - 1];
+          for (const r0 of pos) {
+            for (const c0 of pos) {
+              if ((r0 === 6 && c0 === 6) || (r0 === 6 && c0 === last) || (r0 === last && c0 === 6)) continue;
+              for (let dr = -2; dr <= 2; dr++) {
+                for (let dc = -2; dc <= 2; dc++) {
+                  setFunc(r0 + dr, c0 + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
+                }
+              }
+            }
+          }
+        }
+
+        for (let i = 0; i < 9; i++) {
+          if (i !== 6) { setFunc(8, i, 0); setFunc(i, 8, 0); }
+        }
+        for (let i = 0; i < 8; i++) {
+          setFunc(8, size - 1 - i, 0);
+          setFunc(size - 1 - i, 8, 0);
+        }
+        setFunc(size - 8, 8, 1);
+
+        if (ver >= 7) {
+          const vb = VER_INFO[ver];
+          for (let i = 0; i < 18; i++) {
+            const bit = (vb >> i) & 1;
+            const r = Math.floor(i / 3), c = size - 11 + (i % 3);
+            setFunc(r, c, bit);
+            setFunc(c, r, bit);
+          }
+        }
+
+        const dataBits = [];
+        for (const byte of finalCw) {
+          for (let i = 7; i >= 0; i--) dataBits.push((byte >> i) & 1);
+        }
+
+        let bi = 0, up = true;
+        for (let col = size - 1; col > 0; col -= 2) {
+          if (col === 6) col--;
+          for (let step = 0; step < size; step++) {
+            const r = up ? size - 1 - step : step;
+            for (let dc = 0; dc >= -1; dc--) {
+              const c = col + dc;
+              if (!isFunc[r][c]) grid[r][c] = bi < dataBits.length ? dataBits[bi++] : 0;
+            }
+          }
+          up = !up;
+        }
+
+        const maskCond = (m, r, c) => {
+          switch (m) {
+            case 0: return (r + c) % 2 === 0;
+            case 1: return r % 2 === 0;
+            case 2: return c % 3 === 0;
+            case 3: return (r + c) % 3 === 0;
+            case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+            case 5: return ((r * c) % 2) + ((r * c) % 3) === 0;
+            case 6: return (((r * c) % 2) + ((r * c) % 3)) % 2 === 0;
+            default: return (((r + c) % 2) + ((r * c) % 3)) % 2 === 0;
+          }
+        };
+
+        const coords1 = [
+          [8, 0], [8, 1], [8, 2], [8, 3], [8, 4], [8, 5], [8, 7], [8, 8],
+          [7, 8], [5, 8], [4, 8], [3, 8], [2, 8], [1, 8], [0, 8],
+        ];
+
+        const score = (mat) => {
+          let pen = 0, dark = 0;
+          for (let r = 0; r < size; r++) {
+            let run = 1;
+            dark += mat[r][0];
+            for (let c = 1; c < size; c++) {
+              dark += mat[r][c];
+              if (mat[r][c] === mat[r][c - 1]) run++;
+              else { if (run >= 5) pen += run - 2; run = 1; }
+            }
+            if (run >= 5) pen += run - 2;
+          }
+          for (let c = 0; c < size; c++) {
+            let run = 1;
+            for (let r = 1; r < size; r++) {
+              if (mat[r][c] === mat[r - 1][c]) run++;
+              else { if (run >= 5) pen += run - 2; run = 1; }
+            }
+            if (run >= 5) pen += run - 2;
+          }
+          for (let r = 0; r < size - 1; r++) {
+            for (let c = 0; c < size - 1; c++) {
+              const v = mat[r][c];
+              if (v === mat[r][c + 1] && v === mat[r + 1][c] && v === mat[r + 1][c + 1]) pen += 3;
+            }
+          }
+          pen += Math.floor(Math.abs(dark * 20 - size * size * 10) / (size * size)) * 10;
+          return pen;
+        };
+
+        let bestMat = null, bestPen = Infinity;
+        for (let m = 0; m < 8; m++) {
+          const mat = grid.map((row) => new Uint8Array(row));
+          for (let r = 0; r < size; r++) {
+            for (let c = 0; c < size; c++) {
+              if (!isFunc[r][c] && maskCond(m, r, c)) mat[r][c] ^= 1;
+            }
+          }
+          const fb = formatBits(m);
+          for (let i = 0; i < 15; i++) {
+            const [r, c] = coords1[i];
+            mat[r][c] = (fb >> (14 - i)) & 1;
+          }
+          for (let i = 0; i < 7; i++) mat[size - 1 - i][8] = (fb >> (14 - i)) & 1;
+          for (let i = 0; i < 8; i++) mat[8][size - 8 + i] = (fb >> (7 - i)) & 1;
+          const p = score(mat);
+          if (p < bestPen) { bestPen = p; bestMat = mat; }
+        }
+        return bestMat;
+      }
+
+      function drawToCanvas(canvas, text) {
+        const mat = encode(text);
+        const n = mat.length;
+        const quiet = 4;
+        const total = n + quiet * 2;
+        const px = 448;
+        const scale = Math.floor(px / total);
+        const actual = scale * total;
+        canvas.width = actual;
+        canvas.height = actual;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, actual, actual);
+        ctx.fillStyle = "#000000";
+        for (let r = 0; r < n; r++) {
+          for (let c = 0; c < n; c++) {
+            if (mat[r][c]) {
+              ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
+            }
+          }
+        }
+      }
+
+      return { drawToCanvas };
+    })();
+
+    function getModalFocusables() {
+      const modalBox = qrModal.querySelector(".modal");
+      if (!modalBox) return [];
+      return Array.from(
+        modalBox.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+      ).filter((el) => el.getClientRects().length > 0);
+    }
+
+    function resolveQrInfo(urlOrPath) {
+      const raw = String(urlOrPath || "").trim();
+      if (!raw) return null;
+      let fullUrl = "";
+      let pathLabel = "/";
+      if (/^https?:\/\//i.test(raw)) {
+        fullUrl = raw;
+        try {
+          pathLabel = new URL(raw).pathname || "/";
+        } catch {
+          pathLabel = raw;
+        }
+      } else {
+        pathLabel = raw.startsWith("/") ? raw : "/" + raw;
+        fullUrl = BASE_URL + pathLabel;
+      }
+      const slug = pathLabel.replace(/[^a-z0-9_-]/gi, "-").replace(/^-+|-+$/g, "") || "link";
+      return { fullUrl, pathLabel, slug };
+    }
+
+    function openQr(urlOrPath) {
+      const info = resolveQrInfo(urlOrPath);
+      if (!info) return;
+
+      if (!qrModal.classList.contains("open")) {
+        lastFocus = document.activeElement;
+      }
+
+      try {
+        activeQrUrl = info.fullUrl;
+        activeQrSlug = info.slug;
+        qrTitle.textContent = info.pathLabel;
+        qrUrlEl.textContent = info.fullUrl;
+        qrUrlEl.href = info.fullUrl;
+        QR.drawToCanvas(qrCanvas, activeQrUrl);
+        qrModal.classList.add("open");
+        qrCloseBtn.focus();
+      } catch (e) {
+        lastFocus = null;
+        showToast(e.message || "Could not generate QR");
+      }
+    }
+
+    function closeQr() {
+      if (!qrModal.classList.contains("open")) return;
+      qrModal.classList.remove("open");
+      if (lastFocus && typeof lastFocus.focus === "function") {
+        lastFocus.focus();
+      }
+      lastFocus = null;
+    }
+
+    qrCloseBtn.addEventListener("click", closeQr);
+    qrModal.addEventListener("click", (e) => { if (e.target === qrModal) closeQr(); });
+    qrCopyBtn.addEventListener("click", () => copyText(activeQrUrl));
+    qrDownloadBtn.addEventListener("click", () => {
+      const a = document.createElement("a");
+      a.download = `drrkm-${activeQrSlug}-qr.png`;
+      a.href = qrCanvas.toDataURL("image/png");
+      a.click();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!qrModal.classList.contains("open")) return;
+      if (e.key === "Escape") {
+        closeQr();
+        return;
+      }
+      if (e.key === "Tab") {
+        const focusables = getModalFocusables();
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first || !qrModal.contains(document.activeElement)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else if (document.activeElement === last || !qrModal.contains(document.activeElement)) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
 
     // API calls
     async function apiFetch(path, options = {}) {
@@ -1222,6 +1742,22 @@
       }
     });
 
+    hardReloadBtn.addEventListener("click", async () => {
+      hardReloadBtn.disabled = true;
+      hardReloadBtn.textContent = "Updating...";
+      try {
+        if ("caches" in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map((k) => caches.delete(k)));
+        }
+        if ("serviceWorker" in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map((r) => r.update().catch(() => {})));
+        }
+      } catch {}
+      window.location.reload();
+    });
+
     logoutBtn.addEventListener("click", () => lockApp());
 
     // Form events
@@ -1265,10 +1801,15 @@
 
     function resetEditMode() {
       editingAlias = null;
+      editingExpiresAt = null;
+      ttlKeepOption.hidden = true;
+      ttlKeepOption.disabled = true;
+      ttlKeepOption.textContent = "Keep existing expiry";
       formHeading.textContent = "Create Instant Link";
       saveBtn.textContent = "Create & Copy Link";
       cancelEditBtn.classList.add("hidden");
       linkForm.reset();
+      ttlSelect.value = "0";
       showBanner(conflictBanner, "");
       showBanner(formError, "");
     }
@@ -1285,9 +1826,10 @@
         dest = "https://" + dest;
       }
 
-      const alias = sanitizeAliasLive(aliasInput.value).replace(/\/+$/, "");
+      const alias = finalizeAlias(aliasInput.value);
       const note = noteInput.value.trim();
-      const ttlSeconds = Number(ttlSelect.value) || 0;
+      const preserveExpiry = ttlSelect.value === "keep";
+      const ttlSeconds = preserveExpiry ? 0 : (Number(ttlSelect.value) || 0);
       const prevAlias = editingAlias;
 
       saveBtn.disabled = true;
@@ -1302,6 +1844,8 @@
             url: dest,
             note,
             ttlSeconds,
+            preserveExpiry,
+            existingExpiresAt: preserveExpiry ? editingExpiresAt : null,
             overwrite: Boolean(prevAlias && alias === prevAlias),
           }),
         });
@@ -1334,6 +1878,10 @@
       if (lastCreatedUrl) copyText(lastCreatedUrl);
     });
 
+    qrResultBtn.addEventListener("click", () => {
+      if (lastCreatedUrl) openQr(lastCreatedUrl);
+    });
+
     shareResultBtn.addEventListener("click", async () => {
       if (!lastCreatedUrl || !navigator.share) return;
       try {
@@ -1358,14 +1906,17 @@
 
     refreshBtn.addEventListener("click", async () => {
       refreshBtn.disabled = true;
-      refreshBtn.textContent = "Reloading...";
+      refreshBtn.textContent = "Syncing...";
       try {
-        if ("caches" in window) {
-          const keys = await caches.keys();
-          await Promise.all(keys.map((k) => caches.delete(k)));
+        if (token) {
+          await Promise.all([loadKvLinks(false), loadStaticLinks()]);
+        } else {
+          await loadStaticLinks();
         }
-      } catch {}
-      window.location.reload();
+      } finally {
+        refreshBtn.disabled = false;
+        refreshBtn.textContent = "Refresh";
+      }
     });
 
     searchInput.addEventListener("input", renderList);
@@ -1399,9 +1950,10 @@
                 <div class="item-top">
                   <a class="item-short" href="${escapeHtml(l.shortUrl)}" target="_blank" rel="noopener">/${escapeHtml(l.alias)}</a>
                   <div class="item-btns">
-                    <button class="btn btn-ghost btn-mini" data-action="copy" data-url="${escapeHtml(l.shortUrl)}">Copy</button>
-                    <button class="btn btn-ghost btn-mini" data-action="edit" data-alias="${escapeHtml(l.alias)}">Edit</button>
-                    <button class="btn btn-danger btn-mini" data-action="delete" data-alias="${escapeHtml(l.alias)}">Del</button>
+                    <button class="btn btn-ghost btn-mini" type="button" data-action="copy" data-url="${escapeHtml(l.shortUrl)}">Copy</button>
+                    <button class="btn btn-ghost btn-mini" type="button" data-action="qr" data-url="${escapeHtml(l.shortUrl)}">QR</button>
+                    <button class="btn btn-ghost btn-mini" type="button" data-action="edit" data-alias="${escapeHtml(l.alias)}">Edit</button>
+                    <button class="btn btn-danger btn-mini" type="button" data-action="delete" data-alias="${escapeHtml(l.alias)}">Del</button>
                   </div>
                 </div>
                 <div class="item-target">${escapeHtml(l.url)}</div>
@@ -1442,7 +1994,8 @@
               <div class="item-top">
                 <a class="item-short" href="${escapeHtml(full)}" target="_blank" rel="noopener">${escapeHtml(r.path)}</a>
                 <div class="item-btns">
-                  <button class="btn btn-ghost btn-mini" data-action="copy" data-url="${escapeHtml(full)}">Copy</button>
+                  <button class="btn btn-ghost btn-mini" type="button" data-action="copy" data-url="${escapeHtml(full)}">Copy</button>
+                  <button class="btn btn-ghost btn-mini" type="button" data-action="qr" data-url="${escapeHtml(full)}">QR</button>
                 </div>
               </div>
               <div class="item-target">${escapeHtml(r.target)}</div>
@@ -1469,6 +2022,11 @@
         return;
       }
 
+      if (action === "qr") {
+        openQr(btn.dataset.url);
+        return;
+      }
+
       if (action === "edit") {
         const found = kvLinks.find((l) => l.alias === btn.dataset.alias);
         if (!found) return;
@@ -1479,7 +2037,19 @@
         urlInput.value = found.url;
         aliasInput.value = found.alias;
         noteInput.value = found.note || "";
-        ttlSelect.value = "0";
+        if (found.expiresAt && Date.parse(found.expiresAt) > Date.now()) {
+          ttlKeepOption.hidden = false;
+          ttlKeepOption.disabled = false;
+          ttlKeepOption.textContent = `Keep existing (${formatDateDDMMYYYY(found.expiresAt)})`;
+          ttlSelect.value = "keep";
+          editingExpiresAt = found.expiresAt;
+        } else {
+          ttlKeepOption.hidden = true;
+          ttlKeepOption.disabled = true;
+          ttlKeepOption.textContent = "Keep existing expiry";
+          ttlSelect.value = "0";
+          editingExpiresAt = null;
+        }
         showBanner(formError, "");
         checkStaticConflict();
         window.scrollTo({ top: 0, behavior: "smooth" });

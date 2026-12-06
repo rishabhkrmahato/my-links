@@ -90,12 +90,42 @@ function normalizeAlias(raw) {
 function validateAlias(alias) {
   if (!alias) return "Alias cannot be empty.";
   if (alias.includes("..")) return "Alias cannot contain '..'.";
+  const first = alias.split("/")[0];
+  if (
+    first.startsWith("_") ||
+    first.startsWith(".") ||
+    RESERVED_FIRST_SEGMENTS.has(first)
+  ) {
+    return `/${first} is a reserved path.`;
+  }
   if (!ALIAS_RE.test(alias)) {
     return "Use lowercase letters, numbers, '-', '_', or '/' (1–80 chars, cannot start/end with symbols).";
   }
-  const first = alias.split("/")[0];
-  if (RESERVED_FIRST_SEGMENTS.has(first)) {
-    return `/${first} is a reserved path.`;
+  return null;
+}
+
+async function findStaticConflict(alias, request, env) {
+  if (!env || !env.ASSETS || typeof env.ASSETS.fetch !== "function") {
+    return null;
+  }
+  try {
+    const res = await env.ASSETS.fetch(new Request(new URL("/routes.json", request.url)));
+    if (!res || !res.ok) return null;
+    const data = await res.json();
+    const routes = Array.isArray(data && data.routes) ? data.routes : [];
+    for (const r of routes) {
+      const rawPath = typeof r.path === "string" ? r.path : "";
+      const p = rawPath.replace(/^\/+|\/+$/g, "").toLowerCase();
+      if (!p) continue;
+      if (p.endsWith("/*")) {
+        const prefix = p.slice(0, -1);
+        if (alias.startsWith(prefix)) return rawPath;
+      } else if (p === alias) {
+        return rawPath;
+      }
+    }
+  } catch {
+    return null;
   }
   return null;
 }
@@ -111,12 +141,16 @@ function generateRandomAlias(length = 5) {
   return out;
 }
 
-function extractCreatedAt(raw) {
-  if (!raw || !raw.startsWith("{")) return null;
+function parseRecordFields(raw) {
+  if (!raw || !raw.startsWith("{")) return { createdAt: null, expiresAt: null };
   try {
-    return JSON.parse(raw).createdAt || null;
+    const parsed = JSON.parse(raw);
+    return {
+      createdAt: typeof parsed.createdAt === "string" ? parsed.createdAt : null,
+      expiresAt: typeof parsed.expiresAt === "string" ? parsed.expiresAt : null,
+    };
   } catch {
-    return null;
+    return { createdAt: null, expiresAt: null };
   }
 }
 
@@ -134,17 +168,39 @@ async function listAllLinks(kv) {
   }
 
   const links = [];
+  const missingKeys = [];
+
   for (const k of keys) {
     const meta = k.metadata && typeof k.metadata === "object" ? k.metadata : null;
-    let url = meta && typeof meta.url === "string" ? meta.url : "";
-    let note = meta && typeof meta.note === "string" ? meta.note : "";
-    let createdAt = meta && typeof meta.createdAt === "string" ? meta.createdAt : "";
-    let updatedAt = meta && typeof meta.updatedAt === "string" ? meta.updatedAt : createdAt;
+    const url = meta && typeof meta.url === "string" ? meta.url : "";
+    if (url) {
+      const createdAt = typeof meta.createdAt === "string" ? meta.createdAt : "";
+      links.push({
+        alias: k.name,
+        shortUrl: `${BASE_URL}/${k.name}`,
+        url,
+        note: typeof meta.note === "string" ? meta.note : "",
+        createdAt,
+        updatedAt: typeof meta.updatedAt === "string" ? meta.updatedAt : createdAt,
+        expiresAt: k.expiration ? new Date(k.expiration * 1000).toISOString() : null,
+      });
+    } else {
+      missingKeys.push(k);
+    }
+  }
 
-    // Fallback for any key added manually in Cloudflare dashboard without metadata
-    if (!url) {
-      const raw = await kv.get(k.name);
+  // Fallback for any key added manually in Cloudflare dashboard without metadata (batched in chunks of 25)
+  for (let i = 0; i < missingKeys.length; i += 25) {
+    const chunk = missingKeys.slice(i, i + 25);
+    const values = await Promise.all(chunk.map((k) => kv.get(k.name)));
+    for (let j = 0; j < chunk.length; j++) {
+      const k = chunk[j];
+      const raw = values[j];
       if (!raw) continue;
+      let url = "";
+      let note = "";
+      let createdAt = "";
+      let updatedAt = "";
       if (raw.startsWith("{")) {
         try {
           const parsed = JSON.parse(raw);
@@ -158,18 +214,16 @@ async function listAllLinks(kv) {
       } else {
         url = raw.trim();
       }
+      links.push({
+        alias: k.name,
+        shortUrl: `${BASE_URL}/${k.name}`,
+        url,
+        note,
+        createdAt,
+        updatedAt,
+        expiresAt: k.expiration ? new Date(k.expiration * 1000).toISOString() : null,
+      });
     }
-
-    const expiresAt = k.expiration ? new Date(k.expiration * 1000).toISOString() : null;
-    links.push({
-      alias: k.name,
-      shortUrl: `${BASE_URL}/${k.name}`,
-      url,
-      note,
-      createdAt,
-      updatedAt,
-      expiresAt,
-    });
   }
 
   links.sort((a, b) => (b.updatedAt || b.createdAt || "").localeCompare(a.updatedAt || a.createdAt || ""));
@@ -214,6 +268,8 @@ export async function onRequestPost({ request, env }) {
   let alias = normalizeAlias(body.alias);
   const previousAlias = normalizeAlias(body.previousAlias);
   const overwrite = Boolean(body.overwrite);
+  const preserveExpiry = Boolean(body.preserveExpiry);
+  const bodyExistingExpiresAt = typeof body.existingExpiresAt === "string" ? body.existingExpiresAt.trim() : "";
   const note = String(body.note || "").trim().slice(0, 140);
   const ttlSeconds = body.ttlSeconds ? Number(body.ttlSeconds) : 0;
 
@@ -237,6 +293,17 @@ export async function onRequestPost({ request, env }) {
     }
   }
 
+  const staticConflict = await findStaticConflict(alias, request, env);
+  if (staticConflict) {
+    return jsonResponse(
+      {
+        ok: false,
+        error: `/${alias} is a permanent route in _redirects and cannot be created in KV.`,
+      },
+      409
+    );
+  }
+
   const isRenaming = Boolean(previousAlias && previousAlias !== alias);
   const canOverwriteTarget = overwrite && (!previousAlias || previousAlias === alias);
 
@@ -254,19 +321,42 @@ export async function onRequestPost({ request, env }) {
         409
       );
     }
-    existingCreatedAt = extractCreatedAt(existingTargetRaw);
+    existingCreatedAt = parseRecordFields(existingTargetRaw).createdAt;
   }
 
+  let prevRaw = null;
   if (isRenaming) {
-    const prevRaw = await env.LINKS.get(previousAlias);
-    existingCreatedAt = extractCreatedAt(prevRaw) || existingCreatedAt;
+    prevRaw = await env.LINKS.get(previousAlias);
+    existingCreatedAt = parseRecordFields(prevRaw).createdAt || existingCreatedAt;
   }
 
   const nowIso = new Date().toISOString();
-  const expiresAt =
-    Number.isFinite(ttlSeconds) && ttlSeconds >= 60
-      ? new Date(Date.now() + ttlSeconds * 1000).toISOString()
-      : null;
+  let resolvedTtl = Number.isFinite(ttlSeconds) && ttlSeconds >= 60 ? Math.floor(ttlSeconds) : 0;
+  let expiresAt = resolvedTtl
+    ? new Date(Date.now() + resolvedTtl * 1000).toISOString()
+    : null;
+
+  if (preserveExpiry && !(Number.isFinite(ttlSeconds) && ttlSeconds > 0)) {
+    const sourceRaw = isRenaming ? prevRaw : existingTargetRaw;
+    const storedExpiresAt = parseRecordFields(sourceRaw).expiresAt;
+    let existingExpMs = NaN;
+    for (const candidateIso of [storedExpiresAt, bodyExistingExpiresAt]) {
+      if (typeof candidateIso === "string" && candidateIso.trim()) {
+        const parsedMs = Date.parse(candidateIso.trim());
+        if (Number.isFinite(parsedMs)) {
+          existingExpMs = parsedMs;
+          break;
+        }
+      }
+    }
+    if (Number.isFinite(existingExpMs)) {
+      const remainingSeconds = Math.floor((existingExpMs - Date.now()) / 1000);
+      if (Number.isFinite(remainingSeconds) && remainingSeconds > 0) {
+        resolvedTtl = Math.max(60, remainingSeconds);
+        expiresAt = new Date(Date.now() + resolvedTtl * 1000).toISOString();
+      }
+    }
+  }
 
   const record = {
     alias,
@@ -277,19 +367,27 @@ export async function onRequestPost({ request, env }) {
     expiresAt,
   };
 
-  // Keep KV metadata well within Cloudflare's 1024-byte limit
-  const metaUrl = cleanUrl.length <= 650 ? cleanUrl : "";
-  const putOptions = {
-    metadata: {
-      url: metaUrl,
-      note: note.slice(0, 140),
-      createdAt: record.createdAt,
-      updatedAt: record.updatedAt,
-    },
-  };
+  // Enforce Cloudflare KV's strict 1024-byte UTF-8 metadata limit
+  const enc = new TextEncoder();
+  const buildMeta = (u, n) => ({
+    url: u,
+    note: n,
+    createdAt: record.createdAt,
+    updatedAt: record.updatedAt,
+  });
+  let meta = buildMeta(cleanUrl, note);
+  if (enc.encode(JSON.stringify(meta)).length > 1024) {
+    meta = buildMeta("", note);
+  }
+  while (enc.encode(JSON.stringify(meta)).length > 1024 && meta.note.length > 0) {
+    const chars = Array.from(meta.note);
+    chars.pop();
+    meta.note = chars.join("");
+  }
 
-  if (Number.isFinite(ttlSeconds) && ttlSeconds >= 60) {
-    putOptions.expirationTtl = Math.floor(ttlSeconds);
+  const putOptions = { metadata: meta };
+  if (resolvedTtl >= 60) {
+    putOptions.expirationTtl = resolvedTtl;
   }
 
   try {

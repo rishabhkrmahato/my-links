@@ -1,8 +1,9 @@
-const CACHE_NAME = "drrkm-maker-v5";
+const CACHE_NAME = "drrkm-maker-v6";
 const SHELL_FILES = [
   "/maker/",
   "/maker/index.html",
   "/maker/manifest.webmanifest",
+  "/maker/favicon.svg",
   "/maker/icon-192.png",
   "/maker/icon-512.png",
   "/maker/icon-maskable-192.png",
@@ -32,16 +33,20 @@ self.addEventListener("fetch", (event) => {
   }
 
   if (url.pathname.startsWith("/maker/")) {
+    const cacheable = !url.search;
     event.respondWith(
       fetch(event.request)
         .then((res) => {
-          if (res.ok) {
+          if (res.ok && cacheable) {
             const copy = res.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
           }
           return res;
         })
-        .catch(() => caches.match(event.request).then((r) => r || caches.match("/maker/index.html")))
+        .catch(() =>
+          (cacheable ? caches.match(event.request) : Promise.resolve(null))
+            .then((r) => r || caches.match("/maker/index.html"))
+        )
     );
   }
 });

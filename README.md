@@ -94,14 +94,15 @@ my-links/
 ├── index.html                    # Personal link hub, Emerald/Violet spotlights, router & offline QR
 ├── 404.html                      # Auto-pausing fallback with typo rescue & autocomplete
 ├── mail/                         # Direct mailto: helper route (/mail)
-├── maker/                        # Password-protected Link Maker PWA (/maker, self-contained icons)
+├── maker/                        # Password-protected Link Maker PWA (/maker, favicon.svg + self-contained icons)
 ├── functions/
 │   ├── [[path]].js               # Root KV resolver for unlisted quick links
 │   └── _api/links.js             # Authenticated KV API powering the Link Maker PWA
 ├── scripts/
 │   └── sync_repo.py              # Regenerates README.md, _routes.json & routes.json
-└── .github/workflows/
-    └── sync-and-deploy.yml       # Auto-syncs on push; deploys only on [deploy]
+├── .github/workflows/
+│   └── sync-and-deploy.yml       # Auto-syncs on push; deploys only on [deploy]
+└── LICENSE                       # MIT License at repository root
 ```
 
 ---
@@ -122,7 +123,7 @@ A quick public-safe reference so this repo still makes instant sense months from
 * **Keeping it synced:**
   * Updating the icon image with the **same filename & extension** (`favicon.png`) in `rishabhkrmahato.github.io` propagates here automatically with **zero commits**.
   * If you ever change the **extension or path** (e.g., `favicon.png` → `favicon.svg` or `.ico`), update the single `/_assets/favicon` line in [`_redirects`](./_redirects) and push with `[deploy]`.
-* **Local exception (`/maker`):** The Link Maker PWA intentionally keeps its own local cyan chain-link icons inside `maker/` (`icon-192.png`, `icon-512.png`, `icon-maskable-*.png`) so the installed Android app stays visually distinct and self-contained offline.
+* **Local exception (`/maker`):** The Link Maker PWA intentionally keeps its own local cyan chain-link icons inside `maker/` (`favicon.svg`, `icon-192.png`, `icon-512.png`, `icon-maskable-*.png`) so the installed Windows/Android app stays visually distinct and self-contained offline.
 
 ### 3. Adding New Links
 * **Permanent / public link:** Add a lowercase `302` rule above the `Internal & Cross-Repo Assets` / `DYNAMIC RULES` blocks in [`_redirects`](./_redirects). Grouping multiple aliases to the same destination URL automatically merges them into one clean row in this README and one card on the home page (with an alias switcher inside the QR modal).
@@ -144,8 +145,8 @@ If you ever migrate, debug, or rotate credentials, these are the exact names exp
 * **Workers & KV free tier:** **100,000** Function requests/day and **100,000** KV reads/day (resets daily at **00:00 UTC / 05:30 IST**). Permanent `_redirects` links never touch this quota.
 * **Privacy boundary:** `_redirects` and `routes.json` are public. Never place private or token-bearing URLs in `_redirects` — always use `/maker` (KV) for those.
 
-### 6. Refreshing PWA Icons or Cache on Android
+### 6. Refreshing PWA Icons or Cache on Android & Windows
 If you ever tweak files inside `maker/` (like icons or `manifest.webmanifest`):
-1. Bump `CACHE_NAME` in `maker/sw.js` (e.g., `drrkm-maker-v4` → `v5`).
+1. Bump `CACHE_NAME` in `maker/sw.js` (e.g., `drrkm-maker-v5` → `drrkm-maker-v6`).
 2. Push with `[deploy]` and wait ~1 minute for Cloudflare to finish.
-3. Tap **Refresh** inside `/maker` for code updates, or uninstall & reinstall the **DRRKM Links** PWA on Android to force an immediate adaptive-icon refresh.
+3. Tap **Update** in the `/maker` header to clear cached PWA assets & reload (vs **Refresh**, which syncs live KV & `_redirects` lists without losing form drafts), or uninstall & reinstall the **DRRKM Links** PWA on Android/Windows to refresh app icons.
