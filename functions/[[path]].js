@@ -30,7 +30,12 @@ export async function onRequest(context) {
   }
 
   const firstSegment = slug.split("/")[0];
-  if (RESERVED_PREFIXES.has(firstSegment) || SKIP_EXTENSIONS_RE.test(slug)) {
+  if (
+    firstSegment.startsWith("_") ||
+    firstSegment.startsWith(".") ||
+    RESERVED_PREFIXES.has(firstSegment) ||
+    SKIP_EXTENSIONS_RE.test(slug)
+  ) {
     return context.next();
   }
 

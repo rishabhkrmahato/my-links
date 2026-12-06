@@ -19,6 +19,7 @@
     "/maker/*",
     "/gh/*",
     "/io/*",
+    "/_assets/favicon",
     "/me",
     "/gh",
     "/web",
@@ -43,6 +44,6 @@
     "/wa",
     "/upi",
     "/pay",
-    "/_assets/favicon"
+    "/mygists"
   ]
 }

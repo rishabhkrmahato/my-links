@@ -1,6 +1,6 @@
 {
   "baseUrl": "https://drrkm.pages.dev",
-  "count": 27,
+  "count": 28,
   "sections": [
     {
       "title": "Identity & Main Hubs",
@@ -241,6 +241,15 @@
           "status": "302",
           "dynamic": false,
           "isStaticPage": false
+        },
+        {
+          "paths": [
+            "/mygists"
+          ],
+          "target": "https://github.com/rishabhkrmahato/my-gists/blob/main/README.md",
+          "status": "302",
+          "dynamic": false,
+          "isStaticPage": false
         }
       ]
     },
@@ -424,6 +433,13 @@
       "isStaticPage": false
     },
     {
+      "path": "/mail",
+      "target": "Direct email helper (mail/index.html)",
+      "section": "Messaging & Contact",
+      "dynamic": false,
+      "isStaticPage": true
+    },
+    {
       "path": "/upi",
       "target": "https://rishabhkrmahato.github.io/upi.html",
       "section": "Projects & Web Tools",
@@ -433,6 +449,13 @@
     {
       "path": "/pay",
       "target": "https://rishabhkrmahato.github.io/upi.html",
+      "section": "Projects & Web Tools",
+      "dynamic": false,
+      "isStaticPage": false
+    },
+    {
+      "path": "/mygists",
+      "target": "https://github.com/rishabhkrmahato/my-gists/blob/main/README.md",
       "section": "Projects & Web Tools",
       "dynamic": false,
       "isStaticPage": false
@@ -450,13 +473,6 @@
       "section": "Dynamic Shortcuts",
       "dynamic": true,
       "isStaticPage": false
-    },
-    {
-      "path": "/mail",
-      "target": "Direct email helper (mail/index.html)",
-      "section": "Messaging & Contact",
-      "dynamic": false,
-      "isStaticPage": true
     }
   ]
 }

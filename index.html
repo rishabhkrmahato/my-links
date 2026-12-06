@@ -31,11 +31,14 @@
       --muted: #94a3b8;
       --dim: #64748b;
       --cyan: #22d3ee;
+      --cyan-deep: #06b6d4;
       --blue: #3b82f6;
       --emerald: #34d399;
       --emerald-deep: #10b981;
       --violet: #a78bfa;
       --violet-deep: #8b5cf6;
+      --amber: #fbbf24;
+      --amber-deep: #f59e0b;
       --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
       --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
@@ -182,12 +185,28 @@
     html[data-theme="light"] .theme-btn .icon-sun { display: none; }
     html[data-theme="light"] .theme-btn .icon-moon { display: block; }
 
-    /* Featured Spotlight Cards (/web & /gh) */
+    /* Featured Spotlight Cards (/web & /gh) + Star Projects Bento */
     .spotlight-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .projects-grid .spotlight-card {
+      padding: 14px 16px 13px;
+      gap: 9px;
+    }
+
+    .projects-grid .spot-title {
+      font-size: 1.04rem;
     }
 
     .spotlight-card {
@@ -271,6 +290,62 @@
       background: rgba(139, 92, 246, 0.14);
     }
 
+    /* Palette B: Cyan for Star Project Tool (de-reddit) */
+    .spotlight-card.spot-cyan {
+      border-color: rgba(34, 211, 238, 0.34);
+      background: linear-gradient(155deg, rgba(8, 32, 44, 0.92), rgba(7, 10, 14, 0.98));
+      box-shadow: 0 14px 44px -22px rgba(34, 211, 238, 0.4);
+    }
+
+    .spotlight-card.spot-cyan::before {
+      background: linear-gradient(90deg, transparent, var(--cyan-deep), var(--cyan), transparent);
+    }
+
+    .spotlight-card.spot-cyan:hover {
+      border-color: rgba(34, 211, 238, 0.66);
+      transform: translateY(-2px);
+      box-shadow: 0 18px 48px -20px rgba(34, 211, 238, 0.48);
+    }
+
+    .spotlight-card.spot-cyan .spot-kicker,
+    .spotlight-card.spot-cyan .spot-path,
+    .spotlight-card.spot-cyan:hover .spot-arrow {
+      color: var(--cyan);
+    }
+
+    .spotlight-card.spot-cyan .btn-ghost:hover {
+      border-color: rgba(34, 211, 238, 0.55);
+      background: rgba(34, 211, 238, 0.14);
+    }
+
+    /* Palette B: Amber for Star Project Guides (my-gists) */
+    .spotlight-card.spot-amber {
+      border-color: rgba(251, 191, 36, 0.34);
+      background: linear-gradient(155deg, rgba(40, 26, 8, 0.92), rgba(10, 9, 8, 0.98));
+      box-shadow: 0 14px 44px -22px rgba(245, 158, 11, 0.38);
+    }
+
+    .spotlight-card.spot-amber::before {
+      background: linear-gradient(90deg, transparent, var(--amber-deep), var(--amber), transparent);
+    }
+
+    .spotlight-card.spot-amber:hover {
+      border-color: rgba(251, 191, 36, 0.66);
+      transform: translateY(-2px);
+      box-shadow: 0 18px 48px -20px rgba(245, 158, 11, 0.46);
+    }
+
+    .spotlight-card.spot-amber .spot-kicker,
+    .spotlight-card.spot-amber .spot-path,
+    .spotlight-card.spot-amber:hover .spot-arrow {
+      color: var(--amber);
+    }
+
+    .spotlight-card.spot-amber .btn-ghost:hover {
+      border-color: rgba(251, 191, 36, 0.55);
+      background: rgba(245, 158, 11, 0.14);
+    }
+
     .spot-top {
       display: flex;
       align-items: center;
@@ -317,10 +392,17 @@
       z-index: 1;
     }
 
+    .spot-tagline {
+      font-size: 0.81rem;
+      color: var(--muted);
+      line-height: 1.38;
+      margin-bottom: 4px;
+    }
+
     .spot-dest {
       font-family: var(--mono);
-      font-size: 0.78rem;
-      color: var(--muted);
+      font-size: 0.75rem;
+      color: var(--dim);
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -509,8 +591,8 @@
     /* Route Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(262px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 9px;
     }
 
     .route-card {
@@ -518,11 +600,11 @@
       background: linear-gradient(180deg, rgba(14, 17, 26, 0.9), rgba(8, 9, 14, 0.96));
       border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: 15px;
-      padding: 13px 14px;
+      padding: 11px 13px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       transition: border-color 0.16s ease, transform 0.16s ease, background 0.16s ease;
     }
 
@@ -896,7 +978,8 @@
     }
 
     @media (max-width: 600px) {
-      .spotlight-grid { grid-template-columns: 1fr; }
+      .spotlight-grid,
+      .projects-grid { grid-template-columns: 1fr; }
       .cmd-form { flex-direction: column; }
       .btn-primary { padding: 11px 16px; }
       .kbd { display: none; }
@@ -918,11 +1001,14 @@
       --muted: #475569;
       --dim: #64748b;
       --cyan: #0891b2;
+      --cyan-deep: #0e7490;
       --blue: #2563eb;
       --emerald: #059669;
       --emerald-deep: #047857;
       --violet: #7c3aed;
       --violet-deep: #6d28d9;
+      --amber: #d97706;
+      --amber-deep: #b45309;
     }
 
     html[data-theme="light"] body::before {
@@ -990,6 +1076,40 @@
       border-color: rgba(124, 58, 237, 0.5);
       background: rgba(124, 58, 237, 0.1);
       color: var(--violet-deep);
+    }
+
+    html[data-theme="light"] .spotlight-card.spot-cyan {
+      background: linear-gradient(155deg, #ecfeff 0%, #ffffff 74%);
+      border-color: rgba(8, 145, 178, 0.28);
+      box-shadow: 0 12px 32px -18px rgba(8, 145, 178, 0.22);
+    }
+
+    html[data-theme="light"] .spotlight-card.spot-cyan:hover {
+      border-color: rgba(8, 145, 178, 0.58);
+      box-shadow: 0 16px 38px -18px rgba(8, 145, 178, 0.3);
+    }
+
+    html[data-theme="light"] .spotlight-card.spot-cyan .btn-ghost:hover {
+      border-color: rgba(8, 145, 178, 0.5);
+      background: rgba(8, 145, 178, 0.1);
+      color: var(--cyan-deep);
+    }
+
+    html[data-theme="light"] .spotlight-card.spot-amber {
+      background: linear-gradient(155deg, #fffbeb 0%, #ffffff 74%);
+      border-color: rgba(217, 119, 6, 0.28);
+      box-shadow: 0 12px 32px -18px rgba(217, 119, 6, 0.22);
+    }
+
+    html[data-theme="light"] .spotlight-card.spot-amber:hover {
+      border-color: rgba(217, 119, 6, 0.58);
+      box-shadow: 0 16px 38px -18px rgba(217, 119, 6, 0.3);
+    }
+
+    html[data-theme="light"] .spotlight-card.spot-amber .btn-ghost:hover {
+      border-color: rgba(217, 119, 6, 0.5);
+      background: rgba(217, 119, 6, 0.1);
+      color: var(--amber-deep);
     }
 
     html[data-theme="light"] .router-card {
@@ -1155,6 +1275,7 @@
 
     <!-- Featured Primary Destinations -->
     <section class="spotlight-grid" id="spotlightGrid" aria-label="Primary destinations"></section>
+    <section class="projects-grid" id="projectsGrid" aria-label="Star projects"></section>
 
     <!-- Slim Command Bar -->
     <section class="router-card">
@@ -1287,15 +1408,47 @@
     const isLocalFile = window.location.protocol === "file:";
 
     const SPOTLIGHT_META = {
-      "/web": { kicker: "Primary Website", title: "Personal Website", themeClass: "spot-web" },
-      "/gh":  { kicker: "Code & Projects",  title: "GitHub Profile",   themeClass: "spot-gh" },
+      "/web": {
+        kicker: "Primary Website",
+        title: "Personal Website",
+        tagline: "Portfolio, bio & UPI hub",
+        themeClass: "spot-web",
+      },
+      "/gh": {
+        kicker: "Code & Projects",
+        title: "GitHub Profile",
+        tagline: "Open-source tools, scripts & repos",
+        themeClass: "spot-gh",
+      },
     };
+
+    const STAR_PROJECTS = [
+      {
+        path: "/io/de-reddit",
+        target: "https://rishabhkrmahato.github.io/de-reddit",
+        kicker: "Star Project · Tool",
+        title: "de-reddit",
+        tagline: "Client-side Reddit export auditor & wipe script generator",
+        themeClass: "spot-cyan",
+      },
+      {
+        path: "/mygists",
+        target: "https://github.com/rishabhkrmahato/my-gists/blob/main/README.md",
+        kicker: "Star Project · Guides",
+        title: "my-gists",
+        tagline: "Curated PowerShell utilities, Windows tweaks & dev guides",
+        themeClass: "spot-amber",
+      },
+    ];
+
+    const FEATURED_PATHS = new Set(["/web", "/gh", "/mygists"]);
 
     const cmdForm = document.getElementById("cmdForm");
     const cmdInput = document.getElementById("cmdInput");
     const hintLeft = document.getElementById("hintLeft");
     const routeBadge = document.getElementById("routeBadge");
     const spotlightGrid = document.getElementById("spotlightGrid");
+    const projectsGrid = document.getElementById("projectsGrid");
     const directoryEl = document.getElementById("directory");
     const toastEl = document.getElementById("toast");
     const topBtn = document.getElementById("topBtn");
@@ -1314,6 +1467,7 @@
     let activeQrUrl = "";
     let activeQrSlug = "link";
     let toastTimer = null;
+    let lastFocus = null;
 
     topBtn.addEventListener("click", () => {
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1664,9 +1818,21 @@
       QR.drawToCanvas(qrCanvas, activeQrUrl);
     }
 
+    function getModalFocusables() {
+      const modalBox = qrModal.querySelector(".modal");
+      if (!modalBox) return [];
+      return Array.from(
+        modalBox.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+      ).filter((el) => el.getClientRects().length > 0);
+    }
+
     function openQr(paths) {
       const list = Array.isArray(paths) ? paths : [paths];
       if (!list.length) return;
+
+      if (!qrModal.classList.contains("open")) {
+        lastFocus = document.activeElement;
+      }
 
       if (list.length > 1) {
         qrSwitcher.innerHTML = list
@@ -1681,13 +1847,20 @@
       try {
         setQrTarget(list[0]);
         qrModal.classList.add("open");
+        qrCloseBtn.focus();
       } catch (e) {
+        lastFocus = null;
         showToast(e.message || "Could not generate QR");
       }
     }
 
     function closeQr() {
+      if (!qrModal.classList.contains("open")) return;
       qrModal.classList.remove("open");
+      if (lastFocus && typeof lastFocus.focus === "function") {
+        lastFocus.focus();
+      }
+      lastFocus = null;
     }
 
     qrSwitcher.addEventListener("click", (e) => {
@@ -1712,7 +1885,33 @@
       a.click();
     });
 
-    // === Render Spotlight & Directory ===
+    // === Render Spotlight, Star Projects & Directory ===
+    function renderBentoCard({ paths, target, kicker, title, tagline, themeClass }) {
+      const primary = paths[0];
+      const fullPrimary = BASE_URL + primary;
+      const href = isLocalFile ? fullPrimary : primary;
+      return `
+        <article class="spotlight-card ${themeClass || ""}">
+          <div>
+            <div class="spot-top">
+              <span class="spot-kicker">${escapeHtml(kicker)}</span>
+              <span class="spot-arrow" aria-hidden="true">↗</span>
+            </div>
+            <a class="spot-title" href="${escapeHtml(href)}">${escapeHtml(title)}</a>
+            ${tagline ? `<div class="spot-tagline">${escapeHtml(tagline)}</div>` : ""}
+            <div class="spot-dest" title="${escapeHtml(target)}">${escapeHtml(cleanDisplayTarget(target))}</div>
+          </div>
+          <div class="spot-foot">
+            <span class="spot-path">${escapeHtml(primary)}</span>
+            <div class="route-btns">
+              <button class="btn btn-ghost btn-mini" type="button" data-copy="${escapeHtml(fullPrimary)}">Copy</button>
+              <button class="btn btn-ghost btn-mini" type="button" data-qr-paths="${escapeHtml(JSON.stringify(paths))}">QR</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
     function renderSpotlight(filter = "") {
       const q = filter.trim().toLowerCase().replace(/^\/+/, "");
       const visible = spotlightItems.filter((it) => {
@@ -1721,7 +1920,8 @@
           it.paths.some((p) => p.toLowerCase().includes(q)) ||
           it.target.toLowerCase().includes(q) ||
           it.meta.title.toLowerCase().includes(q) ||
-          it.meta.kicker.toLowerCase().includes(q)
+          it.meta.kicker.toLowerCase().includes(q) ||
+          it.meta.tagline.toLowerCase().includes(q)
         );
       });
 
@@ -1731,30 +1931,45 @@
       }
 
       spotlightGrid.style.display = "grid";
-      spotlightGrid.innerHTML = visible.map((it) => {
-        const primary = it.paths[0];
-        const fullPrimary = BASE_URL + primary;
-        const href = isLocalFile ? fullPrimary : primary;
-        return `
-          <article class="spotlight-card ${it.meta.themeClass || ""}">
-            <div>
-              <div class="spot-top">
-                <span class="spot-kicker">${escapeHtml(it.meta.kicker)}</span>
-                <span class="spot-arrow" aria-hidden="true">↗</span>
-              </div>
-              <a class="spot-title" href="${escapeHtml(href)}">${escapeHtml(it.meta.title)}</a>
-              <div class="spot-dest" title="${escapeHtml(it.target)}">${escapeHtml(cleanDisplayTarget(it.target))}</div>
-            </div>
-            <div class="spot-foot">
-              <span class="spot-path">${escapeHtml(primary)}</span>
-              <div class="route-btns">
-                <button class="btn btn-ghost btn-mini" type="button" data-copy="${escapeHtml(fullPrimary)}">Copy</button>
-                <button class="btn btn-ghost btn-mini" type="button" data-qr-paths="${escapeHtml(JSON.stringify(it.paths))}">QR</button>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
+      spotlightGrid.innerHTML = visible.map((it) => renderBentoCard({
+        paths: it.paths,
+        target: it.target,
+        kicker: it.meta.kicker,
+        title: it.meta.title,
+        tagline: it.meta.tagline,
+        themeClass: it.meta.themeClass,
+      })).join("");
+
+      return visible.length;
+    }
+
+    function renderProjects(filter = "") {
+      const q = filter.trim().toLowerCase().replace(/^\/+/, "");
+      const visible = STAR_PROJECTS.filter((it) => {
+        if (!q) return true;
+        return (
+          it.path.toLowerCase().includes(q) ||
+          it.target.toLowerCase().includes(q) ||
+          it.title.toLowerCase().includes(q) ||
+          it.kicker.toLowerCase().includes(q) ||
+          it.tagline.toLowerCase().includes(q)
+        );
+      });
+
+      if (!visible.length) {
+        projectsGrid.style.display = "none";
+        return 0;
+      }
+
+      projectsGrid.style.display = "grid";
+      projectsGrid.innerHTML = visible.map((it) => renderBentoCard({
+        paths: [it.path],
+        target: it.target,
+        kicker: it.kicker,
+        title: it.title,
+        tagline: it.tagline,
+        themeClass: it.themeClass,
+      })).join("");
 
       return visible.length;
     }
@@ -1762,8 +1977,9 @@
     function renderDirectory(filter = "") {
       const q = filter.trim().toLowerCase().replace(/^\/+/, "");
       const spotMatched = renderSpotlight(q);
+      const projMatched = renderProjects(q);
       const html = [];
-      let totalMatched = spotMatched;
+      let totalMatched = spotMatched + projMatched;
 
       for (const sec of sections) {
         const isDynSection = sec.items.every((it) => it.dynamic);
@@ -1814,9 +2030,9 @@
           continue;
         }
 
-        // Skip spotlight items (/web, /gh) so they don't duplicate right below
+        // Skip featured Bento items (/web, /gh, /mygists) so they don't duplicate below
         const matched = sec.items.filter((it) => {
-          if (it.paths.some((p) => SPOTLIGHT_META[p])) return false;
+          if (it.paths.some((p) => FEATURED_PATHS.has(p))) return false;
           if (!q) return true;
           return (
             it.paths.some((p) => p.toLowerCase().includes(q)) ||
@@ -1896,8 +2112,24 @@
       navigateTo(val);
     });
 
-    // Global shortcuts: '/' focuses command bar, 'Escape' closes modal or clears filter
+    // Global shortcuts: 'Tab' traps modal focus, '/' focuses command bar, 'Escape' closes modal or clears filter
     document.addEventListener("keydown", (e) => {
+      if (e.key === "Tab" && qrModal.classList.contains("open")) {
+        const focusables = getModalFocusables();
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first || !qrModal.contains(document.activeElement)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else if (document.activeElement === last || !qrModal.contains(document.activeElement)) {
+          e.preventDefault();
+          first.focus();
+        }
+        return;
+      }
       if (e.key === "Escape") {
         if (qrModal.classList.contains("open")) {
           closeQr();
@@ -1950,6 +2182,7 @@
     }
 
     spotlightGrid.addEventListener("click", handleCardActionClick);
+    projectsGrid.addEventListener("click", handleCardActionClick);
     directoryEl.addEventListener("click", handleCardActionClick);
 
     directoryEl.addEventListener("submit", (e) => {
@@ -1993,6 +2226,7 @@
         }
         renderDirectory();
       } catch {
+        renderProjects();
         directoryEl.innerHTML = `<div class="empty-state">Could not load route directory. Type any alias above to navigate directly.</div>`;
       }
     })();
