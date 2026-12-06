@@ -180,6 +180,7 @@
     input[type="text"],
     input[type="url"],
     input[type="password"],
+    input[type="number"],
     select {
       width: 100%;
       background: transparent;
@@ -218,6 +219,23 @@
 
     @media (max-width: 540px) {
       .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .custom-ttl-grid {
+      display: grid;
+      grid-template-columns: 1fr 140px;
+      gap: 10px;
+    }
+
+    @media (max-width: 420px) {
+      .custom-ttl-grid { grid-template-columns: 1fr; }
+    }
+
+    .ttl-preview {
+      margin-top: 6px;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--muted);
     }
 
     .btn {
@@ -910,8 +928,24 @@
                 <option value="86400">24 hours</option>
                 <option value="604800">7 days</option>
                 <option value="2592000">30 days</option>
+                <option value="custom">Custom…</option>
               </select>
             </div>
+          </div>
+
+          <div id="customTtlRow" class="field hidden">
+            <label for="customTtlVal">Custom Expiry Duration</label>
+            <div class="custom-ttl-grid">
+              <div class="input-row">
+                <input id="customTtlVal" type="number" class="mono" min="1" step="1" inputmode="numeric" placeholder="e.g. 3" />
+              </div>
+              <select id="customTtlUnit" aria-label="Expiry unit">
+                <option value="60">Minutes</option>
+                <option value="3600">Hours</option>
+                <option value="86400" selected>Days</option>
+              </select>
+            </div>
+            <div id="customTtlPreview" class="ttl-preview"></div>
           </div>
 
           <div class="actions-row">
@@ -1067,6 +1101,10 @@
     const noteInput = $("noteInput");
     const ttlSelect = $("ttlSelect");
     const ttlKeepOption = $("ttlKeepOption");
+    const customTtlRow = $("customTtlRow");
+    const customTtlVal = $("customTtlVal");
+    const customTtlUnit = $("customTtlUnit");
+    const customTtlPreview = $("customTtlPreview");
     const saveBtn = $("saveBtn");
     const conflictBanner = $("conflictBanner");
     const formError = $("formError");
@@ -1799,6 +1837,77 @@
       checkStaticConflict();
     });
 
+    const MAX_CUSTOM_TTL_SEC = 315360000;
+
+    function computeCustomTtlSeconds() {
+      const raw = customTtlVal.value.trim();
+      if (!raw) return 0;
+      const num = Number(raw);
+      const unit = Number(customTtlUnit.value);
+      if (!Number.isFinite(num) || num < 1 || !Number.isFinite(unit) || unit <= 0) {
+        return 0;
+      }
+      const secs = Math.floor(num * unit);
+      return Number.isFinite(secs) && secs > 0 ? secs : 0;
+    }
+
+    function updateCustomTtlPreview() {
+      if (ttlSelect.value !== "custom") {
+        customTtlPreview.textContent = "";
+        return;
+      }
+      const secs = computeCustomTtlSeconds();
+      if (secs > MAX_CUSTOM_TTL_SEC) {
+        customTtlPreview.textContent = "Exceeds 10-year limit — enter a shorter duration.";
+        return;
+      }
+      if (secs < 60) {
+        customTtlPreview.textContent = "Enter 1 or more (max 10 years)";
+        return;
+      }
+      const unitNames = {
+        "60": ["minute", "minutes"],
+        "3600": ["hour", "hours"],
+        "86400": ["day", "days"],
+      };
+      const val = Number(customTtlVal.value.trim());
+      const [sing, plur] = unitNames[customTtlUnit.value] || ["sec", "secs"];
+      const unitLabel = val === 1 ? sing : plur;
+      const expDate = new Date(Date.now() + secs * 1000);
+      const dateStr = formatDateDDMMYYYY(expDate.toISOString());
+      const timePart = secs < 86400
+        ? `, ${String(expDate.getHours()).padStart(2, "0")}:${String(expDate.getMinutes()).padStart(2, "0")}`
+        : "";
+      customTtlPreview.textContent = `Expires ${dateStr}${timePart} (~${val} ${unitLabel})`;
+    }
+
+    function syncCustomTtlUi(focusInput = false) {
+      const isCustom = ttlSelect.value === "custom";
+      customTtlRow.classList.toggle("hidden", !isCustom);
+      customTtlVal.disabled = !isCustom;
+      customTtlUnit.disabled = !isCustom;
+      customTtlVal.required = isCustom;
+      if (!isCustom) {
+        customTtlVal.value = "";
+      }
+      updateCustomTtlPreview();
+      showBanner(formError, "");
+      if (isCustom && focusInput) {
+        customTtlVal.focus();
+      }
+    }
+
+    ttlSelect.addEventListener("change", () => syncCustomTtlUi(true));
+    customTtlVal.addEventListener("input", () => {
+      showBanner(formError, "");
+      updateCustomTtlPreview();
+    });
+    customTtlUnit.addEventListener("change", () => {
+      showBanner(formError, "");
+      updateCustomTtlPreview();
+    });
+    syncCustomTtlUi(false);
+
     function resetEditMode() {
       editingAlias = null;
       editingExpiresAt = null;
@@ -1810,6 +1919,9 @@
       cancelEditBtn.classList.add("hidden");
       linkForm.reset();
       ttlSelect.value = "0";
+      customTtlVal.value = "";
+      customTtlUnit.value = "86400";
+      syncCustomTtlUi(false);
       showBanner(conflictBanner, "");
       showBanner(formError, "");
     }
@@ -1828,8 +1940,19 @@
 
       const alias = finalizeAlias(aliasInput.value);
       const note = noteInput.value.trim();
+      const isCustomTtl = ttlSelect.value === "custom";
       const preserveExpiry = ttlSelect.value === "keep";
-      const ttlSeconds = preserveExpiry ? 0 : (Number(ttlSelect.value) || 0);
+      let ttlSeconds = 0;
+      if (isCustomTtl) {
+        ttlSeconds = computeCustomTtlSeconds();
+        if (ttlSeconds < 60 || ttlSeconds > MAX_CUSTOM_TTL_SEC) {
+          showBanner(formError, "Enter a custom expiry between 1 minute and 10 years.");
+          customTtlVal.focus();
+          return;
+        }
+      } else if (!preserveExpiry) {
+        ttlSeconds = Number(ttlSelect.value) || 0;
+      }
       const prevAlias = editingAlias;
 
       saveBtn.disabled = true;
@@ -2050,6 +2173,9 @@
           ttlSelect.value = "0";
           editingExpiresAt = null;
         }
+        customTtlVal.value = "";
+        customTtlUnit.value = "86400";
+        syncCustomTtlUi(false);
         showBanner(formError, "");
         checkStaticConflict();
         window.scrollTo({ top: 0, behavior: "smooth" });
