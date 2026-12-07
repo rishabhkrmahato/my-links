@@ -156,6 +156,7 @@
     .input-row {
       display: flex;
       align-items: center;
+      min-height: 48px;
       background: #040508;
       border: 1px solid rgba(255, 255, 255, 0.13);
       border-radius: 12px;
@@ -164,7 +165,8 @@
       transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .input-row:focus-within {
+    .input-row:focus-within,
+    select:focus {
       border-color: var(--border-hi);
       box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.12);
     }
@@ -199,11 +201,24 @@
     }
 
     select {
-      background: #040508;
+      appearance: none;
+      -webkit-appearance: none;
+      min-height: 48px;
+      background-color: #040508;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 13px center;
+      background-size: 15px 15px;
       border: 1px solid rgba(255, 255, 255, 0.13);
       border-radius: 12px;
-      padding: 11px 12px;
+      padding: 10px 38px 10px 14px;
+      line-height: 1.35;
       cursor: pointer;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+
+    select::picker-icon {
+      display: none;
     }
 
     select option {
@@ -259,8 +274,10 @@
 
     .btn-primary {
       background: linear-gradient(135deg, var(--cyan), var(--blue));
+      background-origin: border-box;
+      background-repeat: no-repeat;
       color: #020617;
-      box-shadow: 0 8px 22px -6px rgba(34, 211, 238, 0.45);
+      box-shadow: 0 8px 20px -8px rgba(37, 99, 235, 0.35);
     }
 
     .btn-primary:hover:not(:disabled) { filter: brightness(1.07); }
@@ -703,13 +720,17 @@
 
     html[data-theme="light"] .input-row,
     html[data-theme="light"] select {
-      background: #f1f5f9;
+      background-color: #f1f5f9;
       border-color: rgba(15, 23, 42, 0.13);
+    }
+
+    html[data-theme="light"] select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     }
 
     html[data-theme="light"] .input-row:focus-within,
     html[data-theme="light"] select:focus {
-      background: #ffffff;
+      background-color: #ffffff;
       border-color: var(--border-hi);
       box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.14);
     }
