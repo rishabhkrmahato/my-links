@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#000000" />
+  <meta name="theme-color" content="#090b10" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Link Maker · drrkm.pages.dev</title>
   <link rel="manifest" href="/maker/manifest.webmanifest" />
@@ -18,28 +18,80 @@
         var theme = saved === "light" || saved === "dark" ? saved : (osLight ? "light" : "dark");
         document.documentElement.dataset.theme = theme;
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute("content", theme === "light" ? "#f8fafc" : "#000000");
+        if (meta) meta.setAttribute("content", theme === "light" ? "#f6f7f9" : "#090b10");
       } catch (e) {}
     })();
   </script>
   <style>
     :root {
       color-scheme: dark;
-      --bg: #000000;
-      --surface: #0a0c12;
-      --surface-hi: #111521;
-      --border: rgba(255, 255, 255, 0.11);
-      --border-hi: rgba(34, 211, 238, 0.45);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --dim: #64748b;
-      --cyan: #22d3ee;
-      --blue: #3b82f6;
-      --emerald: #34d399;
-      --amber: #fbbf24;
-      --rose: #fb7185;
+      --bg: #090b10;
+      --surface-1: #11151e;
+      --surface-2: #171c28;
+      --surface-hover: #1e2536;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-focus: rgba(56, 189, 248, 0.65);
+      --ink: #f8fafc;
+      --ink-muted: #94a3b8;
+      --ink-dim: #64748b;
+      --accent: #38bdf8;
+      --accent-ink: #04101c;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --danger: #fb7185;
+      --radius-card: 18px;
+      --radius-control: 12px;
+      --radius-pill: 999px;
       --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
       --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+      --shadow-card: 0 18px 44px -26px rgba(0, 0, 0, 0.72);
+      --shadow-btn: 0 2px 10px -2px rgba(56, 189, 248, 0.28);
+      --focus-ring: 0 0 0 3px rgba(56, 189, 248, 0.16);
+      --ok-soft: rgba(52, 211, 153, 0.12);
+      --ok-border: rgba(52, 211, 153, 0.34);
+      --warn-soft: rgba(251, 191, 36, 0.1);
+      --warn-border: rgba(251, 191, 36, 0.32);
+      --warn-ink: #fde68a;
+      --danger-soft: rgba(251, 113, 133, 0.11);
+      --danger-border: rgba(251, 113, 133, 0.28);
+      --danger-ink: #fecdd3;
+      --ambient-glow: radial-gradient(ellipse 85% 42% at 50% -12%, rgba(56, 189, 248, 0.12), transparent 72%);
+      --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    }
+
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f6f7f9;
+      --surface-1: #ffffff;
+      --surface-2: #eef1f5;
+      --surface-hover: #e5eaf1;
+      --border: rgba(15, 23, 42, 0.09);
+      --border-focus: rgba(37, 99, 235, 0.55);
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --ink-dim: #64748b;
+      --accent: #2563eb;
+      --accent-ink: #ffffff;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --ok: #059669;
+      --warn: #b45309;
+      --danger: #e11d48;
+
+      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.05), 0 12px 32px -16px rgba(15, 23, 42, 0.12);
+      --shadow-btn: 0 2px 10px -2px rgba(37, 99, 235, 0.32);
+      --focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.14);
+      --ok-soft: #ecfdf5;
+      --ok-border: rgba(5, 150, 105, 0.3);
+      --warn-soft: #fffbeb;
+      --warn-border: rgba(217, 119, 6, 0.3);
+      --warn-ink: #92400e;
+      --danger-soft: #fff1f2;
+      --danger-border: rgba(225, 29, 72, 0.28);
+      --danger-ink: #9f1239;
+      --ambient-glow: radial-gradient(ellipse 85% 42% at 50% -12%, rgba(37, 99, 235, 0.07), transparent 72%);
+      --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -47,10 +99,10 @@
     body {
       min-height: 100dvh;
       background: var(--bg);
-      color: var(--text);
+      color: var(--ink);
       font-family: var(--sans);
       line-height: 1.5;
-      padding: 18px 14px 48px;
+      padding: 14px 14px calc(40px + env(safe-area-inset-bottom));
       -webkit-font-smoothing: antialiased;
     }
 
@@ -58,9 +110,7 @@
       content: "";
       position: fixed;
       inset: 0;
-      background-image:
-        radial-gradient(circle at 50% -15%, rgba(34, 211, 238, 0.18), transparent 48%),
-        radial-gradient(circle at 88% 12%, rgba(59, 130, 246, 0.11), transparent 36%);
+      background: var(--ambient-glow);
       pointer-events: none;
       z-index: 0;
     }
@@ -68,113 +118,174 @@
     .wrap {
       position: relative;
       z-index: 1;
-      max-width: 720px;
+      max-width: 640px;
       margin: 0 auto;
     }
 
+    /* Single-Row Header */
     header {
       display: flex;
+      flex-wrap: nowrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 18px;
-      flex-wrap: wrap;
     }
 
     .brand {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      min-width: 0;
       font-family: var(--mono);
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       font-weight: 700;
     }
 
     .brand-dot {
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
-      background: var(--cyan);
-      box-shadow: 0 0 12px var(--cyan);
+      flex-shrink: 0;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
     }
 
     .brand-home {
-      color: var(--text);
+      color: var(--ink);
       text-decoration: none;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
       transition: color 0.15s ease;
     }
 
-    .brand-home:hover {
-      color: var(--cyan);
-    }
+    .brand-home:hover { color: var(--accent); }
 
-    .brand span.sub {
-      color: var(--dim);
-      font-weight: 500;
+    .brand-badge {
+      flex-shrink: 0;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
     }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
-    .card {
-      background: linear-gradient(180deg, rgba(15, 18, 28, 0.96), rgba(7, 8, 12, 0.99));
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-control);
+      background: var(--surface-1);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 20px;
-      margin-bottom: 16px;
-      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.85);
+      color: var(--ink-muted);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
     }
 
-    .card-title {
-      font-size: 0.82rem;
-      font-family: var(--mono);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--cyan);
-      margin-bottom: 14px;
+    .icon-btn:hover:not(:disabled) {
+      color: var(--ink);
+      background: var(--surface-hover);
+      border-color: var(--border-focus);
+    }
+
+    .icon-btn:active { transform: scale(0.95); }
+    .icon-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .icon-btn.spinning svg { animation: spin 0.75s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .theme-btn .icon-moon { display: none; }
+    html[data-theme="light"] .theme-btn .icon-sun { display: none; }
+    html[data-theme="light"] .theme-btn .icon-moon { display: block; }
+
+    /* Surfaces */
+    .card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      margin-bottom: 16px;
     }
 
-    .field {
-      margin-bottom: 13px;
+    .card-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
     }
+
+    /* Forms & Controls */
+    .field { margin-bottom: 14px; }
 
     .field label {
       display: block;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
-      color: var(--muted);
+      color: var(--ink-muted);
       margin-bottom: 6px;
     }
 
     .input-row {
       display: flex;
       align-items: center;
-      min-height: 48px;
-      background: #040508;
-      border: 1px solid rgba(255, 255, 255, 0.13);
-      border-radius: 12px;
+      min-height: 46px;
+      background: var(--surface-2);
+      border: 1px solid transparent;
+      border-radius: var(--radius-control);
       padding: 4px 6px 4px 12px;
       gap: 6px;
-      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+    }
+
+    .input-row-alias {
+      gap: 0;
+    }
+
+    .input-row-alias #aliasInput {
+      padding-left: 1px;
+    }
+
+    .input-row-alias #randomBtn {
+      margin-left: 6px;
     }
 
     .input-row:focus-within,
     select:focus {
-      border-color: var(--border-hi);
-      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.12);
+      border-color: var(--border-focus);
+      box-shadow: var(--focus-ring);
+    }
+
+    html[data-theme="light"] .input-row:focus-within,
+    html[data-theme="light"] select:focus {
+      background-color: #ffffff;
     }
 
     .prefix {
       font-family: var(--mono);
       font-size: 0.84rem;
-      color: var(--dim);
+      color: var(--ink-dim);
       flex-shrink: 0;
       user-select: none;
     }
@@ -188,236 +299,387 @@
       background: transparent;
       border: none;
       outline: none;
-      color: var(--text);
+      color: var(--ink);
       font-size: 0.92rem;
-      padding: 9px 4px;
+      padding: 8px 4px;
       font-family: var(--sans);
       min-width: 0;
     }
 
-    input.mono {
-      font-family: var(--mono);
-      font-size: 0.88rem;
-    }
+    input::placeholder { color: var(--ink-dim); opacity: 0.85; }
+    input.mono { font-family: var(--mono); font-size: 0.86rem; }
 
     select {
       appearance: none;
       -webkit-appearance: none;
-      min-height: 48px;
-      background-color: #040508;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      min-height: 46px;
+      background-color: var(--surface-2);
+      background-image: var(--select-arrow);
       background-repeat: no-repeat;
       background-position: right 13px center;
       background-size: 15px 15px;
-      border: 1px solid rgba(255, 255, 255, 0.13);
-      border-radius: 12px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-control);
       padding: 10px 38px 10px 14px;
       line-height: 1.35;
       cursor: pointer;
-      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
     }
 
-    select::picker-icon {
-      display: none;
-    }
+    select::picker-icon { display: none; }
 
     select option {
-      background: #0a0c12;
-      color: var(--text);
+      background: var(--surface-1);
+      color: var(--ink);
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 165px;
-      gap: 10px;
+    /* 1-Tap Expiry Chips */
+    .ttl-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
     }
 
-    @media (max-width: 540px) {
-      .grid-2 { grid-template-columns: 1fr; }
+    .chip {
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-2);
+      border: 1px solid transparent;
+      color: var(--ink-muted);
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .chip:hover:not(:disabled) {
+      background: var(--surface-hover);
+      color: var(--ink);
+    }
+
+    .chip:active { transform: scale(0.96); }
+
+    .chip.active {
+      background: var(--accent-soft);
+      border-color: var(--border-focus);
+      color: var(--accent);
     }
 
     .custom-ttl-grid {
       display: grid;
-      grid-template-columns: 1fr 140px;
-      gap: 10px;
+      grid-template-columns: 1fr 132px;
+      gap: 8px;
     }
 
-    @media (max-width: 420px) {
+    @media (max-width: 400px) {
       .custom-ttl-grid { grid-template-columns: 1fr; }
     }
 
     .ttl-preview {
       margin-top: 6px;
       font-family: var(--mono);
-      font-size: 0.75rem;
-      color: var(--muted);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
     }
 
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
       padding: 10px 14px;
-      border-radius: 11px;
+      border-radius: var(--radius-control);
+      font-family: var(--sans);
       font-size: 0.86rem;
       font-weight: 700;
       border: 1px solid transparent;
       cursor: pointer;
       text-decoration: none;
-      transition: transform 0.12s ease, filter 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.12s ease, filter 0.15s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
       white-space: nowrap;
     }
 
     .btn:active { transform: scale(0.97); }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--cyan), var(--blue));
-      background-origin: border-box;
-      background-repeat: no-repeat;
-      color: #020617;
-      box-shadow: 0 8px 20px -8px rgba(37, 99, 235, 0.35);
+      background: var(--accent);
+      color: var(--accent-ink);
+      min-height: 46px;
+      box-shadow: var(--shadow-btn);
     }
 
-    .btn-primary:hover:not(:disabled) { filter: brightness(1.07); }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.06); }
+
+    .btn-secondary {
+      background: var(--accent-soft);
+      color: var(--accent);
+      min-height: 46px;
+      padding: 0 16px;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-hover);
+      border-color: var(--border-focus);
+    }
 
     .btn-ghost {
-      background: rgba(255, 255, 255, 0.05);
-      border-color: rgba(255, 255, 255, 0.13);
-      color: var(--text);
+      background: var(--surface-2);
+      color: var(--ink);
     }
 
     .btn-ghost:hover:not(:disabled) {
-      background: rgba(255, 255, 255, 0.1);
-      border-color: rgba(255, 255, 255, 0.24);
+      background: var(--surface-hover);
+      border-color: var(--border);
+    }
+
+    .btn-install {
+      height: 36px;
+      padding: 0 11px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.78rem;
+    }
+
+    .btn-install:hover:not(:disabled) {
+      background: var(--surface-hover);
+      border-color: var(--border-focus);
     }
 
     .btn-mini {
-      padding: 6px 10px;
+      min-height: 34px;
+      padding: 5px 10px;
       font-size: 0.76rem;
-      border-radius: 8px;
+      border-radius: 9px;
       font-family: var(--mono);
+      background: var(--surface-1);
+      border-color: var(--border);
+      color: var(--ink-muted);
+    }
+
+    .btn-mini:hover:not(:disabled) {
+      color: var(--ink);
+      background: var(--surface-hover);
+    }
+
+    .btn-sm {
+      min-height: 40px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+    }
+
+    .btn-copy {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .btn-copy:hover:not(:disabled) {
+      background: var(--surface-hover);
+      border-color: var(--border-focus);
     }
 
     .btn-danger {
-      background: rgba(251, 113, 133, 0.1);
-      border-color: rgba(251, 113, 133, 0.28);
-      color: var(--rose);
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+      color: var(--danger);
     }
 
-    .btn-danger:hover:not(:disabled) {
-      background: rgba(251, 113, 133, 0.2);
+    .btn-danger:hover:not(:disabled) { filter: brightness(1.06); }
+
+    .btn-danger.armed {
+      background: #e11d48;
+      border-color: #e11d48;
+      color: #ffffff;
+    }
+
+    .btn.copied {
+      background: var(--ok-soft) !important;
+      border-color: var(--ok-border) !important;
+      color: var(--ok) !important;
+      box-shadow: none !important;
     }
 
     .actions-row {
       display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
+      gap: 8px;
+      align-items: stretch;
       margin-top: 6px;
     }
 
     .actions-row .btn-primary {
       flex: 1;
-      padding: 12px 16px;
+      min-width: 0;
+      padding: 10px 16px;
       font-size: 0.92rem;
     }
 
+    /* Banners */
     .banner {
       display: none;
       margin-top: 10px;
       padding: 10px 12px;
-      border-radius: 11px;
+      border-radius: var(--radius-control);
       font-size: 0.82rem;
       line-height: 1.45;
     }
 
     .banner.visible { display: block; }
-    .banner.warn {
-      background: rgba(251, 191, 36, 0.09);
-      border: 1px solid rgba(251, 191, 36, 0.35);
-      color: #fde68a;
-    }
-    .banner.err {
-      background: rgba(251, 113, 133, 0.1);
-      border: 1px solid rgba(251, 113, 133, 0.35);
-      color: #fecdd3;
-    }
-    .banner.ok {
-      background: rgba(52, 211, 153, 0.1);
-      border: 1px solid rgba(52, 211, 153, 0.35);
-      color: #a7f3d0;
-    }
+    .banner.warn { background: var(--warn-soft); border: 1px solid var(--warn-border); color: var(--warn-ink); }
+    .banner.err { background: var(--danger-soft); border: 1px solid var(--danger-border); color: var(--danger-ink); }
+    .banner.ok { background: var(--ok-soft); border: 1px solid var(--ok-border); color: var(--ok); }
 
+    /* Result Strip */
     .result-box {
       display: none;
-      margin-top: 14px;
+      margin-top: 16px;
       padding: 14px;
       border-radius: 14px;
-      background: rgba(52, 211, 153, 0.08);
-      border: 1px solid rgba(52, 211, 153, 0.35);
+      background: var(--ok-soft);
+      border: 1px solid var(--ok-border);
     }
 
     .result-box.visible { display: block; }
 
+    .result-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .result-badge {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ok);
+    }
+
     .result-url {
       font-family: var(--mono);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 700;
-      color: var(--emerald);
+      color: var(--ink);
       word-break: break-all;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       display: block;
       text-decoration: none;
     }
 
-    /* Tabs */
-    .tabs {
+    .result-url:hover { text-decoration: underline; }
+
+    .result-actions {
       display: flex;
       gap: 8px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
     }
 
-    .tab-group {
+    .result-actions .btn {
+      flex: 1;
+      min-width: 0;
+    }
+
+    /* Library Toolbar & Segmented Tabs */
+    .library-toolbar {
       display: flex;
-      gap: 8px;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px;
+      background: var(--surface-2);
+      border-radius: var(--radius-control);
+      min-width: 0;
     }
 
     .tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       background: transparent;
-      border: 1px solid transparent;
-      color: var(--muted);
+      border: none;
+      color: var(--ink-muted);
+      font-family: var(--sans);
       font-weight: 700;
-      font-size: 0.84rem;
-      padding: 7px 12px;
-      border-radius: 10px;
+      font-size: 0.8rem;
+      padding: 7px 11px;
+      border-radius: 9px;
       cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
     }
 
+    .tab:hover:not(.active) { color: var(--ink); }
+
     .tab.active {
-      background: rgba(34, 211, 238, 0.12);
-      border-color: rgba(34, 211, 238, 0.35);
-      color: var(--cyan);
+      background: var(--surface-1);
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+    }
+
+    html[data-theme="light"] .tab.active {
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
     }
 
     .count-pill {
       font-family: var(--mono);
-      font-size: 0.72rem;
-      background: rgba(255, 255, 255, 0.08);
-      padding: 2px 7px;
-      border-radius: 999px;
-      margin-left: 5px;
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      background: var(--surface-2);
+      padding: 1px 6px;
+      border-radius: var(--radius-pill);
     }
 
-    .search-bar {
-      margin-bottom: 12px;
+    .tab.active .count-pill {
+      background: var(--accent-soft);
+      color: var(--accent);
     }
 
+    .search-bar { margin-bottom: 12px; }
+
+    .search-row {
+      min-height: 42px;
+      padding: 3px 6px 3px 12px;
+    }
+
+    .search-icon {
+      color: var(--ink-dim);
+      flex-shrink: 0;
+    }
+
+    .clear-btn {
+      width: 28px;
+      height: 28px;
+      border: none;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 1.15rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .clear-btn:hover {
+      background: var(--surface-hover);
+      color: var(--ink);
+    }
+
+    /* Option B Tactile Link Cards */
     .list {
       display: flex;
       flex-direction: column;
@@ -425,46 +687,16 @@
     }
 
     .item {
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: var(--surface-2);
+      border: 1px solid transparent;
       border-radius: 14px;
-      padding: 13px 14px;
-      transition: border-color 0.15s ease;
+      padding: 13px 14px 12px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
-    .item:hover {
-      border-color: rgba(255, 255, 255, 0.18);
-    }
+    .item:hover { border-color: var(--border); }
 
     .item-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 6px;
-      flex-wrap: wrap;
-    }
-
-    .item-short {
-      font-family: var(--mono);
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--cyan);
-      text-decoration: none;
-      word-break: break-all;
-    }
-
-    .item-short:hover { text-decoration: underline; }
-
-    .item-target {
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      color: var(--muted);
-      word-break: break-all;
-      margin-bottom: 8px;
-    }
-
-    .item-meta {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -472,70 +704,182 @@
       flex-wrap: wrap;
     }
 
-    .badges {
+    .item-short {
+      font-family: var(--mono);
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .item-short:hover { text-decoration: underline; }
+
+    .item-pills {
       display: flex;
       align-items: center;
       gap: 6px;
       flex-wrap: wrap;
-      font-size: 0.73rem;
-      color: var(--dim);
     }
 
     .pill {
       font-family: var(--mono);
       font-size: 0.7rem;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--muted);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-1);
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
     }
 
     .pill-note {
-      color: #e2e8f0;
-      background: rgba(59, 130, 246, 0.12);
-      border-color: rgba(59, 130, 246, 0.3);
       font-family: var(--sans);
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: transparent;
     }
 
     .pill-exp {
-      color: var(--amber);
-      background: rgba(251, 191, 36, 0.08);
-      border-color: rgba(251, 191, 36, 0.28);
+      color: var(--warn);
+      background: var(--warn-soft);
+      border-color: var(--warn-border);
     }
 
-    .item-btns {
-      display: flex;
+    .item-target {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-family: var(--mono);
+      font-size: 0.79rem;
+      line-height: 1.45;
+      margin-top: 6px;
+    }
+
+    .target-host {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .target-path { color: var(--ink-muted); }
+
+    .item-actions {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 6px;
-      flex-wrap: wrap;
+      border-top: 1px solid var(--border);
+      margin-top: 12px;
+      padding-top: 10px;
+    }
+
+    .item-actions.item-actions--2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .btn-card {
+      min-height: 40px;
+      padding: 6px 8px;
+      font-size: 0.78rem;
+      font-family: var(--mono);
+      border-radius: 10px;
+    }
+
+    .item-actions .btn-ghost,
+    .result-actions .btn-ghost {
+      background: var(--surface-1);
+      border-color: var(--border);
+    }
+
+    .item-actions .btn-ghost:hover:not(:disabled),
+    .result-actions .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-hover);
+      border-color: var(--border-focus);
     }
 
     .empty {
       text-align: center;
-      padding: 28px 12px;
-      color: var(--dim);
+      padding: 32px 14px;
+      color: var(--ink-dim);
       font-size: 0.88rem;
     }
 
-    .hidden { display: none !important; }
+    /* Lock Screen */
+    .lock-card {
+      max-width: 420px;
+      margin: 40px auto 0;
+      padding: 28px;
+    }
 
+    .lock-head {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .lock-badge {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 14px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lock-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .lock-desc {
+      color: var(--ink-muted);
+      font-size: 0.86rem;
+      line-height: 1.45;
+      text-wrap: balance;
+    }
+
+    .lock-back {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--ink-dim);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .lock-back:hover { color: var(--accent); }
+
+    /* Toast */
     .toast {
       position: fixed;
-      bottom: 20px;
+      bottom: calc(20px + env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%) translateY(16px);
-      background: #111827;
-      border: 1px solid rgba(34, 211, 238, 0.45);
-      color: var(--text);
+      background: var(--surface-1);
+      border: 1px solid var(--border-focus);
+      color: var(--ink);
       font-size: 0.84rem;
       font-weight: 600;
       padding: 10px 16px;
-      border-radius: 999px;
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.85);
+      border-radius: var(--radius-pill);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
       z-index: 80;
+      max-width: calc(100vw - 32px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .toast.show {
@@ -547,7 +891,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.82);
+      background: rgba(9, 11, 16, 0.76);
       backdrop-filter: blur(6px);
       display: none;
       place-items: center;
@@ -555,17 +899,21 @@
       z-index: 60;
     }
 
+    html[data-theme="light"] .modal-backdrop {
+      background: rgba(15, 23, 42, 0.48);
+    }
+
     .modal-backdrop.open { display: grid; }
 
     .modal {
       width: 100%;
       max-width: 360px;
-      background: linear-gradient(180deg, #101420, #07080d);
-      border: 1px solid rgba(34, 211, 238, 0.3);
+      background: var(--surface-1);
+      border: 1px solid var(--border);
       border-radius: 22px;
       padding: 22px;
       text-align: center;
-      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.95);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
     }
 
     .modal-head {
@@ -579,16 +927,17 @@
       font-family: var(--mono);
       font-size: 0.86rem;
       font-weight: 700;
-      color: var(--cyan);
+      color: var(--accent);
     }
 
     .qr-frame {
       background: #ffffff;
+      border: 1px solid var(--border);
       border-radius: 16px;
       padding: 12px;
       display: inline-block;
       margin-bottom: 14px;
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
     }
 
     .qr-frame canvas {
@@ -601,14 +950,14 @@
     .modal-url {
       font-family: var(--mono);
       font-size: 0.8rem;
-      color: var(--text);
+      color: var(--ink);
       word-break: break-all;
       margin-bottom: 16px;
       display: block;
       text-decoration: none;
     }
 
-    .modal-url:hover { color: var(--cyan); }
+    .modal-url:hover { color: var(--accent); }
 
     .modal-actions {
       display: flex;
@@ -618,245 +967,39 @@
 
     .modal-actions .btn {
       flex: 1;
+      min-height: 42px;
       padding: 10px 12px;
       font-size: 0.82rem;
     }
 
-    .lock-card {
-      max-width: 440px;
-      margin: 48px auto 0;
+    @media (max-width: 420px) {
+      .card { padding: 16px 14px; }
+      .brand { font-size: 0.82rem; gap: 6px; }
+      .tab { font-size: 0.76rem; padding: 7px 9px; gap: 5px; }
+      .count-pill { padding: 1px 5px; }
     }
 
-    .lock-desc {
-      color: var(--muted);
-      font-size: 0.88rem;
-      margin-bottom: 16px;
+    /* Desktop Split Workspace */
+    @media (min-width: 960px) {
+      body { padding: 24px 24px 56px; }
+      .wrap { max-width: 1120px; }
+      #appSection {
+        display: grid;
+        grid-template-columns: 400px minmax(0, 1fr);
+        gap: 24px;
+        align-items: start;
+      }
+      .composer-card {
+        position: sticky;
+        top: 20px;
+        margin-bottom: 0;
+      }
+      .library-card {
+        margin-bottom: 0;
+      }
     }
 
-    .lock-back {
-      display: block;
-      text-align: center;
-      margin-top: 18px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      font-family: var(--mono);
-      font-size: 0.76rem;
-      color: var(--dim);
-      text-decoration: none;
-      transition: color 0.15s ease;
-    }
-
-    .lock-back:hover {
-      color: var(--cyan);
-    }
-    .theme-btn {
-      width: 30px;
-      height: 30px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.13);
-      color: var(--muted);
-      cursor: pointer;
-      transition: color 0.16s ease, border-color 0.16s ease, background 0.16s ease, transform 0.12s ease;
-    }
-
-    .theme-btn:hover {
-      color: var(--cyan);
-      border-color: var(--border-hi);
-      background: rgba(34, 211, 238, 0.09);
-    }
-
-    .theme-btn:active { transform: scale(0.94); }
-    .theme-btn .icon-moon { display: none; }
-    html[data-theme="light"] .theme-btn .icon-sun { display: none; }
-    html[data-theme="light"] .theme-btn .icon-moon { display: block; }
-
-    /* === Light Mode (Architectural Daylight — Synced with /) === */
-    html[data-theme="light"] {
-      color-scheme: light;
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --surface-hi: #f1f5f9;
-      --border: rgba(15, 23, 42, 0.11);
-      --border-hi: rgba(8, 145, 178, 0.55);
-      --text: #0f172a;
-      --muted: #475569;
-      --dim: #64748b;
-      --cyan: #0891b2;
-      --blue: #2563eb;
-      --emerald: #059669;
-      --amber: #b45309;
-      --rose: #e11d48;
-    }
-
-    html[data-theme="light"] body::before {
-      background-image:
-        radial-gradient(circle at 50% -15%, rgba(8, 145, 178, 0.1), transparent 50%),
-        radial-gradient(circle at 88% 12%, rgba(37, 99, 235, 0.06), transparent 38%);
-    }
-
-    html[data-theme="light"] .brand-dot {
-      box-shadow: 0 0 9px rgba(8, 145, 178, 0.45);
-    }
-
-    html[data-theme="light"] .theme-btn {
-      background: #ffffff;
-      border-color: rgba(15, 23, 42, 0.13);
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
-    }
-
-    html[data-theme="light"] .theme-btn:hover {
-      background: rgba(8, 145, 178, 0.08);
-    }
-
-    html[data-theme="light"] .card {
-      background: #ffffff;
-      border-color: rgba(15, 23, 42, 0.1);
-      box-shadow: 0 12px 34px -18px rgba(15, 23, 42, 0.14);
-    }
-
-    html[data-theme="light"] .input-row,
-    html[data-theme="light"] select {
-      background-color: #f1f5f9;
-      border-color: rgba(15, 23, 42, 0.13);
-    }
-
-    html[data-theme="light"] select {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-    }
-
-    html[data-theme="light"] .input-row:focus-within,
-    html[data-theme="light"] select:focus {
-      background-color: #ffffff;
-      border-color: var(--border-hi);
-      box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.14);
-    }
-
-    html[data-theme="light"] select option {
-      background: #ffffff;
-      color: var(--text);
-    }
-
-    html[data-theme="light"] .btn-primary {
-      color: #ffffff;
-      box-shadow: 0 8px 20px -8px rgba(37, 99, 235, 0.45);
-    }
-
-    html[data-theme="light"] .btn-ghost {
-      background: #f8fafc;
-      border-color: rgba(15, 23, 42, 0.13);
-      color: #1e293b;
-    }
-
-    html[data-theme="light"] .btn-ghost:hover:not(:disabled) {
-      background: #e0f2fe;
-      border-color: rgba(8, 145, 178, 0.45);
-      color: #0e7490;
-    }
-
-    html[data-theme="light"] .btn-danger {
-      background: rgba(225, 29, 72, 0.08);
-      border-color: rgba(225, 29, 72, 0.28);
-      color: #be123c;
-    }
-
-    html[data-theme="light"] .btn-danger:hover:not(:disabled) {
-      background: rgba(225, 29, 72, 0.15);
-    }
-
-    html[data-theme="light"] .banner.warn {
-      background: #fffbeb;
-      border-color: rgba(217, 119, 6, 0.35);
-      color: #92400e;
-    }
-
-    html[data-theme="light"] .banner.err {
-      background: #fff1f2;
-      border-color: rgba(225, 29, 72, 0.32);
-      color: #9f1239;
-    }
-
-    html[data-theme="light"] .banner.ok {
-      background: #ecfdf5;
-      border-color: rgba(5, 150, 105, 0.35);
-      color: #065f46;
-    }
-
-    html[data-theme="light"] .result-box {
-      background: #ecfdf5;
-      border-color: rgba(5, 150, 105, 0.35);
-    }
-
-    html[data-theme="light"] .result-url {
-      color: #047857;
-    }
-
-    html[data-theme="light"] .tab.active {
-      background: rgba(8, 145, 178, 0.11);
-      border-color: rgba(8, 145, 178, 0.35);
-      color: #0e7490;
-    }
-
-    html[data-theme="light"] .count-pill {
-      background: rgba(15, 23, 42, 0.07);
-    }
-
-    html[data-theme="light"] .item {
-      background: #f8fafc;
-      border-color: rgba(15, 23, 42, 0.1);
-    }
-
-    html[data-theme="light"] .item:hover {
-      background: #ffffff;
-      border-color: rgba(8, 145, 178, 0.42);
-    }
-
-    html[data-theme="light"] .pill {
-      background: #ffffff;
-      border-color: rgba(15, 23, 42, 0.11);
-      color: var(--muted);
-    }
-
-    html[data-theme="light"] .pill-note {
-      background: #eff6ff;
-      border-color: rgba(37, 99, 235, 0.25);
-      color: #1d4ed8;
-    }
-
-    html[data-theme="light"] .pill-exp {
-      background: #fffbeb;
-      border-color: rgba(217, 119, 6, 0.32);
-      color: #b45309;
-    }
-
-    html[data-theme="light"] .toast {
-      background: #0f172a;
-      border-color: rgba(15, 23, 42, 0.2);
-      color: #f8fafc;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.25);
-    }
-
-    html[data-theme="light"] .lock-back {
-      border-top-color: rgba(15, 23, 42, 0.09);
-    }
-
-    html[data-theme="light"] .modal-backdrop {
-      background: rgba(15, 23, 42, 0.48);
-    }
-
-    html[data-theme="light"] .modal {
-      background: #ffffff;
-      border-color: rgba(15, 23, 42, 0.12);
-      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
-    }
-
-    html[data-theme="light"] .qr-frame {
-      border: 1px solid rgba(15, 23, 42, 0.1);
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
-    }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
@@ -864,18 +1007,36 @@
     <header>
       <div class="brand">
         <span class="brand-dot" aria-hidden="true"></span>
-        <span><a class="brand-home" href="/" title="Back to drrkm.pages.dev">drrkm.pages.dev</a> <span class="sub">/maker</span></span>
+        <a class="brand-home" href="/" title="Back to drrkm.pages.dev">drrkm.pages.dev</a>
+        <span class="brand-badge">/maker</span>
       </div>
       <div class="header-actions">
-        <button id="installBtn" class="btn btn-ghost btn-mini hidden" type="button">Install App</button>
-        <button id="hardReloadBtn" class="btn btn-ghost btn-mini" type="button" title="Clear PWA cache &amp; reload app">Update</button>
-        <button id="logoutBtn" class="btn btn-ghost btn-mini hidden" type="button">Lock</button>
-        <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle color theme" title="Switch theme">
-          <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button id="installBtn" class="btn btn-install hidden" type="button" title="Install Link Maker app">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Install</span>
+        </button>
+        <button id="hardReloadBtn" class="icon-btn" type="button" aria-label="Update app" title="Clear PWA cache &amp; reload app">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+            <polyline points="21 3 21 9 15 9"></polyline>
+          </svg>
+        </button>
+        <button id="logoutBtn" class="icon-btn hidden" type="button" aria-label="Lock Link Maker" title="Lock Link Maker">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </button>
+        <button class="icon-btn theme-btn" id="themeBtn" type="button" aria-label="Toggle color theme" title="Switch theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
           </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
         </button>
@@ -884,16 +1045,22 @@
 
     <!-- LOCK SCREEN -->
     <section id="lockSection" class="card lock-card">
-      <div class="card-title"><span>Unlock Link Maker</span></div>
-      <p class="lock-desc">
-        Enter your <code>ADMIN_TOKEN</code> once to unlock private KV quick links on this device.
-      </p>
+      <div class="lock-head">
+        <div class="lock-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </div>
+        <h1 class="lock-title">Unlock Link Maker</h1>
+        <p class="lock-desc">Enter your admin token to manage private links on this device.</p>
+      </div>
       <form id="loginForm">
         <div class="field">
           <label for="tokenInput">Admin Token</label>
           <div class="input-row">
-            <input id="tokenInput" type="password" class="mono" placeholder="Paste your ADMIN_TOKEN" autocomplete="current-password" required />
-            <button id="toggleTokenBtn" class="btn btn-ghost btn-mini" type="button">Show</button>
+            <input id="tokenInput" type="password" class="mono" placeholder="Paste admin token" autocomplete="current-password" required />
+            <button id="toggleTokenBtn" class="btn btn-mini" type="button">Show</button>
           </div>
         </div>
         <div class="actions-row">
@@ -907,50 +1074,48 @@
     <!-- MAIN APP -->
     <main id="appSection" class="hidden">
       <!-- CREATE / EDIT CARD -->
-      <section class="card">
-        <div class="card-title">
-          <span id="formHeading">Create Instant Link</span>
-          <button id="cancelEditBtn" class="btn btn-ghost btn-mini hidden" type="button">Cancel Edit</button>
+      <section class="card composer-card">
+        <div class="card-head">
+          <span id="formHeading" class="card-title">Create Link</span>
+          <button id="cancelEditBtn" class="btn btn-mini hidden" type="button">Cancel Edit</button>
         </div>
 
         <form id="linkForm" autocomplete="off">
           <div class="field">
             <label for="urlInput">Destination URL</label>
             <div class="input-row">
-              <input id="urlInput" type="text" class="mono" placeholder="https://example.com/very/long/url" required />
-              <button id="pasteBtn" class="btn btn-ghost btn-mini" type="button">Paste</button>
+              <input id="urlInput" type="text" class="mono" placeholder="https://example.com/..." required />
+              <button id="pasteBtn" class="btn btn-mini" type="button">Paste</button>
             </div>
           </div>
 
           <div class="field">
-            <label for="aliasInput">Custom Alias (leave blank for random 5-char slug)</label>
-            <div class="input-row">
+            <label for="aliasInput">Short path</label>
+            <div class="input-row input-row-alias">
               <span class="prefix">drrkm.pages.dev/</span>
-              <input id="aliasInput" type="text" class="mono" placeholder="notes" autocapitalize="off" autocorrect="off" spellcheck="false" />
-              <button id="randomBtn" class="btn btn-ghost btn-mini" type="button" title="Generate random slug">Random</button>
+              <input id="aliasInput" type="text" class="mono" placeholder="custom-slug (optional)" autocapitalize="off" autocorrect="off" spellcheck="false" />
+              <button id="randomBtn" class="btn btn-mini" type="button" title="Generate random slug">Random</button>
             </div>
             <div id="conflictBanner" class="banner warn"></div>
           </div>
 
-          <div class="grid-2">
-            <div class="field">
-              <label for="noteInput">Note / Label (optional — helps you remember)</label>
-              <div class="input-row">
-                <input id="noteInput" type="text" placeholder="e.g. Anatomy notes PDF" maxlength="140" />
-              </div>
+          <div class="field">
+            <label for="noteInput">Note</label>
+            <div class="input-row">
+              <input id="noteInput" type="text" placeholder="Optional label" maxlength="140" />
             </div>
+          </div>
 
-            <div class="field">
-              <label for="ttlSelect">Auto-Expire</label>
-              <select id="ttlSelect">
-                <option id="ttlKeepOption" value="keep" hidden disabled>Keep existing expiry</option>
-                <option value="0">Never</option>
-                <option value="3600">1 hour</option>
-                <option value="86400">24 hours</option>
-                <option value="604800">7 days</option>
-                <option value="2592000">30 days</option>
-                <option value="custom">Custom…</option>
-              </select>
+          <div class="field">
+            <label id="expiresLabel">Expires</label>
+            <div id="ttlChips" class="ttl-chips" role="radiogroup" aria-labelledby="expiresLabel">
+              <button id="ttlKeepChip" class="chip hidden" type="button" role="radio" aria-checked="false" data-ttl="keep" disabled>Keep</button>
+              <button class="chip active" type="button" role="radio" aria-checked="true" data-ttl="0">Never</button>
+              <button class="chip" type="button" role="radio" aria-checked="false" data-ttl="3600">1h</button>
+              <button class="chip" type="button" role="radio" aria-checked="false" data-ttl="86400">24h</button>
+              <button class="chip" type="button" role="radio" aria-checked="false" data-ttl="604800">7d</button>
+              <button class="chip" type="button" role="radio" aria-checked="false" data-ttl="2592000">30d</button>
+              <button class="chip" type="button" role="radio" aria-checked="false" data-ttl="custom">Custom</button>
             </div>
           </div>
 
@@ -970,39 +1135,54 @@
           </div>
 
           <div class="actions-row">
-            <button id="saveBtn" class="btn btn-primary" type="submit">Create &amp; Copy Link</button>
+            <button id="saveBtn" class="btn btn-primary" type="submit">Create &amp; Copy</button>
+            <button id="saveShareBtn" class="btn btn-secondary hidden" type="button">Share ↗</button>
           </div>
 
           <div id="formError" class="banner err"></div>
         </form>
 
-        <div id="resultBox" class="result-box">
+        <div id="resultBox" class="result-box" aria-live="polite">
+          <div class="result-head">
+            <span class="result-badge">Link Ready</span>
+          </div>
           <a id="resultUrl" class="result-url" href="#" target="_blank" rel="noopener"></a>
-          <div class="item-btns">
-            <button id="copyResultBtn" class="btn btn-primary btn-mini" type="button">Copy URL</button>
-            <button id="qrResultBtn" class="btn btn-ghost btn-mini" type="button">QR</button>
-            <button id="shareResultBtn" class="btn btn-ghost btn-mini hidden" type="button">Share</button>
+          <div class="result-actions">
+            <button id="copyResultBtn" class="btn btn-primary btn-sm" type="button">Copy</button>
+            <button id="shareResultBtn" class="btn btn-ghost btn-sm hidden" type="button">Share</button>
+            <button id="qrResultBtn" class="btn btn-ghost btn-sm" type="button">QR</button>
           </div>
         </div>
       </section>
 
       <!-- LINKS LIST CARD -->
-      <section class="card">
-        <div class="tabs">
-          <div class="tab-group">
-            <button id="tabKv" class="tab active" type="button">
+      <section class="card library-card">
+        <div class="library-toolbar">
+          <div class="segmented" role="tablist" aria-label="Link categories">
+            <button id="tabKv" class="tab active" type="button" role="tab" aria-selected="true">
               Quick Links <span id="kvCount" class="count-pill">0</span>
             </button>
-            <button id="tabStatic" class="tab" type="button">
+            <button id="tabStatic" class="tab" type="button" role="tab" aria-selected="false">
               Permanent <span id="staticCount" class="count-pill">0</span>
             </button>
           </div>
-          <button id="refreshBtn" class="btn btn-ghost btn-mini" type="button">Refresh</button>
+          <button id="refreshBtn" class="icon-btn" type="button" aria-label="Refresh links" title="Refresh links">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <polyline points="1 20 1 14 7 14"></polyline>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+            </svg>
+          </button>
         </div>
 
         <div class="search-bar">
-          <div class="input-row">
-            <input id="searchInput" type="text" placeholder="Search by alias, URL, or note..." />
+          <div class="input-row search-row">
+            <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input id="searchInput" type="text" placeholder="Search alias, URL, or note..." aria-label="Search links" />
+            <button id="clearSearchBtn" class="clear-btn hidden" type="button" aria-label="Clear search" title="Clear search">&times;</button>
           </div>
         </div>
 
@@ -1016,7 +1196,7 @@
     <div class="modal">
       <div class="modal-head">
         <span class="modal-title" id="qrTitle">QR Code</span>
-        <button class="btn btn-ghost btn-mini" id="qrCloseBtn" type="button">Close</button>
+        <button class="btn btn-mini" id="qrCloseBtn" type="button">Close</button>
       </div>
       <div class="qr-frame">
         <canvas id="qrCanvas" width="224" height="224"></canvas>
@@ -1049,7 +1229,7 @@
       const resolved = theme === "light" ? "light" : "dark";
       document.documentElement.dataset.theme = resolved;
       if (themeMeta) {
-        themeMeta.setAttribute("content", resolved === "light" ? "#f8fafc" : "#000000");
+        themeMeta.setAttribute("content", resolved === "light" ? "#f6f7f9" : "#090b10");
       }
       if (themeBtn) {
         const nextLabel = resolved === "light" ? "Switch to dark mode" : "Switch to light mode";
@@ -1120,13 +1300,14 @@
     const aliasInput = $("aliasInput");
     const randomBtn = $("randomBtn");
     const noteInput = $("noteInput");
-    const ttlSelect = $("ttlSelect");
-    const ttlKeepOption = $("ttlKeepOption");
+    const ttlChips = $("ttlChips");
+    const ttlKeepChip = $("ttlKeepChip");
     const customTtlRow = $("customTtlRow");
     const customTtlVal = $("customTtlVal");
     const customTtlUnit = $("customTtlUnit");
     const customTtlPreview = $("customTtlPreview");
     const saveBtn = $("saveBtn");
+    const saveShareBtn = $("saveShareBtn");
     const conflictBanner = $("conflictBanner");
     const formError = $("formError");
     const resultBox = $("resultBox");
@@ -1141,6 +1322,7 @@
     const staticCount = $("staticCount");
     const refreshBtn = $("refreshBtn");
     const searchInput = $("searchInput");
+    const clearSearchBtn = $("clearSearchBtn");
     const linksList = $("linksList");
     const toastEl = $("toast");
 
@@ -1152,10 +1334,13 @@
     const qrCopyBtn = $("qrCopyBtn");
     const qrDownloadBtn = $("qrDownloadBtn");
 
+    const canShare = typeof navigator.share === "function";
     let token = localStorage.getItem(TOKEN_KEY) || "";
     let kvLinks = [];
     let staticLinks = [];
     let activeTab = "kv";
+    let selectedTtl = "0";
+    let shareAfterSave = false;
     let editingAlias = null;
     let editingExpiresAt = null;
     let lastCreatedUrl = "";
@@ -1163,6 +1348,10 @@
     let activeQrUrl = "";
     let activeQrSlug = "link";
     let lastFocus = null;
+
+    if (canShare) {
+      saveShareBtn.classList.remove("hidden");
+    }
 
     // 1. Register Service Worker for PWA + Android Web Share Target
     if ("serviceWorker" in navigator) {
@@ -1242,6 +1431,8 @@
       }
     }
 
+    const SHORT_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
     function formatDateDDMMYYYY(iso) {
       if (!iso) return "";
       const d = new Date(iso);
@@ -1250,6 +1441,58 @@
       const mm = String(d.getMonth() + 1).padStart(2, "0");
       const yyyy = d.getFullYear();
       return `${dd}-${mm}-${yyyy}`;
+    }
+
+    function formatShortDate(iso) {
+      if (!iso) return "";
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return "";
+      const dd = String(d.getDate()).padStart(2, "0");
+      const year = d.getFullYear() !== new Date().getFullYear() ? ` ${d.getFullYear()}` : "";
+      return `${dd} ${SHORT_MONTHS[d.getMonth()]}${year}`;
+    }
+
+    function formatExpiryBadge(iso) {
+      if (!iso) return "";
+      const ms = Date.parse(iso);
+      if (!Number.isFinite(ms)) return "";
+      const diffMs = ms - Date.now();
+      if (diffMs <= 0) return "Expiring";
+      if (diffMs < 3600000) {
+        const mins = Math.max(1, Math.round(diffMs / 60000));
+        return `Expires in ${mins}m`;
+      }
+      if (diffMs < 86400000) {
+        const hrs = Math.max(1, Math.round(diffMs / 3600000));
+        return `Expires in ${hrs}h`;
+      }
+      return `Expires ${formatShortDate(iso)}`;
+    }
+
+    function formatTargetParts(rawUrl) {
+      const raw = String(rawUrl || "").trim();
+      try {
+        const parsed = new URL(raw);
+        const host = parsed.hostname.replace(/^www\./i, "");
+        const suffix = (parsed.pathname === "/" ? "" : parsed.pathname) + parsed.search + parsed.hash;
+        return { host: host || raw, path: suffix, full: raw };
+      } catch {
+        return { host: "", path: raw, full: raw };
+      }
+    }
+
+    function flashCopied(btn) {
+      if (!btn) return;
+      if (!btn.dataset.origLabel) {
+        btn.dataset.origLabel = btn.textContent.trim();
+      }
+      btn.textContent = "Copied \u2713";
+      btn.classList.add("copied");
+      clearTimeout(Number(btn.dataset.copyTimer || 0));
+      btn.dataset.copyTimer = String(setTimeout(() => {
+        btn.textContent = btn.dataset.origLabel || "Copy";
+        btn.classList.remove("copied");
+      }, 1500));
     }
 
     function sanitizeAliasLive(raw) {
@@ -1669,7 +1912,11 @@
 
     qrCloseBtn.addEventListener("click", closeQr);
     qrModal.addEventListener("click", (e) => { if (e.target === qrModal) closeQr(); });
-    qrCopyBtn.addEventListener("click", () => copyText(activeQrUrl));
+    qrCopyBtn.addEventListener("click", async () => {
+      if (!activeQrUrl) return;
+      await copyText(activeQrUrl);
+      flashCopied(qrCopyBtn);
+    });
     qrDownloadBtn.addEventListener("click", () => {
       const a = document.createElement("a");
       a.download = `drrkm-${activeQrSlug}-qr.png`;
@@ -1734,6 +1981,7 @@
 
     async function loadKvLinks(silent = false) {
       refreshBtn.disabled = true;
+      refreshBtn.classList.add("spinning");
       try {
         const data = await apiFetch("/_api/links?_t=" + Date.now());
         kvLinks = data.links || [];
@@ -1748,6 +1996,7 @@
         }
       } finally {
         refreshBtn.disabled = false;
+        refreshBtn.classList.remove("spinning");
       }
     }
 
@@ -1803,7 +2052,8 @@
 
     hardReloadBtn.addEventListener("click", async () => {
       hardReloadBtn.disabled = true;
-      hardReloadBtn.textContent = "Updating...";
+      hardReloadBtn.classList.add("spinning");
+      hardReloadBtn.setAttribute("aria-label", "Updating app...");
       try {
         if ("caches" in window) {
           const keys = await caches.keys();
@@ -1873,7 +2123,7 @@
     }
 
     function updateCustomTtlPreview() {
-      if (ttlSelect.value !== "custom") {
+      if (selectedTtl !== "custom") {
         customTtlPreview.textContent = "";
         return;
       }
@@ -1903,7 +2153,7 @@
     }
 
     function syncCustomTtlUi(focusInput = false) {
-      const isCustom = ttlSelect.value === "custom";
+      const isCustom = selectedTtl === "custom";
       customTtlRow.classList.toggle("hidden", !isCustom);
       customTtlVal.disabled = !isCustom;
       customTtlUnit.disabled = !isCustom;
@@ -1918,7 +2168,21 @@
       }
     }
 
-    ttlSelect.addEventListener("change", () => syncCustomTtlUi(true));
+    function setSelectedTtl(val, focusCustom = false) {
+      selectedTtl = String(val);
+      ttlChips.querySelectorAll(".chip[data-ttl]").forEach((chip) => {
+        const active = chip.dataset.ttl === selectedTtl;
+        chip.classList.toggle("active", active);
+        chip.setAttribute("aria-checked", String(active));
+      });
+      syncCustomTtlUi(focusCustom);
+    }
+
+    ttlChips.addEventListener("click", (e) => {
+      const chip = e.target.closest("button.chip[data-ttl]");
+      if (!chip || chip.disabled) return;
+      setSelectedTtl(chip.dataset.ttl, chip.dataset.ttl === "custom");
+    });
     customTtlVal.addEventListener("input", () => {
       showBanner(formError, "");
       updateCustomTtlPreview();
@@ -1927,30 +2191,43 @@
       showBanner(formError, "");
       updateCustomTtlPreview();
     });
-    syncCustomTtlUi(false);
+    setSelectedTtl("0", false);
 
     function resetEditMode() {
       editingAlias = null;
       editingExpiresAt = null;
-      ttlKeepOption.hidden = true;
-      ttlKeepOption.disabled = true;
-      ttlKeepOption.textContent = "Keep existing expiry";
-      formHeading.textContent = "Create Instant Link";
-      saveBtn.textContent = "Create & Copy Link";
+      ttlKeepChip.classList.add("hidden");
+      ttlKeepChip.disabled = true;
+      ttlKeepChip.textContent = "Keep";
+      formHeading.textContent = "Create Link";
+      saveBtn.textContent = "Create & Copy";
+      if (canShare) saveShareBtn.classList.remove("hidden");
       cancelEditBtn.classList.add("hidden");
       linkForm.reset();
-      ttlSelect.value = "0";
       customTtlVal.value = "";
       customTtlUnit.value = "86400";
-      syncCustomTtlUi(false);
+      setSelectedTtl("0", false);
       showBanner(conflictBanner, "");
       showBanner(formError, "");
     }
 
     cancelEditBtn.addEventListener("click", resetEditMode);
 
+    saveBtn.addEventListener("click", () => {
+      shareAfterSave = false;
+    });
+
+    saveShareBtn.addEventListener("click", () => {
+      if (editingAlias) return;
+      if (!linkForm.reportValidity()) return;
+      shareAfterSave = true;
+      linkForm.requestSubmit();
+    });
+
     linkForm.addEventListener("submit", async (e) => {
       e.preventDefault();
+      const doShare = shareAfterSave;
+      shareAfterSave = false;
       showBanner(formError, "");
 
       let dest = urlInput.value.trim();
@@ -1959,10 +2236,33 @@
         dest = "https://" + dest;
       }
 
+      let parsedDest;
+      try {
+        parsedDest = new URL(dest);
+        if (parsedDest.protocol !== "http:" && parsedDest.protocol !== "https:") {
+          throw new Error("bad protocol");
+        }
+      } catch {
+        showBanner(formError, "Please enter a valid http:// or https:// URL.");
+        urlInput.focus();
+        return;
+      }
+      const selfHost = new URL(BASE_URL).hostname.toLowerCase();
+      const destHost = parsedDest.hostname.toLowerCase().replace(/\.+$/, "");
+      if (destHost === selfHost || destHost.endsWith("." + selfHost)) {
+        showBanner(
+          formError,
+          `Cannot shorten links pointing to ${selfHost} (prevents redirect loops and reserved routes).`
+        );
+        urlInput.focus();
+        return;
+      }
+      dest = parsedDest.toString();
+
       const alias = finalizeAlias(aliasInput.value);
       const note = noteInput.value.trim();
-      const isCustomTtl = ttlSelect.value === "custom";
-      const preserveExpiry = ttlSelect.value === "keep";
+      const isCustomTtl = selectedTtl === "custom";
+      const preserveExpiry = selectedTtl === "keep";
       let ttlSeconds = 0;
       if (isCustomTtl) {
         ttlSeconds = computeCustomTtlSeconds();
@@ -1972,13 +2272,15 @@
           return;
         }
       } else if (!preserveExpiry) {
-        ttlSeconds = Number(ttlSelect.value) || 0;
+        ttlSeconds = Number(selectedTtl) || 0;
       }
       const prevAlias = editingAlias;
 
       saveBtn.disabled = true;
+      saveShareBtn.disabled = true;
       saveBtn.textContent = prevAlias ? "Saving..." : "Creating...";
 
+      let urlToShare = "";
       try {
         const data = await apiFetch("/_api/links", {
           method: "POST",
@@ -1998,7 +2300,7 @@
         resultUrl.textContent = lastCreatedUrl;
         resultUrl.href = lastCreatedUrl;
         resultBox.classList.add("visible");
-        if (navigator.share) shareResultBtn.classList.remove("hidden");
+        if (canShare) shareResultBtn.classList.remove("hidden");
 
         // Update local list immediately (avoids Cloudflare KV list() eventual-consistency lag)
         kvLinks = kvLinks.filter(
@@ -2010,16 +2312,29 @@
 
         await copyText(lastCreatedUrl);
         resetEditMode();
+
+        if (doShare && canShare) {
+          urlToShare = lastCreatedUrl;
+        }
       } catch (err) {
         showBanner(formError, err.message);
       } finally {
         saveBtn.disabled = false;
-        saveBtn.textContent = editingAlias ? "Save Changes" : "Create & Copy Link";
+        saveShareBtn.disabled = false;
+        saveBtn.textContent = editingAlias ? "Save Changes" : "Create & Copy";
+      }
+
+      if (urlToShare) {
+        try {
+          await navigator.share({ url: urlToShare });
+        } catch {}
       }
     });
 
-    copyResultBtn.addEventListener("click", () => {
-      if (lastCreatedUrl) copyText(lastCreatedUrl);
+    copyResultBtn.addEventListener("click", async () => {
+      if (!lastCreatedUrl) return;
+      await copyText(lastCreatedUrl);
+      flashCopied(copyResultBtn);
     });
 
     qrResultBtn.addEventListener("click", () => {
@@ -2027,7 +2342,7 @@
     });
 
     shareResultBtn.addEventListener("click", async () => {
-      if (!lastCreatedUrl || !navigator.share) return;
+      if (!lastCreatedUrl || !canShare) return;
       try {
         await navigator.share({ url: lastCreatedUrl });
       } catch {}
@@ -2037,20 +2352,24 @@
     tabKv.addEventListener("click", () => {
       activeTab = "kv";
       tabKv.classList.add("active");
+      tabKv.setAttribute("aria-selected", "true");
       tabStatic.classList.remove("active");
+      tabStatic.setAttribute("aria-selected", "false");
       renderList();
     });
 
     tabStatic.addEventListener("click", () => {
       activeTab = "static";
       tabStatic.classList.add("active");
+      tabStatic.setAttribute("aria-selected", "true");
       tabKv.classList.remove("active");
+      tabKv.setAttribute("aria-selected", "false");
       renderList();
     });
 
     refreshBtn.addEventListener("click", async () => {
       refreshBtn.disabled = true;
-      refreshBtn.textContent = "Syncing...";
+      refreshBtn.classList.add("spinning");
       try {
         if (token) {
           await Promise.all([loadKvLinks(false), loadStaticLinks()]);
@@ -2059,11 +2378,21 @@
         }
       } finally {
         refreshBtn.disabled = false;
-        refreshBtn.textContent = "Refresh";
+        refreshBtn.classList.remove("spinning");
       }
     });
 
-    searchInput.addEventListener("input", renderList);
+    searchInput.addEventListener("input", () => {
+      clearSearchBtn.classList.toggle("hidden", searchInput.value.length === 0);
+      renderList();
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      clearSearchBtn.classList.add("hidden");
+      renderList();
+      searchInput.focus();
+    });
 
     function renderList() {
       const q = searchInput.value.trim().toLowerCase();
@@ -2080,33 +2409,34 @@
 
         if (!filtered.length) {
           linksList.innerHTML = `<div class="empty">${
-            kvLinks.length ? "No matching quick links." : "No private quick links yet. Create your first one above!"
+            kvLinks.length ? "No matching quick links." : "No private quick links yet. Create your first one!"
           }</div>`;
           return;
         }
 
         linksList.innerHTML = filtered
           .map((l) => {
-            const created = formatDateDDMMYYYY(l.createdAt);
-            const expires = l.expiresAt ? formatDateDDMMYYYY(l.expiresAt) : "";
+            const created = formatShortDate(l.createdAt);
+            const expires = l.expiresAt ? formatExpiryBadge(l.expiresAt) : "";
+            const target = formatTargetParts(l.url);
             return `
               <article class="item" data-alias="${escapeHtml(l.alias)}">
                 <div class="item-top">
                   <a class="item-short" href="${escapeHtml(l.shortUrl)}" target="_blank" rel="noopener">/${escapeHtml(l.alias)}</a>
-                  <div class="item-btns">
-                    <button class="btn btn-ghost btn-mini" type="button" data-action="copy" data-url="${escapeHtml(l.shortUrl)}">Copy</button>
-                    <button class="btn btn-ghost btn-mini" type="button" data-action="qr" data-url="${escapeHtml(l.shortUrl)}">QR</button>
-                    <button class="btn btn-ghost btn-mini" type="button" data-action="edit" data-alias="${escapeHtml(l.alias)}">Edit</button>
-                    <button class="btn btn-danger btn-mini" type="button" data-action="delete" data-alias="${escapeHtml(l.alias)}">Del</button>
+                  <div class="item-pills">
+                    ${l.note ? `<span class="pill pill-note">${escapeHtml(l.note)}</span>` : ""}
+                    ${expires ? `<span class="pill pill-exp">${escapeHtml(expires)}</span>` : ""}
+                    ${created ? `<span class="pill">${escapeHtml(created)}</span>` : ""}
                   </div>
                 </div>
-                <div class="item-target">${escapeHtml(l.url)}</div>
-                <div class="item-meta">
-                  <div class="badges">
-                    ${l.note ? `<span class="pill pill-note">${escapeHtml(l.note)}</span>` : ""}
-                    ${created ? `<span class="pill">${created}</span>` : ""}
-                    ${expires ? `<span class="pill pill-exp">Expires ${expires}</span>` : ""}
-                  </div>
+                <div class="item-target" title="${escapeHtml(target.full)}">
+                  ${target.host ? `<span class="target-host">${escapeHtml(target.host)}</span>` : ""}${target.path ? `<span class="target-path">${escapeHtml(target.path)}</span>` : ""}
+                </div>
+                <div class="item-actions">
+                  <button class="btn btn-copy btn-card" type="button" data-action="copy" data-url="${escapeHtml(l.shortUrl)}">Copy</button>
+                  <button class="btn btn-ghost btn-card" type="button" data-action="qr" data-url="${escapeHtml(l.shortUrl)}">QR</button>
+                  <button class="btn btn-ghost btn-card" type="button" data-action="edit" data-alias="${escapeHtml(l.alias)}">Edit</button>
+                  <button class="btn btn-danger btn-card" type="button" data-action="delete" data-alias="${escapeHtml(l.alias)}">Del</button>
                 </div>
               </article>
             `;
@@ -2133,21 +2463,22 @@
       linksList.innerHTML = filteredStatic
         .map((r) => {
           const full = BASE_URL + r.path;
+          const target = formatTargetParts(r.target);
           return `
             <article class="item">
               <div class="item-top">
                 <a class="item-short" href="${escapeHtml(full)}" target="_blank" rel="noopener">${escapeHtml(r.path)}</a>
-                <div class="item-btns">
-                  <button class="btn btn-ghost btn-mini" type="button" data-action="copy" data-url="${escapeHtml(full)}">Copy</button>
-                  <button class="btn btn-ghost btn-mini" type="button" data-action="qr" data-url="${escapeHtml(full)}">QR</button>
-                </div>
-              </div>
-              <div class="item-target">${escapeHtml(r.target)}</div>
-              <div class="item-meta">
-                <div class="badges">
+                <div class="item-pills">
                   <span class="pill">${escapeHtml(r.section)}</span>
                   <span class="pill">_redirects</span>
                 </div>
+              </div>
+              <div class="item-target" title="${escapeHtml(target.full)}">
+                ${target.host ? `<span class="target-host">${escapeHtml(target.host)}</span>` : ""}${target.path ? `<span class="target-path">${escapeHtml(target.path)}</span>` : ""}
+              </div>
+              <div class="item-actions item-actions--2">
+                <button class="btn btn-copy btn-card" type="button" data-action="copy" data-url="${escapeHtml(full)}">Copy</button>
+                <button class="btn btn-ghost btn-card" type="button" data-action="qr" data-url="${escapeHtml(full)}">QR</button>
               </div>
             </article>
           `;
@@ -2162,7 +2493,8 @@
       const action = btn.dataset.action;
 
       if (action === "copy") {
-        copyText(btn.dataset.url);
+        await copyText(btn.dataset.url);
+        flashCopied(btn);
         return;
       }
 
@@ -2177,26 +2509,26 @@
         editingAlias = found.alias;
         formHeading.textContent = "Edit /" + found.alias;
         saveBtn.textContent = "Save Changes";
+        saveShareBtn.classList.add("hidden");
         cancelEditBtn.classList.remove("hidden");
         urlInput.value = found.url;
         aliasInput.value = found.alias;
         noteInput.value = found.note || "";
-        if (found.expiresAt && Date.parse(found.expiresAt) > Date.now()) {
-          ttlKeepOption.hidden = false;
-          ttlKeepOption.disabled = false;
-          ttlKeepOption.textContent = `Keep existing (${formatDateDDMMYYYY(found.expiresAt)})`;
-          ttlSelect.value = "keep";
-          editingExpiresAt = found.expiresAt;
-        } else {
-          ttlKeepOption.hidden = true;
-          ttlKeepOption.disabled = true;
-          ttlKeepOption.textContent = "Keep existing expiry";
-          ttlSelect.value = "0";
-          editingExpiresAt = null;
-        }
         customTtlVal.value = "";
         customTtlUnit.value = "86400";
-        syncCustomTtlUi(false);
+        if (found.expiresAt && Date.parse(found.expiresAt) > Date.now()) {
+          ttlKeepChip.classList.remove("hidden");
+          ttlKeepChip.disabled = false;
+          ttlKeepChip.textContent = `Keep · ${formatDateDDMMYYYY(found.expiresAt)}`;
+          editingExpiresAt = found.expiresAt;
+          setSelectedTtl("keep", false);
+        } else {
+          ttlKeepChip.classList.add("hidden");
+          ttlKeepChip.disabled = true;
+          ttlKeepChip.textContent = "Keep";
+          editingExpiresAt = null;
+          setSelectedTtl("0", false);
+        }
         showBanner(formError, "");
         checkStaticConflict();
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2206,9 +2538,22 @@
       }
 
       if (action === "delete") {
+        if (btn.dataset.armed !== "1") {
+          btn.dataset.armed = "1";
+          btn.textContent = "Confirm?";
+          btn.classList.add("armed");
+          clearTimeout(Number(btn.dataset.timer || 0));
+          btn.dataset.timer = String(setTimeout(() => {
+            btn.dataset.armed = "";
+            btn.textContent = "Del";
+            btn.classList.remove("armed");
+          }, 3500));
+          return;
+        }
+        clearTimeout(Number(btn.dataset.timer || 0));
         const alias = btn.dataset.alias;
-        if (!confirm(`Delete /${alias}? This link will stop working immediately.`)) return;
         btn.disabled = true;
+        btn.textContent = "…";
         try {
           await apiFetch("/_api/links?alias=" + encodeURIComponent(alias), { method: "DELETE" });
           // Remove immediately from UI (avoids Cloudflare KV list() eventual-consistency ghost)
@@ -2219,6 +2564,9 @@
           if (editingAlias === alias) resetEditMode();
         } catch (err) {
           showToast(err.message);
+          btn.dataset.armed = "";
+          btn.textContent = "Del";
+          btn.classList.remove("armed");
           btn.disabled = false;
         }
       }

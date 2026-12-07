@@ -1,4 +1,4 @@
-const CACHE_NAME = "drrkm-maker-v8";
+const CACHE_NAME = "drrkm-maker-v9";
 const SHELL_FILES = [
   "/maker/",
   "/maker/index.html",

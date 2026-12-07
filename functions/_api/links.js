@@ -263,6 +263,14 @@ export async function onRequestPost({ request, env }) {
   } catch {
     return jsonResponse({ ok: false, error: "Please enter a valid http:// or https:// URL." }, 400);
   }
+  const selfHost = new URL(BASE_URL).hostname.toLowerCase();
+  const destHost = parsedUrl.hostname.toLowerCase().replace(/\.+$/, "");
+  if (destHost === selfHost || destHost.endsWith("." + selfHost)) {
+    return jsonResponse(
+      { ok: false, error: `Cannot shorten links pointing to ${selfHost} (prevents redirect loops and reserved routes).` },
+      400
+    );
+  }
   const cleanUrl = parsedUrl.toString();
 
   let alias = normalizeAlias(body.alias);
