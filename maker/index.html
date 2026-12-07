@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" translate="no">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#090b10" />
   <meta name="robots" content="noindex, nofollow" />
+  <meta name="google" content="notranslate" />
   <title>Link Maker · drrkm.pages.dev</title>
   <link rel="manifest" href="/maker/manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="/maker/favicon.svg" />
@@ -45,6 +46,8 @@
       --radius-pill: 999px;
       --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
       --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
       --shadow-card: 0 18px 44px -26px rgba(0, 0, 0, 0.72);
       --shadow-btn: 0 2px 10px -2px rgba(56, 189, 248, 0.28);
@@ -95,6 +98,19 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    a, button, input, select {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    .chip:focus-visible,
+    .tab:focus-visible,
+    .icon-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
 
     body {
       min-height: 100dvh;
@@ -161,8 +177,6 @@
       transition: color 0.15s ease;
     }
 
-    .brand-home:hover { color: var(--accent); }
-
     .brand-badge {
       flex-shrink: 0;
       font-size: 0.72rem;
@@ -193,16 +207,12 @@
       color: var(--ink-muted);
       cursor: pointer;
       flex-shrink: 0;
-      transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+      transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease, transform 0.22s var(--spring);
     }
 
-    .icon-btn:hover:not(:disabled) {
-      color: var(--ink);
-      background: var(--surface-hover);
-      border-color: var(--border-focus);
-    }
-
-    .icon-btn:active { transform: scale(0.95); }
+    .icon-btn:active { transform: scale(0.94); }
+    .theme-btn svg { transition: transform 0.22s var(--spring); }
+    .theme-btn:active svg { transform: rotate(-18deg) scale(0.92); }
     .icon-btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .icon-btn.spinning svg { animation: spin 0.75s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
@@ -351,20 +361,20 @@
       font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.22s var(--spring);
     }
 
-    .chip:hover:not(:disabled) {
-      background: var(--surface-hover);
-      color: var(--ink);
-    }
-
-    .chip:active { transform: scale(0.96); }
+    .chip:active { transform: scale(0.94); }
 
     .chip.active {
       background: var(--accent-soft);
       border-color: var(--border-focus);
       color: var(--accent);
+      animation: popBounce 240ms var(--spring);
+    }
+
+    #customTtlRow:not(.hidden) {
+      animation: slidePop 230ms var(--spring);
     }
 
     .custom-ttl-grid {
@@ -398,11 +408,11 @@
       border: 1px solid transparent;
       cursor: pointer;
       text-decoration: none;
-      transition: transform 0.12s ease, filter 0.15s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      transition: transform 0.22s var(--spring), filter 0.15s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
       white-space: nowrap;
     }
 
-    .btn:active { transform: scale(0.97); }
+    .btn:active { transform: scale(0.94); }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
     .btn-primary {
@@ -412,8 +422,6 @@
       box-shadow: var(--shadow-btn);
     }
 
-    .btn-primary:hover:not(:disabled) { filter: brightness(1.06); }
-
     .btn-secondary {
       background: var(--accent-soft);
       color: var(--accent);
@@ -421,19 +429,9 @@
       padding: 0 16px;
     }
 
-    .btn-secondary:hover:not(:disabled) {
-      background: var(--surface-hover);
-      border-color: var(--border-focus);
-    }
-
     .btn-ghost {
       background: var(--surface-2);
       color: var(--ink);
-    }
-
-    .btn-ghost:hover:not(:disabled) {
-      background: var(--surface-hover);
-      border-color: var(--border);
     }
 
     .btn-install {
@@ -443,11 +441,6 @@
       background: var(--accent-soft);
       color: var(--accent);
       font-size: 0.78rem;
-    }
-
-    .btn-install:hover:not(:disabled) {
-      background: var(--surface-hover);
-      border-color: var(--border-focus);
     }
 
     .btn-mini {
@@ -461,11 +454,6 @@
       color: var(--ink-muted);
     }
 
-    .btn-mini:hover:not(:disabled) {
-      color: var(--ink);
-      background: var(--surface-hover);
-    }
-
     .btn-sm {
       min-height: 40px;
       padding: 8px 12px;
@@ -477,23 +465,17 @@
       color: var(--accent);
     }
 
-    .btn-copy:hover:not(:disabled) {
-      background: var(--surface-hover);
-      border-color: var(--border-focus);
-    }
-
     .btn-danger {
       background: var(--danger-soft);
       border-color: var(--danger-border);
       color: var(--danger);
     }
 
-    .btn-danger:hover:not(:disabled) { filter: brightness(1.06); }
-
     .btn-danger.armed {
       background: #e11d48;
       border-color: #e11d48;
       color: #ffffff;
+      animation: armNudge 220ms var(--ease-out);
     }
 
     .btn.copied {
@@ -501,6 +483,7 @@
       border-color: var(--ok-border) !important;
       color: var(--ok) !important;
       box-shadow: none !important;
+      animation: popBounce 240ms var(--spring);
     }
 
     .actions-row {
@@ -542,7 +525,10 @@
       border: 1px solid var(--ok-border);
     }
 
-    .result-box.visible { display: block; }
+    .result-box.visible {
+      display: block;
+      animation: slidePop 230ms var(--spring);
+    }
 
     .result-head {
       display: flex;
@@ -570,8 +556,6 @@
       display: block;
       text-decoration: none;
     }
-
-    .result-url:hover { text-decoration: underline; }
 
     .result-actions {
       display: flex;
@@ -617,10 +601,10 @@
       border-radius: 9px;
       cursor: pointer;
       white-space: nowrap;
-      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.22s var(--spring);
     }
 
-    .tab:hover:not(.active) { color: var(--ink); }
+    .tab:active { transform: scale(0.94); }
 
     .tab.active {
       background: var(--surface-1);
@@ -674,11 +658,6 @@
       flex-shrink: 0;
     }
 
-    .clear-btn:hover {
-      background: var(--surface-hover);
-      color: var(--ink);
-    }
-
     /* Option B Tactile Link Cards */
     .list {
       display: flex;
@@ -694,7 +673,9 @@
       transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
-    .item:hover { border-color: var(--border); }
+    .item-new {
+      animation: cardMint 380ms var(--spring);
+    }
 
     .item-top {
       display: flex;
@@ -712,8 +693,6 @@
       text-decoration: none;
       word-break: break-all;
     }
-
-    .item-short:hover { text-decoration: underline; }
 
     .item-pills {
       display: flex;
@@ -791,12 +770,6 @@
       border-color: var(--border);
     }
 
-    .item-actions .btn-ghost:hover:not(:disabled),
-    .result-actions .btn-ghost:hover:not(:disabled) {
-      background: var(--surface-hover);
-      border-color: var(--border-focus);
-    }
-
     .empty {
       text-align: center;
       padding: 32px 14px;
@@ -856,14 +829,12 @@
       transition: color 0.15s ease;
     }
 
-    .lock-back:hover { color: var(--accent); }
-
     /* Toast */
     .toast {
       position: fixed;
       bottom: calc(20px + env(safe-area-inset-bottom));
       left: 50%;
-      transform: translateX(-50%) translateY(16px);
+      transform: translateX(-50%) translateY(14px) scale(0.95);
       background: var(--surface-1);
       border: 1px solid var(--border-focus);
       color: var(--ink);
@@ -874,7 +845,7 @@
       box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
+      transition: opacity 0.2s ease, transform 0.26s var(--spring);
       z-index: 80;
       max-width: calc(100vw - 32px);
       white-space: nowrap;
@@ -884,7 +855,7 @@
 
     .toast.show {
       opacity: 1;
-      transform: translateX(-50%) translateY(0);
+      transform: translateX(-50%) translateY(0) scale(1);
     }
 
     /* Offline QR Modal */
@@ -903,7 +874,14 @@
       background: rgba(15, 23, 42, 0.48);
     }
 
-    .modal-backdrop.open { display: grid; }
+    .modal-backdrop.open {
+      display: grid;
+      animation: fadeIn 160ms var(--ease-out);
+    }
+
+    .modal-backdrop.open .modal {
+      animation: modalPop 240ms var(--spring);
+    }
 
     .modal {
       width: 100%;
@@ -957,8 +935,6 @@
       text-decoration: none;
     }
 
-    .modal-url:hover { color: var(--accent); }
-
     .modal-actions {
       display: flex;
       gap: 8px;
@@ -970,6 +946,90 @@
       min-height: 42px;
       padding: 10px 12px;
       font-size: 0.82rem;
+    }
+
+    @keyframes popBounce {
+      0% { transform: scale(0.94); }
+      55% { transform: scale(1.04); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes armNudge {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-3px); }
+      55% { transform: translateX(3px); }
+      80% { transform: translateX(-1.5px); }
+      100% { transform: translateX(0); }
+    }
+
+    @keyframes slidePop {
+      from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+      to { opacity: 1; transform: none; }
+    }
+
+    @keyframes cardMint {
+      from { opacity: 0; transform: translateY(-8px) scale(0.98); border-color: var(--accent); }
+      to { opacity: 1; transform: none; border-color: transparent; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.93); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .brand-home:hover { color: var(--accent); }
+      .icon-btn:hover:not(:disabled) {
+        color: var(--ink);
+        background: var(--surface-hover);
+        border-color: var(--border-focus);
+      }
+      .chip:hover:not(:disabled) {
+        background: var(--surface-hover);
+        color: var(--ink);
+      }
+      .btn-primary:hover:not(:disabled) { filter: brightness(1.06); }
+      .btn-secondary:hover:not(:disabled) {
+        background: var(--surface-hover);
+        border-color: var(--border-focus);
+      }
+      .btn-ghost:hover:not(:disabled) {
+        background: var(--surface-hover);
+        border-color: var(--border);
+      }
+      .btn-install:hover:not(:disabled) {
+        background: var(--surface-hover);
+        border-color: var(--border-focus);
+      }
+      .btn-mini:hover:not(:disabled) {
+        color: var(--ink);
+        background: var(--surface-hover);
+      }
+      .btn-copy:hover:not(:disabled) {
+        background: var(--surface-hover);
+        border-color: var(--border-focus);
+      }
+      .btn-danger:hover:not(:disabled) { filter: brightness(1.06); }
+      .item-actions .btn-ghost:hover:not(:disabled),
+      .result-actions .btn-ghost:hover:not(:disabled) {
+        background: var(--surface-hover);
+        border-color: var(--border-focus);
+      }
+      .result-url:hover { text-decoration: underline; }
+      .tab:hover:not(.active) { color: var(--ink); }
+      .clear-btn:hover {
+        background: var(--surface-hover);
+        color: var(--ink);
+      }
+      .item:hover { border-color: var(--border); }
+      .item-short:hover { text-decoration: underline; }
+      .lock-back:hover { color: var(--accent); }
+      .modal-url:hover { color: var(--accent); }
     }
 
     @media (max-width: 420px) {
@@ -1000,6 +1060,13 @@
     }
 
     .hidden { display: none !important; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1344,6 +1411,8 @@
     let editingAlias = null;
     let editingExpiresAt = null;
     let lastCreatedUrl = "";
+    let freshlyCreatedAlias = "";
+    let armedDeleteBtn = null;
     let deferredInstallPrompt = null;
     let activeQrUrl = "";
     let activeQrSlug = "link";
@@ -1925,7 +1994,10 @@
     });
 
     document.addEventListener("keydown", (e) => {
-      if (!qrModal.classList.contains("open")) return;
+      if (!qrModal.classList.contains("open")) {
+        if (e.key === "Escape") disarmDelete();
+        return;
+      }
       if (e.key === "Escape") {
         closeQr();
         return;
@@ -2297,6 +2369,7 @@
         });
 
         lastCreatedUrl = data.link.shortUrl;
+        freshlyCreatedAlias = data.link.alias;
         resultUrl.textContent = lastCreatedUrl;
         resultUrl.href = lastCreatedUrl;
         resultBox.classList.add("visible");
@@ -2394,7 +2467,22 @@
       searchInput.focus();
     });
 
+    function disarmDelete(btn = armedDeleteBtn) {
+      if (!btn) return;
+      clearTimeout(Number(btn.dataset.timer || 0));
+      btn.dataset.timer = "";
+      btn.dataset.armed = "";
+      btn.textContent = "Del";
+      btn.classList.remove("armed");
+      if (armedDeleteBtn === btn) armedDeleteBtn = null;
+    }
+
+    document.addEventListener("pointerdown", (e) => {
+      if (armedDeleteBtn && !armedDeleteBtn.contains(e.target)) disarmDelete();
+    });
+
     function renderList() {
+      disarmDelete();
       const q = searchInput.value.trim().toLowerCase();
 
       if (activeTab === "kv") {
@@ -2408,6 +2496,7 @@
         });
 
         if (!filtered.length) {
+          freshlyCreatedAlias = "";
           linksList.innerHTML = `<div class="empty">${
             kvLinks.length ? "No matching quick links." : "No private quick links yet. Create your first one!"
           }</div>`;
@@ -2419,8 +2508,9 @@
             const created = formatShortDate(l.createdAt);
             const expires = l.expiresAt ? formatExpiryBadge(l.expiresAt) : "";
             const target = formatTargetParts(l.url);
+            const isNew = Boolean(freshlyCreatedAlias && l.alias === freshlyCreatedAlias);
             return `
-              <article class="item" data-alias="${escapeHtml(l.alias)}">
+              <article class="item${isNew ? " item-new" : ""}" data-alias="${escapeHtml(l.alias)}">
                 <div class="item-top">
                   <a class="item-short" href="${escapeHtml(l.shortUrl)}" target="_blank" rel="noopener">/${escapeHtml(l.alias)}</a>
                   <div class="item-pills">
@@ -2433,15 +2523,16 @@
                   ${target.host ? `<span class="target-host">${escapeHtml(target.host)}</span>` : ""}${target.path ? `<span class="target-path">${escapeHtml(target.path)}</span>` : ""}
                 </div>
                 <div class="item-actions">
-                  <button class="btn btn-copy btn-card" type="button" data-action="copy" data-url="${escapeHtml(l.shortUrl)}">Copy</button>
+                  <button class="btn btn-danger btn-card" type="button" data-action="delete" data-alias="${escapeHtml(l.alias)}">Del</button>
                   <button class="btn btn-ghost btn-card" type="button" data-action="qr" data-url="${escapeHtml(l.shortUrl)}">QR</button>
                   <button class="btn btn-ghost btn-card" type="button" data-action="edit" data-alias="${escapeHtml(l.alias)}">Edit</button>
-                  <button class="btn btn-danger btn-card" type="button" data-action="delete" data-alias="${escapeHtml(l.alias)}">Del</button>
+                  <button class="btn btn-copy btn-card" type="button" data-action="copy" data-url="${escapeHtml(l.shortUrl)}">Copy</button>
                 </div>
               </article>
             `;
           })
           .join("");
+        freshlyCreatedAlias = "";
         return;
       }
 
@@ -2477,8 +2568,8 @@
                 ${target.host ? `<span class="target-host">${escapeHtml(target.host)}</span>` : ""}${target.path ? `<span class="target-path">${escapeHtml(target.path)}</span>` : ""}
               </div>
               <div class="item-actions item-actions--2">
-                <button class="btn btn-copy btn-card" type="button" data-action="copy" data-url="${escapeHtml(full)}">Copy</button>
                 <button class="btn btn-ghost btn-card" type="button" data-action="qr" data-url="${escapeHtml(full)}">QR</button>
+                <button class="btn btn-copy btn-card" type="button" data-action="copy" data-url="${escapeHtml(full)}">Copy</button>
               </div>
             </article>
           `;
@@ -2539,18 +2630,17 @@
 
       if (action === "delete") {
         if (btn.dataset.armed !== "1") {
+          disarmDelete();
+          armedDeleteBtn = btn;
           btn.dataset.armed = "1";
           btn.textContent = "Confirm?";
           btn.classList.add("armed");
-          clearTimeout(Number(btn.dataset.timer || 0));
-          btn.dataset.timer = String(setTimeout(() => {
-            btn.dataset.armed = "";
-            btn.textContent = "Del";
-            btn.classList.remove("armed");
-          }, 3500));
+          btn.dataset.timer = String(setTimeout(() => disarmDelete(btn), 3500));
           return;
         }
         clearTimeout(Number(btn.dataset.timer || 0));
+        btn.dataset.timer = "";
+        if (armedDeleteBtn === btn) armedDeleteBtn = null;
         const alias = btn.dataset.alias;
         btn.disabled = true;
         btn.textContent = "…";
@@ -2564,9 +2654,7 @@
           if (editingAlias === alias) resetEditMode();
         } catch (err) {
           showToast(err.message);
-          btn.dataset.armed = "";
-          btn.textContent = "Del";
-          btn.classList.remove("armed");
+          disarmDelete(btn);
           btn.disabled = false;
         }
       }
