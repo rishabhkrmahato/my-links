@@ -1,6 +1,6 @@
 {
   "baseUrl": "https://drrkm.pages.dev",
-  "count": 28,
+  "count": 30,
   "sections": [
     {
       "title": "Identity & Main Hubs",
@@ -37,6 +37,16 @@
             "/lt"
           ],
           "target": "https://linktr.ee/rishabhkrm",
+          "status": "302",
+          "dynamic": false,
+          "isStaticPage": false
+        },
+        {
+          "paths": [
+            "/upi",
+            "/pay"
+          ],
+          "target": "https://rishabhkrmahato.github.io/upi.html",
           "status": "302",
           "dynamic": false,
           "isStaticPage": false
@@ -234,10 +244,18 @@
       "items": [
         {
           "paths": [
-            "/upi",
-            "/pay"
+            "/slate"
           ],
-          "target": "https://rishabhkrmahato.github.io/upi.html",
+          "target": "https://rishabhkrmahato.github.io/slate/",
+          "status": "302",
+          "dynamic": false,
+          "isStaticPage": false
+        },
+        {
+          "paths": [
+            "/dereddit"
+          ],
+          "target": "https://rishabhkrmahato.github.io/de-reddit/",
           "status": "302",
           "dynamic": false,
           "isStaticPage": false
@@ -302,6 +320,20 @@
     {
       "path": "/lt",
       "target": "https://linktr.ee/rishabhkrm",
+      "section": "Identity & Main Hubs",
+      "dynamic": false,
+      "isStaticPage": false
+    },
+    {
+      "path": "/upi",
+      "target": "https://rishabhkrmahato.github.io/upi.html",
+      "section": "Identity & Main Hubs",
+      "dynamic": false,
+      "isStaticPage": false
+    },
+    {
+      "path": "/pay",
+      "target": "https://rishabhkrmahato.github.io/upi.html",
       "section": "Identity & Main Hubs",
       "dynamic": false,
       "isStaticPage": false
@@ -440,15 +472,15 @@
       "isStaticPage": true
     },
     {
-      "path": "/upi",
-      "target": "https://rishabhkrmahato.github.io/upi.html",
+      "path": "/slate",
+      "target": "https://rishabhkrmahato.github.io/slate/",
       "section": "Projects & Web Tools",
       "dynamic": false,
       "isStaticPage": false
     },
     {
-      "path": "/pay",
-      "target": "https://rishabhkrmahato.github.io/upi.html",
+      "path": "/dereddit",
+      "target": "https://rishabhkrmahato.github.io/de-reddit/",
       "section": "Projects & Web Tools",
       "dynamic": false,
       "isStaticPage": false

@@ -221,7 +221,7 @@
     html[data-theme="light"] .theme-btn .icon-sun { display: none; }
     html[data-theme="light"] .theme-btn .icon-moon { display: block; }
 
-    h1 {
+    .hero-identity h1 {
       font-size: clamp(1.48rem, 3.8vw, 1.95rem);
       font-weight: 800;
       letter-spacing: -0.03em;
@@ -270,7 +270,8 @@
     .spotlight-card.hero-enter-1 { animation: cardEnter 340ms var(--spring) 50ms backwards; }
     .spotlight-card.hero-enter-2 { animation: cardEnter 340ms var(--spring) 95ms backwards; }
 
-    .spotlight-card::after {
+    .spotlight-card::after,
+    .project-card::after {
       content: "";
       position: absolute;
       inset: 0;
@@ -404,23 +405,79 @@
       background: var(--spot-soft, var(--accent-soft));
       padding: 3px 9px;
       border-radius: var(--radius-pill);
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
-    /* Tier 2 — Command Bar + Bouncy Category Chips */
+    /* Tier 2 — Command Bar + Wildcard Modes + 1-Tap Category Chips */
     .router-card {
       background: var(--surface-1);
       border: 1px solid var(--border);
       border-radius: var(--radius-card);
-      padding: 15px 16px 13px;
+      padding: 13px 16px 12px;
       margin-bottom: 12px;
       box-shadow: var(--shadow-card);
       animation: cardEnter 340ms var(--spring) 135ms backwards;
+    }
+
+    .cmd-modes {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      margin-bottom: 10px;
+      padding: 1px 0;
+    }
+
+    .cmd-modes::-webkit-scrollbar { display: none; }
+
+    .mode-pill {
+      min-height: 30px;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.22s var(--spring);
+    }
+
+    .mode-pill:active { transform: scale(0.94); }
+
+    .mode-pill.active {
+      background: var(--accent-soft);
+      border-color: var(--border-focus);
+      color: var(--accent);
     }
 
     .cmd-form {
       display: flex;
       gap: 8px;
       align-items: stretch;
+    }
+
+    .cmd-actions {
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .cmd-actions .btn-mini {
+      min-height: 46px;
+      padding: 0 12px;
+      font-size: 0.78rem;
+      border-radius: var(--radius-control);
     }
 
     .cmd-bar {
@@ -640,10 +697,27 @@
       margin-bottom: 24px;
     }
 
+    .section.reveal-pending,
+    .section.reveal-in {
+      transform-origin: top center;
+    }
+
+    .section.reveal-pending {
+      opacity: 0;
+      transform: translateY(16px) scale(0.95);
+    }
+
+    .section.reveal-in {
+      opacity: 1;
+      transform: none;
+      transition: opacity 420ms var(--ease-out), transform 460ms var(--ease-out);
+    }
+
     .section-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       margin-bottom: 10px;
       padding: 0 2px;
     }
@@ -657,16 +731,54 @@
       color: var(--accent);
     }
 
+    .section-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
     .section-count {
       font-family: var(--mono);
       font-size: 0.72rem;
       color: var(--ink-dim);
     }
 
+    .rail-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .rail-btn {
+      width: 26px;
+      height: 26px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      font-family: var(--mono);
+      font-size: 0.95rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease, transform 0.22s var(--spring);
+    }
+
+    .rail-btn:active:not(:disabled) { transform: scale(0.92); }
+
+    .rail-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
     /* Scalable Star Projects Shelf */
     .projects-shelf {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 10px;
     }
 
@@ -681,6 +793,7 @@
       background: var(--surface-1);
       border: 1px solid var(--border);
       box-shadow: var(--shadow-card);
+      overflow: hidden;
       transition: border-color 0.16s ease, transform 0.22s var(--spring);
     }
 
@@ -699,13 +812,92 @@
       font-size: 0.75rem;
       font-weight: 700;
       color: var(--accent);
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
-    /* Compact Directory Cards */
+    /* Compact Directory Cards + Overview Horizontal Rails */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
       gap: 10px;
+    }
+
+    .rail-wrap {
+      position: relative;
+    }
+
+    .rail {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 10px;
+      scroll-snap-type: x proximity;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding: 2px 2px 6px;
+    }
+
+    .rail::-webkit-scrollbar { display: none; }
+
+    .rail.dragging {
+      cursor: grabbing;
+      user-select: none;
+      scroll-snap-type: none;
+    }
+
+    .rail.gliding {
+      scroll-snap-type: none;
+    }
+
+    .projects-shelf.rail {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 10px;
+      scroll-snap-type: x proximity;
+      scrollbar-width: none;
+      padding: 2px 2px 6px;
+    }
+
+    .projects-shelf.rail .project-card {
+      flex: 1 0 300px;
+      scroll-snap-align: start;
+    }
+
+    @media (max-width: 639px) {
+      .projects-shelf.rail .project-card {
+        flex: 0 0 min(82vw, 300px);
+      }
+    }
+
+    .grid.rail .route-card {
+      flex: 0 0 256px;
+      scroll-snap-align: start;
+    }
+
+    @media (max-width: 479px) {
+      .grid.rail .route-card {
+        flex-basis: 232px;
+      }
+    }
+
+    @supports (animation-timeline: view()) {
+      @media (prefers-reduced-motion: no-preference) {
+        .rail-wrap.is-scrollable .rail > * {
+          transform-origin: left center;
+          animation: railCoachIn linear both;
+          animation-timeline: view(inline);
+          animation-range: entry 0% entry 95%;
+          will-change: opacity, scale, translate;
+        }
+        @keyframes railCoachIn {
+          0%   { opacity: 0.88; scale: 0.86; translate: 16px 0; }
+          100% { opacity: 1;    scale: 1;    translate: 0 0;    }
+        }
+      }
     }
 
     .route-card {
@@ -772,110 +964,233 @@
     .route-btns {
       display: flex;
       gap: 6px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      flex-shrink: 0;
     }
 
-    /* Dynamic Launchers */
-    .dyn-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 10px;
+    .btn-info {
+      position: relative;
+      z-index: 2;
+      min-width: 34px;
+      padding: 5px 8px;
     }
 
-    .dyn-card {
+    /* Destination Previews: Desktop Hover Popover & Mobile/Universal Sheet */
+    .preview-popover {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 310px;
+      max-width: calc(100vw - 24px);
       background: var(--surface-1);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-card);
-      padding: 15px;
-      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border-focus);
+      border-radius: 16px;
+      box-shadow: 0 18px 44px -10px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 55;
+      opacity: 0;
+      transform: translateY(4px) scale(0.97);
+      transition: opacity 0.14s var(--ease-out), transform 0.18s var(--spring);
+      display: none;
     }
 
-    .dyn-meta {
+    html[data-theme="light"] .preview-popover {
+      box-shadow: 0 16px 40px -12px rgba(15, 23, 42, 0.22);
+    }
+
+    .preview-popover.measuring {
+      display: block;
+      opacity: 0;
+      visibility: hidden;
+      left: -9999px;
+      top: -9999px;
+    }
+
+    .preview-popover.visible {
+      display: block;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .preview-media {
+      position: relative;
+      min-height: 52px;
+      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .dyn-title {
-      font-family: var(--mono);
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--accent);
-    }
-
-    .dyn-target {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      color: var(--ink-dim);
+      border-bottom: 1px solid var(--border);
+      background:
+        radial-gradient(circle at 12% 20%, color-mix(in srgb, var(--preview-accent, var(--accent)) 28%, transparent), transparent 65%),
+        linear-gradient(135deg, color-mix(in srgb, var(--preview-accent, var(--accent)) 16%, var(--surface-2)), var(--surface-2));
       overflow: hidden;
-      text-overflow: ellipsis;
+    }
+
+    .preview-media::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: var(--preview-accent, var(--accent));
+      z-index: 2;
+    }
+
+    .preview-media.has-loaded-img {
+      aspect-ratio: 16 / 9;
+      min-height: 0;
+      padding: 0;
+    }
+
+    .preview-media img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 0;
+      transition: opacity 0.18s ease;
+    }
+
+    .preview-media.has-loaded-img img {
+      opacity: 1;
+    }
+
+    .preview-media.has-loaded-img .preview-media-bar {
+      position: relative;
+      z-index: 2;
+      align-self: flex-end;
+      width: 100%;
+      padding: 20px 12px 10px;
+      background: linear-gradient(to top, rgba(9, 11, 16, 0.78), transparent);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .preview-media-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .preview-platform {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--surface-1);
+      border: 1px solid color-mix(in srgb, var(--preview-accent, var(--accent)) 45%, var(--border));
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
       white-space: nowrap;
     }
 
-    .dyn-form {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-      flex-wrap: wrap;
+    .preview-media.has-loaded-img .preview-platform {
+      color: #f8fafc;
+      background: rgba(9, 11, 16, 0.75);
+      border-color: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(4px);
     }
 
-    .dyn-input-wrap {
-      flex: 1;
-      min-width: 150px;
-      min-height: 40px;
-      display: flex;
-      align-items: center;
-      background: var(--surface-2);
-      border: 1px solid transparent;
-      border-radius: var(--radius-control);
-      padding: 2px 8px 2px 11px;
-      gap: 0;
-      transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
-    }
-
-    .dyn-input-wrap:focus-within {
-      border-color: var(--border-focus);
-      box-shadow: var(--focus-ring);
-    }
-
-    html[data-theme="light"] .dyn-input-wrap:focus-within {
-      background-color: #ffffff;
-    }
-
-    .dyn-prefix {
-      font-family: var(--mono);
-      font-size: 0.79rem;
-      color: var(--ink-dim);
-      user-select: none;
+    .preview-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--preview-accent, var(--accent));
       flex-shrink: 0;
     }
 
-    .dyn-input {
-      flex: 1;
-      min-width: 0;
-      background: transparent;
-      border: none;
-      outline: none;
-      color: var(--ink);
+    .preview-short-badge {
       font-family: var(--mono);
-      font-size: 0.82rem;
-      padding: 7px 3px 7px 1px;
-      caret-color: var(--accent);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--ink-muted);
     }
 
-    .dyn-input::placeholder {
-      color: var(--ink-dim);
-      opacity: 0.85;
+    .preview-media.has-loaded-img .preview-short-badge {
+      color: #e2e8f0;
+      background: rgba(9, 11, 16, 0.72);
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
     }
 
-    .dyn-form .btn-mini {
-      min-height: 40px;
+    .preview-body {
+      padding: 12px 14px 13px;
+      text-align: left;
     }
 
-    .dyn-form .btn-primary.btn-mini {
-      padding: 5px 12px;
+    .preview-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .preview-desc {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      line-height: 1.4;
+      margin-bottom: 8px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .preview-popover .preview-desc {
+      -webkit-line-clamp: 1;
+    }
+
+    .preview-url {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 6px 9px;
+      word-break: break-all;
+      line-height: 1.4;
+    }
+
+    .sheet-modal {
+      max-width: 420px;
+      padding: 18px;
+      text-align: left;
+    }
+
+    .sheet-card {
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      overflow: hidden;
+      background: var(--surface-2);
+      margin-bottom: 14px;
+    }
+
+    .sheet-card .preview-body {
+      background: var(--surface-1);
+    }
+
+    .sheet-actions {
+      gap: 8px;
+    }
+
+    .sheet-actions .btn {
+      flex: 1 1 0;
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      #previewPopover { display: none !important; }
     }
 
     .empty-state {
@@ -1116,9 +1431,15 @@
       to { opacity: 1; transform: scale(1); }
     }
 
+    @keyframes sheetUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     /* Fine-Pointer Hover Rules Only */
     @media (hover: hover) and (pointer: fine) {
-      .icon-btn:hover:not(:disabled) {
+      .icon-btn:hover:not(:disabled),
+      .rail-btn:hover:not(:disabled) {
         color: var(--ink);
         background: var(--surface-hover);
         border-color: var(--border-focus);
@@ -1127,7 +1448,8 @@
         transform: translateY(-2px);
         border-color: var(--spot-border, var(--border-focus));
       }
-      .spotlight-card:hover::after { opacity: 1; }
+      .spotlight-card:hover::after,
+      .project-card:hover::after { opacity: 1; }
       .spotlight-card:hover .spot-arrow {
         color: var(--spot-accent, var(--accent));
         transform: translate(2px, -2px);
@@ -1157,7 +1479,8 @@
         background: var(--surface-hover);
         color: var(--ink);
       }
-      .chip:hover:not(.active) {
+      .chip:hover:not(.active),
+      .mode-pill:hover:not(.active) {
         background: var(--surface-hover);
         color: var(--ink);
       }
@@ -1196,11 +1519,55 @@
     @media (max-width: 639px) {
       .spotlight-grid { grid-template-columns: 1fr; }
       .cmd-form { flex-direction: column; }
+      .cmd-actions { width: 100%; }
+      .cmd-actions .btn-primary { flex: 1; }
       .kbd { display: none; }
+      .sheet-backdrop {
+        align-items: end;
+        justify-items: stretch;
+        padding: 0;
+      }
+      .sheet-modal {
+        max-width: none;
+        border-radius: 22px 22px 0 0;
+        border-bottom: none;
+        padding: 18px 18px calc(20px + env(safe-area-inset-bottom));
+      }
+      .modal-backdrop.open .sheet-modal {
+        animation: sheetUp 240ms var(--spring);
+      }
+    }
+
+    @media (min-width: 860px) {
+      .hero-header { margin-bottom: 14px; }
+      .topbar { margin-bottom: 10px; }
+      .hero-identity {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .hero-identity h1 { margin-bottom: 0; }
+      .spotlight-card {
+        padding: 15px 17px 14px;
+        gap: 9px;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .projects-shelf {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
     }
 
     @media (min-width: 960px) {
       body { padding: 28px 24px 56px; }
+    }
+
+    @media (min-width: 1024px) {
+      body { padding: 24px 28px 56px; }
+      .wrap { max-width: 1280px; }
     }
 
     .hidden { display: none !important; }
@@ -1210,6 +1577,10 @@
       *, *::before, *::after {
         animation: none !important;
         transition-duration: 0.01ms !important;
+      }
+      .section.reveal-pending {
+        opacity: 1;
+        transform: none;
       }
     }
   </style>
@@ -1235,20 +1606,25 @@
           </button>
         </div>
       </div>
-      <h1>Dr. Rishabh Kumar Mahato</h1>
-      <p class="id-sub">
-        <span class="handle">@rishabhkrm</span> · Geek x Dr. — Personal link hub &amp; URL router.
-      </p>
+      <div class="hero-identity">
+        <h1>Dr. Rishabh Kumar Mahato</h1>
+        <p class="id-sub">
+          <span class="handle">@rishabhkrm</span> · Geek x Dr. — Personal link hub &amp; URL router.
+        </p>
+      </div>
     </header>
 
     <!-- Tier 1: Two Undisputed Heroes (/web & /gh) -->
     <section class="spotlight-grid" id="spotlightGrid" aria-label="Primary destinations"></section>
 
-    <!-- Tier 2: Command Bar + 1-Tap Category Chips -->
+    <!-- Tier 2: Command Bar + Wildcard Modes + 1-Tap Category Chips -->
     <section class="router-card">
+      <div class="cmd-modes" id="cmdModes" role="group" aria-label="Shortcut prefix modes">
+        <button type="button" class="mode-pill active" data-prefix="" aria-pressed="true">Root (/)</button>
+      </div>
       <form class="cmd-form" id="cmdForm" autocomplete="off" spellcheck="false">
         <div class="cmd-bar">
-          <span class="cmd-host">drrkm.pages.dev/</span>
+          <span class="cmd-host" id="cmdHost">drrkm.pages.dev/</span>
           <input
             type="text"
             class="cmd-input"
@@ -1261,7 +1637,11 @@
           <button id="clearCmdBtn" class="clear-btn hidden" type="button" aria-label="Clear search" title="Clear search">&times;</button>
           <span class="kbd" title="Press / to focus">/</span>
         </div>
-        <button type="submit" class="btn btn-primary" id="goBtn">Open →</button>
+        <div class="cmd-actions">
+          <button type="button" class="btn btn-ghost btn-mini hidden" id="cmdQrBtn">QR</button>
+          <button type="button" class="btn btn-copy btn-mini hidden" id="cmdCopyBtn">Copy</button>
+          <button type="submit" class="btn btn-primary" id="goBtn">Open →</button>
+        </div>
       </form>
       <div class="cmd-hint">
         <span id="hintLeft">Press <strong>/</strong> to jump in · <strong>Enter</strong> opens any public or unlisted alias</span>
@@ -1303,6 +1683,25 @@
       <div class="modal-actions">
         <button class="btn btn-ghost" id="qrCopyBtn" type="button">Copy URL</button>
         <button class="btn btn-primary" id="qrDownloadBtn" type="button">Download PNG</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Desktop Hover Preview Popover -->
+  <div class="preview-popover" id="previewPopover" aria-hidden="true"></div>
+
+  <!-- Mobile / Universal Destination Preview Sheet -->
+  <div class="modal-backdrop sheet-backdrop" id="previewSheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="modal sheet-modal">
+      <div class="modal-head">
+        <span class="modal-title" id="sheetTitle">Destination Preview</span>
+        <button class="btn btn-ghost btn-mini" id="sheetCloseBtn" type="button">Close</button>
+      </div>
+      <div id="sheetPreviewBody"></div>
+      <div class="modal-actions sheet-actions">
+        <a class="btn btn-primary" id="sheetOpenBtn" href="#" target="_blank" rel="noopener">Open ↗</a>
+        <button class="btn btn-ghost" id="sheetQrBtn" type="button">QR</button>
+        <button class="btn btn-copy" id="sheetCopyBtn" type="button">Copy</button>
       </div>
     </div>
   </div>
@@ -1395,8 +1794,15 @@
 
     const STAR_PROJECTS = [
       {
-        path: "/io/de-reddit",
-        target: "https://rishabhkrmahato.github.io/de-reddit",
+        path: "/slate",
+        target: "https://rishabhkrmahato.github.io/slate/",
+        badge: "App",
+        title: "DRRKM Slate",
+        tagline: "Local-first multi-pad scratchpad with checklists, images & PWA share",
+      },
+      {
+        path: "/dereddit",
+        target: "https://rishabhkrmahato.github.io/de-reddit/",
         badge: "Tool",
         title: "de-reddit",
         tagline: "Client-side Reddit export auditor & wipe script generator",
@@ -1410,7 +1816,181 @@
       },
     ];
 
-    const FEATURED_PATHS = new Set(["/web", "/gh", "/mygists"]);
+    const FEATURED_PATHS = new Set(["/web", "/gh", "/slate", "/dereddit", "/mygists"]);
+
+    const DYNAMIC_PLACEHOLDERS = {
+      "/gh/": "my-links",
+      "/io/": "slate",
+    };
+
+    const PREVIEW_META = {
+      "/web": {
+        title: "Personal Website",
+        desc: "Portfolio, bio, projects & UPI hub on GitHub Pages",
+        platform: "GitHub Pages",
+        accent: "#34d399",
+        image: "https://rishabhkrmahato.github.io/assets/img/og-banner.jpg",
+      },
+      "/gh": {
+        title: "GitHub Profile",
+        desc: "Open-source tools, Android apps, scripts & repos",
+        platform: "GitHub",
+        accent: "#a78bfa",
+      },
+      "/slate": {
+        title: "DRRKM Slate",
+        desc: "Local-first multi-pad scratchpad with checklists, images & PWA share",
+        platform: "Web App",
+        accent: "#38bdf8",
+        image: "https://rishabhkrmahato.github.io/slate/og-preview.png",
+      },
+      "/dereddit": {
+        title: "de-reddit",
+        desc: "Client-side Reddit export auditor & wipe script generator",
+        platform: "Privacy Tool",
+        accent: "#fb7185",
+        image: "https://rishabhkrmahato.github.io/de-reddit/og-preview.png",
+      },
+      "/mygists": {
+        title: "my-gists",
+        desc: "Curated PowerShell utilities, Windows tweaks & dev guides",
+        platform: "GitHub Gists",
+        accent: "#a78bfa",
+      },
+      "/me": {
+        title: "Gravatar Profile",
+        desc: "Unified identity card, avatar & verified links",
+        platform: "Gravatar",
+        accent: "#38bdf8",
+      },
+      "/lt": {
+        title: "Linktree Hub",
+        desc: "External Linktree bio directory",
+        platform: "Linktree",
+        accent: "#34d399",
+      },
+      "/upi": {
+        title: "UPI & Payment Page",
+        desc: "Scan-ready UPI QR & instant payment handles",
+        platform: "UPI / Pay",
+        accent: "#34d399",
+        image: "https://rishabhkrmahato.github.io/assets/img/og-banner.jpg",
+      },
+      "/yt": {
+        title: "YouTube Channel",
+        desc: "Videos, demos & playlists by @rishabhkrm",
+        platform: "YouTube",
+        accent: "#ef4444",
+      },
+      "/ig/pixels": {
+        title: "Instagram · Pixels",
+        desc: "Photography, mobile shots & visual frames",
+        platform: "Instagram",
+        accent: "#f472b6",
+      },
+      "/ig": {
+        title: "Instagram",
+        desc: "Personal profile @rishabhkrm",
+        platform: "Instagram",
+        accent: "#f472b6",
+      },
+      "/x": {
+        title: "X (Twitter)",
+        desc: "Updates, dev notes & threads by @rishabhkrm",
+        platform: "X",
+        accent: "#94a3b8",
+      },
+      "/li": {
+        title: "LinkedIn",
+        desc: "Professional profile & background",
+        platform: "LinkedIn",
+        accent: "#38bdf8",
+      },
+      "/th": {
+        title: "Threads",
+        desc: "Short updates & posts @rishabhkrm",
+        platform: "Threads",
+        accent: "#94a3b8",
+      },
+      "/fb": {
+        title: "Facebook",
+        desc: "Personal profile on Facebook",
+        platform: "Facebook",
+        accent: "#60a5fa",
+      },
+      "/pin": {
+        title: "Pinterest",
+        desc: "Saved visual boards & design inspiration",
+        platform: "Pinterest",
+        accent: "#fb7185",
+      },
+      "/tw": {
+        title: "Twitch",
+        desc: "Livestreams & channel @rishabhkrm",
+        platform: "Twitch",
+        accent: "#a78bfa",
+      },
+      "/stk": {
+        title: "Stack Overflow",
+        desc: "Developer Q&A profile & answers",
+        platform: "Stack Overflow",
+        accent: "#fbbf24",
+      },
+      "/gitl": {
+        title: "GitLab",
+        desc: "GitLab repositories & profile",
+        platform: "GitLab",
+        accent: "#fb923c",
+      },
+      "/steam": {
+        title: "Steam Profile",
+        desc: "PC gaming library, activity & Steam ID",
+        platform: "Steam",
+        accent: "#60a5fa",
+      },
+      "/simkl": {
+        title: "Simkl Watchlist",
+        desc: "Tracked movies, TV series & anime history",
+        platform: "Simkl",
+        accent: "#38bdf8",
+      },
+      "/ytm": {
+        title: "YouTube Music",
+        desc: "Music profile & playlists on YouTube Music",
+        platform: "YT Music",
+        accent: "#ef4444",
+      },
+      "/gmaps": {
+        title: "Google Maps",
+        desc: "Local Guide reviews, photos & contributions",
+        platform: "Google Maps",
+        accent: "#34d399",
+      },
+      "/tg": {
+        title: "Telegram",
+        desc: "Direct chat with @rishabhkrm on Telegram",
+        platform: "Telegram",
+        accent: "#38bdf8",
+      },
+      "/dc": {
+        title: "Discord",
+        desc: "Discord user profile & direct contact",
+        platform: "Discord",
+        accent: "#818cf8",
+      },
+      "/wa": {
+        title: "WhatsApp",
+        desc: "Direct WhatsApp message link",
+        platform: "WhatsApp",
+        accent: "#34d399",
+      },
+      "/mail": {
+        title: "Direct Email Helper",
+        desc: "One-tap mailto launcher & address copy page",
+        platform: "Email",
+        accent: "#38bdf8",
+      },
+    };
 
     const SECTION_CHIP_LABELS = {
       "Identity & Main Hubs": "Hubs",
@@ -1421,9 +2001,15 @@
       "Dynamic Shortcuts": "Shortcuts",
     };
 
+    const DEFAULT_CMD_PLACEHOLDER = "type alias or search (e.g. upi, yt, mail)...";
+
+    const cmdModesEl = document.getElementById("cmdModes");
     const cmdForm = document.getElementById("cmdForm");
+    const cmdHost = document.getElementById("cmdHost");
     const cmdInput = document.getElementById("cmdInput");
     const clearCmdBtn = document.getElementById("clearCmdBtn");
+    const cmdQrBtn = document.getElementById("cmdQrBtn");
+    const cmdCopyBtn = document.getElementById("cmdCopyBtn");
     const hintLeft = document.getElementById("hintLeft");
     const routeBadge = document.getElementById("routeBadge");
     const spotlightGrid = document.getElementById("spotlightGrid");
@@ -1441,18 +2027,45 @@
     const qrCopyBtn = document.getElementById("qrCopyBtn");
     const qrDownloadBtn = document.getElementById("qrDownloadBtn");
 
+    const previewPopover = document.getElementById("previewPopover");
+    const previewSheet = document.getElementById("previewSheet");
+    const sheetPreviewBody = document.getElementById("sheetPreviewBody");
+    const sheetCloseBtn = document.getElementById("sheetCloseBtn");
+    const sheetOpenBtn = document.getElementById("sheetOpenBtn");
+    const sheetQrBtn = document.getElementById("sheetQrBtn");
+    const sheetCopyBtn = document.getElementById("sheetCopyBtn");
+
+    const fineHoverQuery = window.matchMedia ? window.matchMedia("(hover: hover) and (pointer: fine)") : null;
+    const reducedMotionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+
+    function isReducedMotion() {
+      return Boolean(reducedMotionQuery && reducedMotionQuery.matches);
+    }
+
     let sections = [];
     let spotlightItems = [];
+    let dynamicRules = [];
+    let staticRoutePaths = new Set();
+    let activePrefix = "";
     let activeCategory = "all";
     let hasAnimatedHeroes = false;
     let activeQrUrl = "";
     let activeQrSlug = "link";
     let toastTimer = null;
     let lastFocus = null;
+    let sheetLastFocus = null;
+    let activeSheetItem = null;
+    let hoverTimer = null;
+    let hoveredCard = null;
+    let railDrag = null;
+    let railGlide = null;
+    let suppressRailClick = false;
+    let railResizeRaf = 0;
+    let sectionObserver = null;
+    const previewRegistry = new Map();
 
     topBtn.addEventListener("click", () => {
-      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+      window.scrollTo({ top: 0, behavior: isReducedMotion() ? "auto" : "smooth" });
     });
 
     function showToast(msg) {
@@ -1533,15 +2146,19 @@
       window.location.href = isLocalFile ? BASE_URL + clean : clean;
     }
 
-    // Lightweight mouse-only hero spotlight (disabled on touch)
-    spotlightGrid.addEventListener("pointermove", (e) => {
-      if (e.pointerType !== "mouse") return;
-      const card = e.target.closest(".spotlight-card");
-      if (!card) return;
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-      card.style.setProperty("--my", `${e.clientY - rect.top}px`);
-    });
+    // Lightweight mouse-only card sheen (disabled on touch)
+    function attachCardSheen(container, selector) {
+      container.addEventListener("pointermove", (e) => {
+        if (e.pointerType !== "mouse" || (railDrag && railDrag.active)) return;
+        const card = e.target.closest(selector);
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+      });
+    }
+    attachCardSheen(spotlightGrid, ".spotlight-card");
+    attachCardSheen(directoryEl, ".project-card");
 
     // === Pure-JS ISO/IEC 18004 QR Code Generator (Byte mode, EC Level M, V1–V10) ===
     const QR = (() => {
@@ -1833,6 +2450,20 @@
       return { drawToCanvas };
     })();
 
+    function getModalFocusables(backdropEl) {
+      const modalBox = backdropEl && backdropEl.querySelector(".modal");
+      if (!modalBox) return [];
+      return Array.from(
+        modalBox.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+      ).filter((el) => el.getClientRects().length > 0);
+    }
+
+    function getOpenModal() {
+      if (previewSheet.classList.contains("open")) return previewSheet;
+      if (qrModal.classList.contains("open")) return qrModal;
+      return null;
+    }
+
     function setQrTarget(path) {
       const cleanPath = path.startsWith("/") ? path : "/" + path;
       activeQrUrl = BASE_URL + cleanPath;
@@ -1843,20 +2474,13 @@
       QR.drawToCanvas(qrCanvas, activeQrUrl);
     }
 
-    function getModalFocusables() {
-      const modalBox = qrModal.querySelector(".modal");
-      if (!modalBox) return [];
-      return Array.from(
-        modalBox.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
-      ).filter((el) => el.getClientRects().length > 0);
-    }
-
-    function openQr(paths) {
+    function openQr(paths, focusReturnEl = null) {
       const list = Array.isArray(paths) ? paths : [paths];
       if (!list.length) return;
 
+      cancelHoverPreview();
       if (!qrModal.classList.contains("open")) {
-        lastFocus = document.activeElement;
+        lastFocus = focusReturnEl || document.activeElement;
       }
 
       if (list.length > 1) {
@@ -1914,7 +2538,372 @@
       a.click();
     });
 
-    // === Category Chips ===
+    // === Destination Previews (Desktop Hover Popover + Universal/Mobile Sheet) ===
+    function getPreviewData(item) {
+      const paths = Array.isArray(item.paths) && item.paths.length ? item.paths : [item.path];
+      const primary = paths[0];
+      let meta = null;
+      for (const p of paths) {
+        if (PREVIEW_META[p]) {
+          meta = PREVIEW_META[p];
+          break;
+        }
+      }
+
+      const rawTarget = String(item.target || "");
+      let hostname = "drrkm.pages.dev";
+      if (!item.isStaticPage) {
+        try {
+          hostname = new URL(rawTarget).hostname.replace(/^www\./i, "") || hostname;
+        } catch {}
+      }
+
+      const displayUrl = item.isStaticPage ? BASE_URL + primary : rawTarget;
+      return {
+        paths,
+        primary,
+        shortUrl: BASE_URL + primary,
+        href: isLocalFile ? BASE_URL + primary : primary,
+        displayUrl,
+        title: (meta && meta.title) || item.title || primary,
+        desc: (meta && meta.desc) || item.tagline || (item.section ? `${item.section} · Opens ${hostname}` : `Opens ${hostname}`),
+        platform: (meta && meta.platform) || hostname,
+        accent: (meta && meta.accent) || "#38bdf8",
+        image: (meta && meta.image) || "",
+      };
+    }
+
+    function registerPreviewItem(item) {
+      const data = getPreviewData(item);
+      previewRegistry.set(data.primary, data);
+      return data;
+    }
+
+    function renderPreviewMarkup(data, wrapClass = "") {
+      const imgHtml = data.image
+        ? `<img src="${escapeHtml(data.image)}" alt="" decoding="async" />`
+        : "";
+      const pathBadge = data.paths.length > 1 ? data.paths.join(" · ") : data.primary;
+      return `
+        <div class="${wrapClass}" style="--preview-accent: ${escapeHtml(data.accent)};">
+          <div class="preview-media">
+            ${imgHtml}
+            <div class="preview-media-bar">
+              <span class="preview-platform">
+                <span class="preview-dot" aria-hidden="true"></span>
+                ${escapeHtml(data.platform)}
+              </span>
+              <span class="preview-short-badge">${escapeHtml(pathBadge)}</span>
+            </div>
+          </div>
+          <div class="preview-body">
+            <div class="preview-title">${escapeHtml(data.title)}</div>
+            <div class="preview-desc">${escapeHtml(data.desc)}</div>
+            <div class="preview-url">${escapeHtml(data.displayUrl)}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindPreviewImages(container, onReveal) {
+      const media = container.querySelector(".preview-media");
+      const img = media && media.querySelector("img");
+      if (!media || !img) return;
+      if (img.complete) {
+        if (img.naturalWidth > 0) {
+          media.classList.add("has-loaded-img");
+        } else {
+          img.remove();
+        }
+        return;
+      }
+      img.addEventListener("load", () => {
+        if (img.naturalWidth > 0) {
+          media.classList.add("has-loaded-img");
+          if (onReveal) onReveal();
+        } else {
+          img.remove();
+        }
+      }, { once: true });
+      img.addEventListener("error", () => {
+        img.remove();
+      }, { once: true });
+    }
+
+    function positionPopover(card) {
+      if (!card || !card.isConnected) return;
+      previewPopover.classList.add("measuring");
+      const popW = previewPopover.offsetWidth || 310;
+      const popH = previewPopover.offsetHeight || 160;
+      previewPopover.classList.remove("measuring");
+
+      const rect = card.getBoundingClientRect();
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const pad = 12;
+      const gap = 10;
+
+      const rawLeft = rect.left + rect.width / 2 - popW / 2;
+      const left = Math.max(pad, Math.min(rawLeft, vw - popW - pad));
+
+      const placeBelow = rect.top < popH + 16;
+      let top = placeBelow ? rect.bottom + gap : rect.top - popH - gap;
+      top = Math.max(pad, Math.min(top, vh - popH - pad));
+
+      previewPopover.style.left = `${Math.round(left)}px`;
+      previewPopover.style.top = `${Math.round(top)}px`;
+    }
+
+    function cancelHoverPreview() {
+      clearTimeout(hoverTimer);
+      hoverTimer = null;
+      hoveredCard = null;
+      previewPopover.classList.remove("visible", "measuring");
+    }
+
+    function showHoverPreview(card) {
+      if (!card || !card.isConnected || getOpenModal() || (railDrag && railDrag.active)) return;
+      const key = card.dataset.previewKey;
+      const data = key && previewRegistry.get(key);
+      if (!data) return;
+
+      previewPopover.innerHTML = renderPreviewMarkup(data);
+      bindPreviewImages(previewPopover, () => {
+        if (hoveredCard === card && previewPopover.classList.contains("visible")) {
+          positionPopover(card);
+        }
+      });
+      positionPopover(card);
+      previewPopover.classList.add("visible");
+    }
+
+    function scheduleHoverPreview(card) {
+      if (!fineHoverQuery || !fineHoverQuery.matches) return;
+      if (!card || getOpenModal() || (railDrag && railDrag.active)) return;
+      if (hoveredCard === card && (hoverTimer || previewPopover.classList.contains("visible"))) return;
+
+      cancelHoverPreview();
+      hoveredCard = card;
+      hoverTimer = setTimeout(() => {
+        hoverTimer = null;
+        if (hoveredCard === card) showHoverPreview(card);
+      }, 260);
+    }
+
+    function attachCardHoverHandlers(container) {
+      container.addEventListener("pointerover", (e) => {
+        if (e.pointerType !== "mouse") return;
+        if (e.target.closest("button")) {
+          cancelHoverPreview();
+          return;
+        }
+        const card = e.target.closest(".spotlight-card, .project-card, .route-card");
+        if (!card) {
+          cancelHoverPreview();
+          return;
+        }
+        scheduleHoverPreview(card);
+      });
+
+      container.addEventListener("pointerout", (e) => {
+        if (e.pointerType !== "mouse") return;
+        const fromCard = e.target.closest(".spotlight-card, .project-card, .route-card");
+        if (!fromCard) return;
+        const toCard = e.relatedTarget && e.relatedTarget.closest
+          ? e.relatedTarget.closest(".spotlight-card, .project-card, .route-card")
+          : null;
+        if (toCard !== fromCard) cancelHoverPreview();
+      });
+
+      container.addEventListener("pointerdown", cancelHoverPreview);
+    }
+
+    attachCardHoverHandlers(spotlightGrid);
+    attachCardHoverHandlers(directoryEl);
+    window.addEventListener("scroll", cancelHoverPreview, { passive: true });
+    window.addEventListener("resize", cancelHoverPreview);
+
+    function openPreviewSheet(key, triggerEl) {
+      const data = key && previewRegistry.get(key);
+      if (!data) return;
+
+      cancelHoverPreview();
+      if (!previewSheet.classList.contains("open")) {
+        sheetLastFocus = triggerEl || document.activeElement;
+      }
+      activeSheetItem = data;
+
+      sheetPreviewBody.innerHTML = renderPreviewMarkup(data, "sheet-card");
+      bindPreviewImages(sheetPreviewBody);
+
+      sheetOpenBtn.href = data.href;
+      sheetCopyBtn.textContent = "Copy";
+      sheetCopyBtn.classList.remove("copied");
+      delete sheetCopyBtn.dataset.origLabel;
+
+      previewSheet.classList.add("open");
+      sheetCloseBtn.focus();
+    }
+
+    function closePreviewSheet(restoreFocus = true) {
+      if (!previewSheet.classList.contains("open")) return;
+      previewSheet.classList.remove("open");
+      const prev = sheetLastFocus;
+      sheetLastFocus = null;
+      activeSheetItem = null;
+      if (restoreFocus && prev && typeof prev.focus === "function") {
+        prev.focus();
+      }
+    }
+
+    sheetCloseBtn.addEventListener("click", () => closePreviewSheet(true));
+    previewSheet.addEventListener("click", (e) => {
+      if (e.target === previewSheet) closePreviewSheet(true);
+    });
+    sheetOpenBtn.addEventListener("click", () => closePreviewSheet(true));
+    sheetQrBtn.addEventListener("click", () => {
+      if (!activeSheetItem) return;
+      const paths = activeSheetItem.paths;
+      const focusTarget = sheetLastFocus;
+      closePreviewSheet(false);
+      openQr(paths, focusTarget);
+    });
+    sheetCopyBtn.addEventListener("click", async () => {
+      if (!activeSheetItem) return;
+      await copyText(activeSheetItem.shortUrl);
+      flashCopied(sheetCopyBtn);
+    });
+
+    // === Category Chips & Dynamic Command Bar Modes ===
+    function getVisibleSectionItems(sec) {
+      if (!sec || !Array.isArray(sec.items)) return [];
+      if (sec.items.every((it) => it.dynamic)) return [];
+      return sec.items.filter((it) => !it.dynamic && !it.paths.some((p) => FEATURED_PATHS.has(p)));
+    }
+
+    function buildDynamicRule(path, target) {
+      const rawPrefix = String(path || "").replace(/\*.*$/, "");
+      const prefix = rawPrefix.startsWith("/") ? rawPrefix : "/" + rawPrefix;
+      return {
+        path,
+        prefix,
+        target: String(target || ""),
+        placeholder: DYNAMIC_PLACEHOLDERS[prefix] || "path",
+      };
+    }
+
+    function resolveDynamicDestination(rule, seg = "") {
+      const cleanSeg = String(seg || "").replace(/^\/+/, "");
+      const baseTarget = String(rule.target || "");
+      if (baseTarget.includes(":splat")) {
+        return baseTarget.replace(/:splat/g, cleanSeg);
+      }
+      if (baseTarget.includes("*")) {
+        return baseTarget.replace(/\*/g, cleanSeg);
+      }
+      return cleanSeg ? baseTarget.replace(/\/+$/, "") + "/" + cleanSeg : baseTarget;
+    }
+
+    function getActiveDynamicRule() {
+      if (!activePrefix) return null;
+      return dynamicRules.find((r) => r.prefix === activePrefix) || null;
+    }
+
+    function getCleanInputSegment() {
+      let val = normalizeRoute(cmdInput.value);
+      if (activePrefix) {
+        const p = activePrefix.slice(1).toLowerCase();
+        if (val.toLowerCase().startsWith(p)) val = val.slice(p.length);
+      }
+      return val;
+    }
+
+    function renderCmdModes() {
+      const pills = [
+        { prefix: "", label: "Root (/)" },
+        ...dynamicRules.map((r) => ({ prefix: r.prefix, label: r.path })),
+      ];
+      cmdModesEl.innerHTML = pills.map((pill) => {
+        const isActive = pill.prefix === activePrefix;
+        return `<button type="button" class="mode-pill${isActive ? " active" : ""}" data-prefix="${escapeHtml(pill.prefix)}" aria-pressed="${isActive}">${escapeHtml(pill.label)}</button>`;
+      }).join("");
+    }
+
+    function syncCommandBarUi() {
+      const rawVal = getCleanInputSegment();
+      const rule = getActiveDynamicRule();
+
+      cmdHost.textContent = "drrkm.pages.dev" + (rule ? rule.prefix : "/");
+      cmdInput.placeholder = rule ? rule.placeholder : DEFAULT_CMD_PLACEHOLDER;
+      clearCmdBtn.classList.toggle("hidden", cmdInput.value.length === 0);
+
+      const showExtras = Boolean(rule || rawVal.length > 0);
+      cmdQrBtn.classList.toggle("hidden", !showExtras);
+      cmdCopyBtn.classList.toggle("hidden", !showExtras);
+
+      if (rule) {
+        if (rawVal) {
+          const resolved = resolveDynamicDestination(rule, rawVal);
+          hintLeft.innerHTML = `→ <strong>${escapeHtml(cleanDisplayTarget(resolved))}</strong> · <strong>Enter</strong> opens <strong>${escapeHtml(rule.prefix + rawVal)}</strong>`;
+        } else {
+          hintLeft.innerHTML = `→ <strong>${escapeHtml(cleanDisplayTarget(rule.target))}</strong> · type path or <strong>Esc</strong> for Root`;
+        }
+        return;
+      }
+
+      if (!rawVal) {
+        hintLeft.innerHTML = `Press <strong>/</strong> to jump in · <strong>Enter</strong> opens any public or unlisted alias`;
+        return;
+      }
+
+      const fullCandidate = "/" + rawVal;
+      const fullLower = fullCandidate.toLowerCase();
+      const matchedDyn = !staticRoutePaths.has(fullLower)
+        ? dynamicRules.find((r) => fullLower.startsWith(r.prefix.toLowerCase()))
+        : null;
+
+      if (matchedDyn) {
+        const seg = fullCandidate.slice(matchedDyn.prefix.length);
+        const displayTarget = seg
+          ? cleanDisplayTarget(resolveDynamicDestination(matchedDyn, seg))
+          : cleanDisplayTarget(matchedDyn.target);
+        hintLeft.innerHTML = `→ <strong>${escapeHtml(displayTarget)}</strong> · <strong>Enter</strong> to open`;
+      } else {
+        hintLeft.innerHTML = `Press <strong>Enter</strong> to open <strong>/${escapeHtml(rawVal)}</strong> directly`;
+      }
+    }
+
+    function setCommandMode(prefix, focusInput = false) {
+      const exists = !prefix || dynamicRules.some((r) => r.prefix === prefix);
+      const nextPrefix = exists ? prefix : "";
+      if (nextPrefix && !activePrefix && cmdInput.value) {
+        const p = nextPrefix.slice(1).toLowerCase();
+        const norm = normalizeRoute(cmdInput.value);
+        if (norm.toLowerCase().startsWith(p)) {
+          cmdInput.value = norm.slice(p.length);
+        }
+      }
+      activePrefix = nextPrefix;
+      cmdModesEl.querySelectorAll(".mode-pill[data-prefix]").forEach((btn) => {
+        const isActive = btn.dataset.prefix === activePrefix;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-pressed", String(isActive));
+      });
+      syncCommandBarUi();
+      if (!activePrefix) {
+        renderDirectory(getCleanInputSegment());
+      } else {
+        renderDirectory("");
+      }
+      if (focusInput) cmdInput.focus();
+    }
+
+    cmdModesEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("button.mode-pill[data-prefix]");
+      if (!btn) return;
+      setCommandMode(btn.dataset.prefix, true);
+    });
+
     function syncActiveChipUi() {
       categoryChipsEl.querySelectorAll(".chip[data-cat]").forEach((chip) => {
         const isActive = chip.dataset.cat === activeCategory;
@@ -1929,10 +2918,14 @@
         { id: "projects", label: "Star Projects" },
       ];
       for (const sec of sections) {
+        if (!getVisibleSectionItems(sec).length) continue;
         chips.push({
           id: "section:" + sec.title,
           label: SECTION_CHIP_LABELS[sec.title] || sec.title,
         });
+      }
+      if (!chips.some((c) => c.id === activeCategory)) {
+        activeCategory = "all";
       }
       categoryChipsEl.innerHTML = chips.map((c) => {
         const isActive = c.id === activeCategory;
@@ -1943,13 +2936,11 @@
     categoryChipsEl.addEventListener("click", (e) => {
       const chip = e.target.closest("button.chip[data-cat]");
       if (!chip) return;
-      const nextCat = chip.dataset.cat;
-      activeCategory = nextCat;
+      activeCategory = chip.dataset.cat;
       syncActiveChipUi();
-      if (cmdInput.value) {
+      if (!activePrefix && cmdInput.value) {
         cmdInput.value = "";
-        clearCmdBtn.classList.add("hidden");
-        updateCmdHint("");
+        syncCommandBarUi();
       }
       renderDirectory("");
       directoryEl.classList.remove("dir-reveal");
@@ -1957,16 +2948,35 @@
       directoryEl.classList.add("dir-reveal");
     });
 
-    // === Render Heroes, Star Projects Shelf & Directory ===
-    function renderHeroCard({ paths, target, kicker, title, tagline, themeClass }, idx) {
+    // === Shared Card Action Buttons & Card Renderers ===
+    function renderRouteBtnsHtml(primary, paths, fullPrimary) {
+      return `
+        <div class="route-btns">
+          <button class="btn btn-ghost btn-mini btn-info" type="button" data-preview-key="${escapeHtml(primary)}" aria-label="Preview destination" title="Preview destination">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 16v-4"></path>
+              <path d="M12 8h.01"></path>
+            </svg>
+          </button>
+          <button class="btn btn-ghost btn-mini" type="button" data-qr-paths="${escapeHtml(JSON.stringify(paths))}">QR</button>
+          <button class="btn btn-copy btn-mini" type="button" data-copy="${escapeHtml(fullPrimary)}">Copy</button>
+        </div>
+      `;
+    }
+
+    function renderHeroCard(item, idx) {
+      const { paths, target, meta } = item;
+      const { kicker, title, tagline, themeClass } = meta;
       const primary = paths[0];
       const fullPrimary = BASE_URL + primary;
       const href = isLocalFile ? fullPrimary : primary;
       const enterClass = !hasAnimatedHeroes
         ? (idx === 0 ? " hero-enter-1" : " hero-enter-2")
         : "";
+      registerPreviewItem({ paths, target, title, tagline });
       return `
-        <article class="spotlight-card ${themeClass || ""}${enterClass}">
+        <article class="spotlight-card ${themeClass || ""}${enterClass}" data-preview-key="${escapeHtml(primary)}">
           <div>
             <div class="spot-top">
               <span class="spot-kicker">${escapeHtml(kicker)}</span>
@@ -1978,10 +2988,7 @@
           </div>
           <div class="spot-foot">
             <span class="spot-path">${escapeHtml(primary)}</span>
-            <div class="route-btns">
-              <button class="btn btn-ghost btn-mini" type="button" data-qr-paths="${escapeHtml(JSON.stringify(paths))}">QR</button>
-              <button class="btn btn-copy btn-mini" type="button" data-copy="${escapeHtml(fullPrimary)}">Copy</button>
-            </div>
+            ${renderRouteBtnsHtml(primary, paths, fullPrimary)}
           </div>
         </article>
       `;
@@ -2006,20 +3013,13 @@
       }
 
       spotlightGrid.style.display = "grid";
-      spotlightGrid.innerHTML = visible.map((it, idx) => renderHeroCard({
-        paths: it.paths,
-        target: it.target,
-        kicker: it.meta.kicker,
-        title: it.meta.title,
-        tagline: it.meta.tagline,
-        themeClass: it.meta.themeClass,
-      }, idx)).join("");
+      spotlightGrid.innerHTML = visible.map((it, idx) => renderHeroCard(it, idx)).join("");
 
       hasAnimatedHeroes = true;
       return visible.length;
     }
 
-    function renderProjectsShelfHtml(q) {
+    function renderProjectsShelfHtml(q, isOverview = false) {
       if (!q && activeCategory !== "all" && activeCategory !== "projects") {
         return { html: "", count: 0 };
       }
@@ -2038,50 +3038,265 @@
 
       if (!matched.length) return { html: "", count: 0 };
 
-      const html = `
-        <section class="section">
-          <div class="section-head">
-            <h2 class="section-title">Star Projects</h2>
-            <span class="section-count">${matched.length}</span>
-          </div>
-          <div class="projects-shelf">
-            ${matched.map((it) => {
-              const fullPrimary = BASE_URL + it.path;
-              const href = isLocalFile ? fullPrimary : it.path;
-              return `
-                <article class="project-card">
-                  <div>
-                    <div class="spot-top">
-                      <span class="project-badge">${escapeHtml(it.badge)}</span>
-                      <span class="card-arrow" aria-hidden="true">↗</span>
-                    </div>
-                    <a class="project-title" href="${escapeHtml(href)}">${escapeHtml(it.title)}</a>
-                    <div class="project-tagline">${escapeHtml(it.tagline)}</div>
-                    <div class="dest-line" title="${escapeHtml(it.target)}">${renderTargetHtml(it.target)}</div>
+      const cardsHtml = matched.map((it) => {
+        const fullPrimary = BASE_URL + it.path;
+        const href = isLocalFile ? fullPrimary : it.path;
+        registerPreviewItem({ paths: [it.path], target: it.target, title: it.title, tagline: it.tagline });
+        return `
+          <article class="project-card" data-preview-key="${escapeHtml(it.path)}">
+            <div>
+              <div class="spot-top">
+                <span class="project-badge">${escapeHtml(it.badge)}</span>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+              <a class="project-title" href="${escapeHtml(href)}">${escapeHtml(it.title)}</a>
+              <div class="project-tagline">${escapeHtml(it.tagline)}</div>
+              <div class="dest-line" title="${escapeHtml(it.target)}">${renderTargetHtml(it.target)}</div>
+            </div>
+            <div class="spot-foot">
+              <span class="project-path">${escapeHtml(it.path)}</span>
+              ${renderRouteBtnsHtml(it.path, [it.path], fullPrimary)}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      if (isOverview) {
+        return {
+          html: `
+            <section class="section">
+              <div class="section-head">
+                <h2 class="section-title">Star Projects</h2>
+                <div class="section-meta">
+                  <span class="section-count">${matched.length}</span>
+                  <div class="rail-nav" aria-label="Scroll Star Projects">
+                    <button class="rail-btn" type="button" data-rail-dir="-1" aria-label="Scroll Star Projects left">‹</button>
+                    <button class="rail-btn" type="button" data-rail-dir="1" aria-label="Scroll Star Projects right">›</button>
                   </div>
-                  <div class="spot-foot">
-                    <span class="project-path">${escapeHtml(it.path)}</span>
-                    <div class="route-btns">
-                      <button class="btn btn-ghost btn-mini" type="button" data-qr-paths="${escapeHtml(JSON.stringify([it.path]))}">QR</button>
-                      <button class="btn btn-copy btn-mini" type="button" data-copy="${escapeHtml(fullPrimary)}">Copy</button>
-                    </div>
-                  </div>
-                </article>
-              `;
-            }).join("")}
-          </div>
-        </section>
-      `;
-      return { html, count: matched.length };
+                </div>
+              </div>
+              <div class="rail-wrap">
+                <div class="projects-shelf rail">${cardsHtml}</div>
+              </div>
+            </section>
+          `,
+          count: matched.length,
+        };
+      }
+
+      return {
+        html: `
+          <section class="section">
+            <div class="section-head">
+              <h2 class="section-title">Star Projects</h2>
+              <span class="section-count">${matched.length}</span>
+            </div>
+            <div class="projects-shelf">${cardsHtml}</div>
+          </section>
+        `,
+        count: matched.length,
+      };
+    }
+
+    // === Horizontal Rails Sync, Flick Inertia & Section Reveals ===
+    function syncRailState(sectionEl) {
+      const wrap = sectionEl.querySelector(".rail-wrap");
+      const rail = sectionEl.querySelector(".rail");
+      const nav = sectionEl.querySelector(".rail-nav");
+      if (!wrap || !rail || !nav) return;
+
+      const maxScroll = rail.scrollWidth - rail.clientWidth;
+      const hasOverflow = maxScroll > 2;
+      nav.classList.toggle("hidden", !hasOverflow);
+      wrap.classList.toggle("is-scrollable", hasOverflow);
+
+      const canLeft = hasOverflow && rail.scrollLeft > 2;
+      const canRight = hasOverflow && rail.scrollLeft < maxScroll - 2;
+
+      const prevBtn = nav.querySelector('[data-rail-dir="-1"]');
+      const nextBtn = nav.querySelector('[data-rail-dir="1"]');
+      if (prevBtn) prevBtn.disabled = !canLeft;
+      if (nextBtn) nextBtn.disabled = !canRight;
+    }
+
+    function syncAllRails() {
+      directoryEl.querySelectorAll(".section").forEach(syncRailState);
+    }
+
+    function stopRailGlide(targetRail = null) {
+      if (!railGlide) return;
+      if (targetRail && railGlide.rail !== targetRail) return;
+      cancelAnimationFrame(railGlide.rafId);
+      railGlide.rail.classList.remove("gliding");
+      railGlide = null;
+    }
+
+    function startRailGlide(rail, initialVx) {
+      stopRailGlide();
+      rail.classList.add("gliding");
+      let vx = Math.max(-48, Math.min(48, initialVx));
+      let lastTs = 0;
+      const step = (ts) => {
+        if (!railGlide || railGlide.rail !== rail || !rail.isConnected) {
+          stopRailGlide(rail);
+          return;
+        }
+        const factor = lastTs ? Math.min(Math.max((ts - lastTs) / 16.67, 0.25), 2.5) : 1;
+        lastTs = ts;
+        const prevLeft = rail.scrollLeft;
+        rail.scrollLeft = prevLeft + vx * factor;
+        const moved = Math.abs(rail.scrollLeft - prevLeft);
+        const maxScroll = rail.scrollWidth - rail.clientWidth;
+        const hitEdge = (vx < 0 && rail.scrollLeft <= 0) || (vx > 0 && rail.scrollLeft >= maxScroll - 1 && moved < 0.1);
+        vx *= Math.pow(0.92, factor);
+        if (Math.abs(vx) < 0.35 || hitEdge) {
+          stopRailGlide(rail);
+          return;
+        }
+        railGlide.vx = vx;
+        railGlide.rafId = requestAnimationFrame(step);
+      };
+      railGlide = { rail, vx, rafId: requestAnimationFrame(step) };
+    }
+
+    directoryEl.addEventListener("scroll", (e) => {
+      cancelHoverPreview();
+      const rail = e.target && e.target.closest ? e.target.closest(".rail") : null;
+      if (!rail) return;
+      const sectionEl = rail.closest(".section");
+      if (sectionEl) syncRailState(sectionEl);
+    }, { capture: true, passive: true });
+
+    directoryEl.addEventListener("wheel", (e) => {
+      const rail = e.target && e.target.closest ? e.target.closest(".rail") : null;
+      if (rail) stopRailGlide(rail);
+    }, { passive: true });
+
+    window.addEventListener("resize", () => {
+      if (railResizeRaf) cancelAnimationFrame(railResizeRaf);
+      railResizeRaf = requestAnimationFrame(syncAllRails);
+    });
+
+    directoryEl.addEventListener("dragstart", (e) => {
+      if (e.target.closest && e.target.closest(".rail")) {
+        e.preventDefault();
+      }
+    });
+
+    directoryEl.addEventListener("pointerdown", (e) => {
+      stopRailGlide();
+      if (e.button !== 0 || e.pointerType !== "mouse") return;
+      const rail = e.target.closest(".rail");
+      if (!rail || rail.scrollWidth <= rail.clientWidth + 2) return;
+      if (e.target.closest("button, .alias-alt, input")) return;
+      const now = performance.now();
+      railDrag = {
+        rail,
+        startX: e.clientX,
+        startScroll: rail.scrollLeft,
+        lastX: e.clientX,
+        lastTime: now,
+        lastMoveTime: now,
+        vx: 0,
+        active: false,
+      };
+    });
+
+    window.addEventListener("pointermove", (e) => {
+      if (!railDrag) return;
+      const now = performance.now();
+      const dx = e.clientX - railDrag.startX;
+      if (!railDrag.active && Math.abs(dx) > 6) {
+        railDrag.active = true;
+        railDrag.rail.classList.add("dragging");
+        if (window.getSelection) window.getSelection().removeAllRanges();
+        cancelHoverPreview();
+      }
+      const stepDx = e.clientX - railDrag.lastX;
+      const dt = Math.max(now - railDrag.lastTime, 4);
+      if (stepDx !== 0) {
+        const instVx = Math.max(-48, Math.min(48, (-stepDx / dt) * 16.67));
+        railDrag.vx = dt > 50 ? instVx : Math.max(-48, Math.min(48, railDrag.vx * 0.35 + instVx * 0.65));
+        railDrag.lastX = e.clientX;
+        railDrag.lastTime = now;
+        railDrag.lastMoveTime = now;
+      } else if (now - railDrag.lastMoveTime > 50) {
+        railDrag.vx = 0;
+      }
+      if (railDrag.active) {
+        railDrag.rail.scrollLeft = railDrag.startScroll - dx;
+      }
+    });
+
+    function endRailDrag(allowGlide = true) {
+      if (!railDrag) return;
+      const drag = railDrag;
+      railDrag = null;
+      if (drag.active) {
+        drag.rail.classList.remove("dragging");
+        suppressRailClick = true;
+        setTimeout(() => { suppressRailClick = false; }, 0);
+        const isFresh = performance.now() - drag.lastMoveTime <= 80;
+        if (allowGlide && isFresh && Math.abs(drag.vx) > 0.6 && !isReducedMotion()) {
+          startRailGlide(drag.rail, drag.vx);
+        }
+      }
+    }
+
+    window.addEventListener("pointerup", () => endRailDrag(true));
+    window.addEventListener("pointercancel", () => endRailDrag(false));
+    window.addEventListener("blur", () => endRailDrag(false));
+
+    directoryEl.addEventListener("click", (e) => {
+      if (suppressRailClick) {
+        e.preventDefault();
+        e.stopPropagation();
+        suppressRailClick = false;
+      }
+    }, true);
+
+    function disconnectSectionObserver() {
+      if (sectionObserver) {
+        sectionObserver.disconnect();
+        sectionObserver = null;
+      }
+    }
+
+    function observeSectionReveals(q) {
+      disconnectSectionObserver();
+      if (!("IntersectionObserver" in window) || isReducedMotion() || q.length > 0) {
+        return;
+      }
+      const thresholdY = window.innerHeight * 0.92;
+      const pending = [];
+      directoryEl.querySelectorAll(".section").forEach((sec) => {
+        if (sec.getBoundingClientRect().top > thresholdY) {
+          sec.classList.add("reveal-pending");
+          pending.push(sec);
+        }
+      });
+      if (!pending.length) return;
+      sectionObserver = new IntersectionObserver((entries, obs) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.remove("reveal-pending");
+          entry.target.classList.add("reveal-in");
+          obs.unobserve(entry.target);
+        }
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.01 });
+      pending.forEach((sec) => sectionObserver.observe(sec));
     }
 
     function renderDirectory(filter = "") {
+      disconnectSectionObserver();
+      stopRailGlide();
       const q = filter.trim().toLowerCase().replace(/^\/+/, "");
+      const isOverview = !q && activeCategory === "all";
       const spotMatched = renderSpotlight(q);
       const html = [];
       let totalMatched = spotMatched;
 
-      const projResult = renderProjectsShelfHtml(q);
+      const projResult = renderProjectsShelfHtml(q, isOverview);
       if (projResult.html) {
         html.push(projResult.html);
         totalMatched += projResult.count;
@@ -2092,57 +3307,10 @@
           continue;
         }
 
-        const isDynSection = sec.items.every((it) => it.dynamic);
+        const visibleItems = getVisibleSectionItems(sec);
+        if (!visibleItems.length) continue;
 
-        if (isDynSection) {
-          const matchedDyn = sec.items.filter((it) => {
-            if (!q) return true;
-            return (
-              it.paths.some((p) => p.toLowerCase().includes(q)) ||
-              it.target.toLowerCase().includes(q) ||
-              sec.title.toLowerCase().includes(q)
-            );
-          });
-          if (!matchedDyn.length) continue;
-          totalMatched += matchedDyn.length;
-
-          html.push(`
-            <section class="section">
-              <div class="section-head">
-                <h2 class="section-title">${escapeHtml(sec.title)}</h2>
-                <span class="section-count">wildcard launchers</span>
-              </div>
-              <div class="dyn-grid">
-                ${matchedDyn.map((it) => {
-                  const prefix = it.paths[0].replace(/\*$/, "");
-                  const placeholder = prefix === "/gh/" ? "my-links" : prefix === "/io/" ? "upi.html" : "path";
-                  return `
-                    <div class="dyn-card" data-dyn-prefix="${escapeHtml(prefix)}">
-                      <div class="dyn-meta">
-                        <span class="dyn-title">${escapeHtml(it.paths[0])}</span>
-                        <span class="dyn-target" title="${escapeHtml(it.target)}">${escapeHtml(cleanDisplayTarget(it.target))}</span>
-                      </div>
-                      <form class="dyn-form">
-                        <div class="dyn-input-wrap">
-                          <span class="dyn-prefix">${escapeHtml(prefix)}</span>
-                          <input class="dyn-input" type="text" placeholder="${escapeHtml(placeholder)}" autocapitalize="off" autocorrect="off" spellcheck="false" />
-                        </div>
-                        <button class="btn btn-primary btn-mini" type="submit">Go</button>
-                        <button class="btn btn-ghost btn-mini" type="button" data-dyn-action="qr">QR</button>
-                        <button class="btn btn-copy btn-mini" type="button" data-dyn-action="copy">Copy</button>
-                      </form>
-                    </div>
-                  `;
-                }).join("")}
-              </div>
-            </section>
-          `);
-          continue;
-        }
-
-        // Skip featured items (/web, /gh, /mygists) so they don't duplicate below
-        const matched = sec.items.filter((it) => {
-          if (it.paths.some((p) => FEATURED_PATHS.has(p))) return false;
+        const matched = visibleItems.filter((it) => {
           if (!q) return true;
           return (
             it.paths.some((p) => p.toLowerCase().includes(q)) ||
@@ -2153,44 +3321,62 @@
         if (!matched.length) continue;
         totalMatched += matched.length;
 
-        html.push(`
-          <section class="section">
-            <div class="section-head">
-              <h2 class="section-title">${escapeHtml(sec.title)}</h2>
-              <span class="section-count">${matched.length}</span>
-            </div>
-            <div class="grid">
-              ${matched.map((it) => {
-                const primary = it.paths[0];
-                const alts = it.paths.slice(1);
-                const fullPrimary = BASE_URL + primary;
-                const destHtml = it.isStaticPage
-                  ? `<span class="target-path">Direct email helper</span>`
-                  : renderTargetHtml(it.target);
-                return `
-                  <article class="route-card">
-                    <div>
-                      <div class="route-top">
-                        <div class="alias-group">
-                          <a class="alias-primary" href="${escapeHtml(isLocalFile ? fullPrimary : primary)}">${escapeHtml(primary)}</a>
-                          ${alts.map((alt) => `<a class="alias-alt" href="${escapeHtml(isLocalFile ? BASE_URL + alt : alt)}" title="Also opens via ${escapeHtml(alt)}">${escapeHtml(alt)}</a>`).join("")}
-                        </div>
-                        <span class="card-arrow" aria-hidden="true">↗</span>
-                      </div>
-                      <div class="route-dest" title="${escapeHtml(it.target)}">${destHtml}</div>
-                    </div>
-                    <div class="route-actions">
-                      <div class="route-btns">
-                        <button class="btn btn-ghost btn-mini" type="button" data-qr-paths="${escapeHtml(JSON.stringify(it.paths))}">QR</button>
-                        <button class="btn btn-copy btn-mini" type="button" data-copy="${escapeHtml(fullPrimary)}">Copy</button>
-                      </div>
-                    </div>
-                  </article>
-                `;
-              }).join("")}
-            </div>
-          </section>
-        `);
+        const cardsHtml = matched.map((it) => {
+          const primary = it.paths[0];
+          const alts = it.paths.slice(1);
+          const fullPrimary = BASE_URL + primary;
+          const destHtml = it.isStaticPage
+            ? `<span class="target-path">Direct email helper</span>`
+            : renderTargetHtml(it.target);
+          registerPreviewItem({ ...it, section: sec.title });
+          return `
+            <article class="route-card" data-preview-key="${escapeHtml(primary)}">
+              <div>
+                <div class="route-top">
+                  <div class="alias-group">
+                    <a class="alias-primary" href="${escapeHtml(isLocalFile ? fullPrimary : primary)}">${escapeHtml(primary)}</a>
+                    ${alts.map((alt) => `<a class="alias-alt" href="${escapeHtml(isLocalFile ? BASE_URL + alt : alt)}" title="Also opens via ${escapeHtml(alt)}">${escapeHtml(alt)}</a>`).join("")}
+                  </div>
+                  <span class="card-arrow" aria-hidden="true">↗</span>
+                </div>
+                <div class="route-dest" title="${escapeHtml(it.target)}">${destHtml}</div>
+              </div>
+              <div class="route-actions">
+                ${renderRouteBtnsHtml(primary, it.paths, fullPrimary)}
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        if (isOverview) {
+          html.push(`
+            <section class="section">
+              <div class="section-head">
+                <h2 class="section-title">${escapeHtml(sec.title)}</h2>
+                <div class="section-meta">
+                  <span class="section-count">${matched.length}</span>
+                  <div class="rail-nav" aria-label="Scroll ${escapeHtml(sec.title)}">
+                    <button class="rail-btn" type="button" data-rail-dir="-1" aria-label="Scroll ${escapeHtml(sec.title)} left">‹</button>
+                    <button class="rail-btn" type="button" data-rail-dir="1" aria-label="Scroll ${escapeHtml(sec.title)} right">›</button>
+                  </div>
+                </div>
+              </div>
+              <div class="rail-wrap">
+                <div class="grid rail">${cardsHtml}</div>
+              </div>
+            </section>
+          `);
+        } else {
+          html.push(`
+            <section class="section">
+              <div class="section-head">
+                <h2 class="section-title">${escapeHtml(sec.title)}</h2>
+                <span class="section-count">${matched.length}</span>
+              </div>
+              <div class="grid">${cardsHtml}</div>
+            </section>
+          `);
+        }
       }
 
       if (!totalMatched && q) {
@@ -2202,69 +3388,98 @@
         `;
       } else {
         directoryEl.innerHTML = html.join("");
+        if (isOverview) requestAnimationFrame(syncAllRails);
+        observeSectionReveals(q);
       }
     }
 
     // Command Bar interactions
-    function updateCmdHint(val) {
-      hintLeft.innerHTML = val
-        ? `Press <strong>Enter</strong> to open <strong>/${escapeHtml(val)}</strong> directly`
-        : `Press <strong>/</strong> to jump in · <strong>Enter</strong> opens any public or unlisted alias`;
+    function resolveCurrentCommandPath() {
+      const seg = getCleanInputSegment();
+      if (!seg) return "";
+      return (activePrefix || "/") + seg;
     }
 
     cmdInput.addEventListener("input", () => {
-      const val = normalizeRoute(cmdInput.value);
-      clearCmdBtn.classList.toggle("hidden", cmdInput.value.length === 0);
-      if (val && activeCategory !== "all") {
+      const val = getCleanInputSegment();
+      if (!activePrefix && val && activeCategory !== "all") {
         activeCategory = "all";
         syncActiveChipUi();
       }
-      updateCmdHint(val);
-      renderDirectory(val);
+      syncCommandBarUi();
+      renderDirectory(activePrefix ? "" : val);
     });
 
     clearCmdBtn.addEventListener("click", () => {
       cmdInput.value = "";
-      clearCmdBtn.classList.add("hidden");
-      updateCmdHint("");
+      syncCommandBarUi();
       renderDirectory("");
       cmdInput.focus();
     });
 
     cmdForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      const val = normalizeRoute(cmdInput.value);
-      if (!val) {
+      const path = resolveCurrentCommandPath();
+      if (!path) {
         cmdInput.focus();
+        if (activePrefix) showToast("Type a path after " + activePrefix);
         return;
       }
-      navigateTo(val);
+      navigateTo(path);
     });
 
-    // Global shortcuts: 'Tab' traps modal focus, '/' focuses command bar, 'Escape' closes modal or clears filter
+    cmdQrBtn.addEventListener("click", () => {
+      const path = resolveCurrentCommandPath();
+      if (!path) {
+        cmdInput.focus();
+        if (activePrefix) showToast("Type a path after " + activePrefix);
+        return;
+      }
+      openQr([path], cmdQrBtn);
+    });
+
+    cmdCopyBtn.addEventListener("click", async () => {
+      const path = resolveCurrentCommandPath();
+      if (!path) {
+        cmdInput.focus();
+        if (activePrefix) showToast("Type a path after " + activePrefix);
+        return;
+      }
+      await copyText(BASE_URL + path);
+      flashCopied(cmdCopyBtn);
+    });
+
+    // Global shortcuts: 'Tab' traps modal focus, '/' focuses command bar, 'Escape' closes modal/sheet or resets filter/mode
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Tab" && qrModal.classList.contains("open")) {
-        const focusables = getModalFocusables();
+      const openModal = getOpenModal();
+      if (e.key === "Tab" && openModal) {
+        const focusables = getModalFocusables(openModal);
         if (!focusables.length) return;
         const first = focusables[0];
         const last = focusables[focusables.length - 1];
         if (e.shiftKey) {
-          if (document.activeElement === first || !qrModal.contains(document.activeElement)) {
+          if (document.activeElement === first || !openModal.contains(document.activeElement)) {
             e.preventDefault();
             last.focus();
           }
-        } else if (document.activeElement === last || !qrModal.contains(document.activeElement)) {
+        } else if (document.activeElement === last || !openModal.contains(document.activeElement)) {
           e.preventDefault();
           first.focus();
         }
         return;
       }
       if (e.key === "Escape") {
-        if (qrModal.classList.contains("open")) {
+        if (previewSheet.classList.contains("open")) {
+          closePreviewSheet(true);
+        } else if (qrModal.classList.contains("open")) {
           closeQr();
+        } else if (previewPopover.classList.contains("visible")) {
+          cancelHoverPreview();
         } else if (document.activeElement === cmdInput && cmdInput.value) {
           cmdInput.value = "";
           cmdInput.dispatchEvent(new Event("input"));
+        } else if (activePrefix && !cmdInput.value) {
+          setCommandMode("", document.activeElement === cmdInput);
         }
         return;
       }
@@ -2277,8 +3492,27 @@
       }
     });
 
-    // Delegated Copy / QR handlers across both spotlightGrid & directoryEl
+    // Delegated Copy / QR / Preview / Rail controls across spotlightGrid & directoryEl
     async function handleCardActionClick(e) {
+      const railBtn = e.target.closest("button.rail-btn[data-rail-dir]");
+      if (railBtn) {
+        stopRailGlide();
+        const sectionEl = railBtn.closest(".section");
+        const rail = sectionEl && sectionEl.querySelector(".rail");
+        if (!rail) return;
+        const dir = Number(railBtn.dataset.railDir) || 1;
+        rail.scrollBy({
+          left: dir * Math.round(rail.clientWidth * 0.72),
+          behavior: isReducedMotion() ? "auto" : "smooth",
+        });
+        return;
+      }
+      const infoBtn = e.target.closest("button.btn-info[data-preview-key]");
+      if (infoBtn) {
+        e.stopPropagation();
+        openPreviewSheet(infoBtn.dataset.previewKey, infoBtn);
+        return;
+      }
       const copyBtn = e.target.closest("button[data-copy]");
       if (copyBtn) {
         e.stopPropagation();
@@ -2290,49 +3524,18 @@
       if (qrBtn) {
         e.stopPropagation();
         try {
-          openQr(JSON.parse(qrBtn.dataset.qrPaths));
+          openQr(JSON.parse(qrBtn.dataset.qrPaths), qrBtn);
         } catch {}
-        return;
-      }
-      const dynBtn = e.target.closest("button[data-dyn-action]");
-      if (dynBtn) {
-        const card = dynBtn.closest(".dyn-card");
-        const prefix = card.dataset.dynPrefix;
-        const input = card.querySelector(".dyn-input");
-        const seg = input.value.trim().replace(/^\/+/, "");
-        if (!seg) {
-          input.focus();
-          showToast("Type a path after " + prefix);
-          return;
-        }
-        const path = prefix + seg;
-        if (dynBtn.dataset.dynAction === "copy") {
-          await copyText(BASE_URL + path);
-          flashCopied(dynBtn);
-        }
-        if (dynBtn.dataset.dynAction === "qr") openQr([path]);
       }
     }
 
     spotlightGrid.addEventListener("click", handleCardActionClick);
     directoryEl.addEventListener("click", handleCardActionClick);
 
-    directoryEl.addEventListener("submit", (e) => {
-      const form = e.target.closest(".dyn-form");
-      if (!form) return;
-      e.preventDefault();
-      const card = form.closest(".dyn-card");
-      const prefix = card.dataset.dynPrefix;
-      const input = form.querySelector(".dyn-input");
-      const seg = input.value.trim().replace(/^\/+/, "");
-      if (!seg) {
-        input.focus();
-        return;
-      }
-      navigateTo(prefix + seg);
-    });
-
-    // Boot: render default category chips immediately (prevents CLS), then load /routes.json
+    // Boot: register Star Projects, render default category chips immediately (prevents CLS), then load /routes.json
+    STAR_PROJECTS.forEach((it) => registerPreviewItem({ paths: [it.path], target: it.target, title: it.title, tagline: it.tagline }));
+    renderCmdModes();
+    syncCommandBarUi();
     renderCategoryChips();
 
     (async function loadRoutes() {
@@ -2342,24 +3545,38 @@
         const data = await res.json();
         sections = Array.isArray(data.sections) ? data.sections : [];
 
-        // Extract /web first, then /gh into Hero cards
+        // Extract /web first, then /gh into Hero cards, plus all dynamic rules & static paths
         const foundSpot = {};
+        const nextDynamicRules = [];
+        const nextStaticPaths = new Set();
+
         for (const sec of sections) {
           for (const it of sec.items) {
-            for (const p of it.paths) {
-              if (SPOTLIGHT_META[p]) {
-                foundSpot[p] = { ...it, meta: SPOTLIGHT_META[p] };
+            if (it.dynamic) {
+              for (const p of it.paths) {
+                nextDynamicRules.push(buildDynamicRule(p, it.target));
+              }
+            } else {
+              for (const p of it.paths) {
+                nextStaticPaths.add(p.toLowerCase());
+                if (SPOTLIGHT_META[p]) {
+                  foundSpot[p] = { ...it, meta: SPOTLIGHT_META[p] };
+                }
               }
             }
           }
         }
         spotlightItems = ["/web", "/gh"].map((k) => foundSpot[k]).filter(Boolean);
+        dynamicRules = nextDynamicRules;
+        staticRoutePaths = nextStaticPaths;
 
         if (data.count) {
           routeBadge.textContent = `${data.count} routes`;
         }
+        renderCmdModes();
+        syncCommandBarUi();
         renderCategoryChips();
-        renderDirectory();
+        renderDirectory(activePrefix ? "" : getCleanInputSegment());
       } catch {
         const projFallback = renderProjectsShelfHtml("");
         directoryEl.innerHTML = (projFallback.html || "") +

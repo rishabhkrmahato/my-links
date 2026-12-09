@@ -8,6 +8,8 @@
 /gh             https://github.com/rishabhkrmahato 302
 /web            https://rishabhkrmahato.github.io 302
 /lt             https://linktr.ee/rishabhkrm 302
+/upi            https://rishabhkrmahato.github.io/upi.html 302
+/pay            https://rishabhkrmahato.github.io/upi.html 302
 # /cv           https://example.com/your-resume 302
 
 # --- Socials ---
@@ -38,8 +40,8 @@
 # /mail         handled via static mail/index.html (mailto redirects aren't supported in _redirects)
 
 # --- Projects & Web Tools ---
-/upi            https://rishabhkrmahato.github.io/upi.html 302
-/pay            https://rishabhkrmahato.github.io/upi.html 302
+/slate          https://rishabhkrmahato.github.io/slate/ 302
+/dereddit       https://rishabhkrmahato.github.io/de-reddit/ 302
 /mygists        https://github.com/rishabhkrmahato/my-gists/blob/main/README.md 302
 
 # --- Temp & Quick Shares ---

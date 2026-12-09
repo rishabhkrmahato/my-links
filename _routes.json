@@ -24,6 +24,8 @@
     "/gh",
     "/web",
     "/lt",
+    "/upi",
+    "/pay",
     "/yt",
     "/ig/pixels",
     "/ig",
@@ -42,8 +44,8 @@
     "/tg",
     "/dc",
     "/wa",
-    "/upi",
-    "/pay",
+    "/slate",
+    "/dereddit",
     "/mygists"
   ]
 }

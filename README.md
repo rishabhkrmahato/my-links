@@ -29,6 +29,7 @@ This hub uses a **two-tier architecture** so permanent links stay 100% static wh
 | [https://drrkm.pages.dev/gh](https://drrkm.pages.dev/gh) | <https://github.com/rishabhkrmahato> |
 | [https://drrkm.pages.dev/web](https://drrkm.pages.dev/web) | <https://rishabhkrmahato.github.io> |
 | [https://drrkm.pages.dev/lt](https://drrkm.pages.dev/lt) | <https://linktr.ee/rishabhkrm> |
+| [https://drrkm.pages.dev/upi](https://drrkm.pages.dev/upi)<br>[https://drrkm.pages.dev/pay](https://drrkm.pages.dev/pay) | <https://rishabhkrmahato.github.io/upi.html> |
 
 ### Socials
 
@@ -68,7 +69,8 @@ This hub uses a **two-tier architecture** so permanent links stay 100% static wh
 
 | Short URL | Destination |
 | :--- | :--- |
-| [https://drrkm.pages.dev/upi](https://drrkm.pages.dev/upi)<br>[https://drrkm.pages.dev/pay](https://drrkm.pages.dev/pay) | <https://rishabhkrmahato.github.io/upi.html> |
+| [https://drrkm.pages.dev/slate](https://drrkm.pages.dev/slate) | <https://rishabhkrmahato.github.io/slate/> |
+| [https://drrkm.pages.dev/dereddit](https://drrkm.pages.dev/dereddit) | <https://rishabhkrmahato.github.io/de-reddit/> |
 | [https://drrkm.pages.dev/mygists](https://drrkm.pages.dev/mygists) | <https://github.com/rishabhkrmahato/my-gists/blob/main/README.md> |
 
 ### Dynamic Shortcuts
