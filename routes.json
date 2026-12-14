@@ -1,6 +1,6 @@
 {
   "baseUrl": "https://drrkm.pages.dev",
-  "count": 30,
+  "count": 31,
   "sections": [
     {
       "title": "Identity & Main Hubs",
@@ -268,6 +268,15 @@
           "status": "302",
           "dynamic": false,
           "isStaticPage": false
+        },
+        {
+          "paths": [
+            "/simklhub"
+          ],
+          "target": "https://rishabhkrmahato.github.io/simkl-search-hub/",
+          "status": "302",
+          "dynamic": false,
+          "isStaticPage": false
         }
       ]
     },
@@ -488,6 +497,13 @@
     {
       "path": "/gists",
       "target": "https://github.com/rishabhkrmahato/my-gists/blob/main/README.md",
+      "section": "Projects & Web Tools",
+      "dynamic": false,
+      "isStaticPage": false
+    },
+    {
+      "path": "/simklhub",
+      "target": "https://rishabhkrmahato.github.io/simkl-search-hub/",
       "section": "Projects & Web Tools",
       "dynamic": false,
       "isStaticPage": false
