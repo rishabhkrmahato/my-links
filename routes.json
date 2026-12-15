@@ -264,7 +264,7 @@
           "paths": [
             "/gists"
           ],
-          "target": "https://github.com/rishabhkrmahato/my-gists/blob/main/README.md",
+          "target": "https://rishabhkrmahato.github.io/my-gists/",
           "status": "302",
           "dynamic": false,
           "isStaticPage": false
@@ -496,7 +496,7 @@
     },
     {
       "path": "/gists",
-      "target": "https://github.com/rishabhkrmahato/my-gists/blob/main/README.md",
+      "target": "https://rishabhkrmahato.github.io/my-gists/",
       "section": "Projects & Web Tools",
       "dynamic": false,
       "isStaticPage": false

@@ -71,7 +71,7 @@ This hub uses a **two-tier architecture** so permanent links stay 100% static wh
 | :--- | :--- |
 | [https://drrkm.pages.dev/slate](https://drrkm.pages.dev/slate) | <https://rishabhkrmahato.github.io/slate/> |
 | [https://drrkm.pages.dev/dereddit](https://drrkm.pages.dev/dereddit) | <https://rishabhkrmahato.github.io/de-reddit/> |
-| [https://drrkm.pages.dev/gists](https://drrkm.pages.dev/gists) | <https://github.com/rishabhkrmahato/my-gists/blob/main/README.md> |
+| [https://drrkm.pages.dev/gists](https://drrkm.pages.dev/gists) | <https://rishabhkrmahato.github.io/my-gists/> |
 | [https://drrkm.pages.dev/simklhub](https://drrkm.pages.dev/simklhub) | <https://rishabhkrmahato.github.io/simkl-search-hub/> |
 
 ### Dynamic Shortcuts
