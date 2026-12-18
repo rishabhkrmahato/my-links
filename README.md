@@ -10,7 +10,7 @@ This hub uses a **two-tier architecture** so permanent links stay 100% static wh
 
 | Tier | Where It Lives | Speed & Deploy | Limits |
 | :--- | :--- | :--- | :--- |
-| **Permanent Public Links** | `_redirects` (Git) | Requires `[deploy]` commit (~30s) | Unlimited clicks · 0 Worker quota · up to 2,100 rules |
+| **Permanent Public Links** | `_redirects` (Git) | Auto via Wrangler Direct Upload (~20s) · 0 build quota | Unlimited clicks · 0 Worker quota · up to 2,100 rules |
 | **Quick Private Links** | Cloudflare Workers KV | Instant (`< 1s`) via `/maker` PWA · **0 deploys** | 100k reads/day · 1k writes/day · unlisted from GitHub |
 
 ---
@@ -105,7 +105,8 @@ my-links/
 ├── scripts/
 │   └── sync_repo.py              # Regenerates README.md, _routes.json & routes.json
 ├── .github/workflows/
-│   └── sync-and-deploy.yml       # Auto-syncs on push; deploys only on [deploy]
+│   └── sync-and-deploy.yml       # Auto-syncs & Direct Uploads via Wrangler on site changes
+├── .gitignore                    # Excludes local .dev.vars, .wrangler/, and _dist/
 └── LICENSE                       # MIT License at repository root
 ```
 
@@ -117,16 +118,17 @@ A quick public-safe reference so this repo still makes instant sense months from
 
 ### 1. Committing vs. Deploying
 * Hosted on **Cloudflare Pages** under project **`drrkm`** (`drrkm.pages.dev`).
-* **Automatic Git deployments are intentionally turned OFF** in Cloudflare so routine edits never burn the 500 builds/month quota.
-* **Normal commit to `main`:** GitHub Actions runs `scripts/sync_repo.py` to refresh `README.md`, `_routes.json`, and `routes.json` — **0 Cloudflare builds triggered**.
-* **Publish changes live:** Include **`[deploy]`** anywhere in the commit summary (e.g., `[deploy] add /notes`), or trigger **Sync README & Conditional Deploy** manually from the GitHub **Actions** tab.
+* **Automatic Git deployments stay OFF** in Cloudflare; GitHub Actions pushes live via **Wrangler Direct Upload** (`0` of the 500 monthly Cloudflare build slots).
+* **Site/function push to `main`:** Runs `scripts/sync_repo.py`, commits synced files (`[skip ci]`), stages `_dist/`, and auto-deploys via Wrangler whenever deployable files (`_headers`, `_redirects`, `_routes.json`, `index.html`, `404.html`, `robots.txt`, `routes.json`, `assets/`, `mail/`, `maker/`, `functions/`, or `sync-and-deploy.yml`) change — or when sync updates `_routes.json` / `routes.json`.
+* **Docs-only commits (`README.md`, `AI_CONTEXT.md`, `LICENSE`):** Still sync automatically, and **skip deploy**. Include **`[deploy]`** in the commit message to force-deploy, or run **Sync README & Conditional Deploy** manually via `workflow_dispatch`.
+* **Local `/maker` sandbox:** Create a gitignored `.dev.vars` containing `ADMIN_TOKEN=dev-local-token`, then run `npx wrangler pages dev . --kv=LINKS` (never touches live KV).
 * **PC workflow habit:** Always run **`git pull`** (or click **Pull** in GitHub Desktop) before editing locally, because GitHub Actions commits synced files back to `main`.
 
 ### 2. Cross-Repo Dependencies
 * **Personal Brand Favicon (`/_assets/favicon`):** Public pages (`index.html`, `404.html`, and `mail/index.html`) load their tab icon through the internal redirect `/_assets/favicon` → `https://rishabhkrmahato.github.io/assets/icons/favicon.png` (single source of truth in the main website repo; automatically hidden from the public hub & README tables by its `/_` prefix while remaining 100% static in `_routes.json`).
 * **Keeping it synced:**
   * Updating the icon image with the **same filename & extension** (`favicon.png`) in `rishabhkrmahato.github.io` propagates here automatically with **zero commits**.
-  * If you ever change the **extension or path** (e.g., `favicon.png` → `favicon.svg` or `.ico`), update the single `/_assets/favicon` line in [`_redirects`](./_redirects) and push with `[deploy]`.
+  * If you ever change the **extension or path** (e.g., `favicon.png` → `favicon.svg` or `.ico`), update the single `/_assets/favicon` line in [`_redirects`](./_redirects) and push to `main` (auto-deploys via Wrangler Direct Upload).
 * **Local exception (`/maker`):** The Link Maker PWA intentionally keeps its own local obsidian/amber chain-link icons inside `maker/` (`favicon.svg`, `icon-192.png`, `icon-512.png`, `icon-maskable-*.png`) so the installed Windows/Android app stays visually distinct and self-contained offline.
 
 ### 3. Adding New Links
@@ -142,7 +144,8 @@ If you ever migrate, debug, or rotate credentials, these are the exact names exp
 * **Cloudflare Pages → `drrkm` → Settings → Variables and Secrets:**
   * Encrypted Secret **`ADMIN_TOKEN`** — unlocks `/maker` (update here if you ever forget or want to rotate your password)
 * **GitHub Repo → Settings → Secrets and variables → Actions:**
-  * Repository Secret **`CF_DEPLOY_HOOK`** — Cloudflare Pages deploy hook URL for branch `main`
+  * Repository Secret **`CLOUDFLARE_ACCOUNT_ID`** — Cloudflare account ID
+  * Repository Secret **`CLOUDFLARE_API_TOKEN`** — API token scoped to **`Account → Cloudflare Pages → Edit`**
 
 ### 5. Quotas & Limits Worth Remembering
 * **`_routes.json` cap:** Cloudflare allows **100 total include/exclude rules**. Keep permanent + internal links under ~85 so every static route bypasses Functions completely (extra rules still work via pass-through, just counting as Function requests).
@@ -152,5 +155,5 @@ If you ever migrate, debug, or rotate credentials, these are the exact names exp
 ### 6. Refreshing PWA Icons or Cache on Android & Windows
 If you ever tweak files inside `maker/` or shared `assets/` (like CSS/JS, icons, or `manifest.webmanifest`):
 1. Bump `CACHE_NAME` in `maker/sw.js` (e.g., `drrkm-maker-v5` → `drrkm-maker-v6`).
-2. Push with `[deploy]` and wait ~1 minute for Cloudflare to finish.
+2. Push to `main` (auto-deploys via Wrangler Direct Upload in ~20s).
 3. Tap **Update** in the `/maker` header to clear cached PWA assets & reload (vs **Refresh**, which syncs live KV & `_redirects` lists without losing form drafts), or uninstall & reinstall the **DRRKM Links** PWA on Android/Windows to refresh app icons.

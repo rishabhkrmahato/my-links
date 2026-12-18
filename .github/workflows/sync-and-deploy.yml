@@ -21,6 +21,8 @@ jobs:
   sync:
     if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
+    outputs:
+      should_deploy: ${{ steps.detect.outputs.should_deploy }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
@@ -29,6 +31,48 @@ jobs:
 
       - name: Sync README, _routes.json, and routes.json
         run: python3 scripts/sync_repo.py
+
+      - name: Detect deployable changes
+        id: detect
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          DEPLOY_INPUT: ${{ inputs.deploy }}
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+          BEFORE: ${{ github.event.before }}
+          SHA: ${{ github.sha }}
+        run: |
+          should_deploy=false
+          reason="no deployable changes"
+
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            if [ "$DEPLOY_INPUT" = "true" ]; then
+              should_deploy=true
+              reason="manual workflow_dispatch with deploy=true"
+            else
+              reason="manual workflow_dispatch with deploy=false"
+            fi
+          elif printf '%s' "$COMMIT_MSG" | grep -qF -- '[deploy]'; then
+            should_deploy=true
+            reason="commit message contains [deploy]"
+          elif ! git diff --quiet _routes.json routes.json; then
+            should_deploy=true
+            reason="sync updated _routes.json or routes.json"
+          else
+            if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
+              CHANGED=$(git diff-tree --root --no-commit-id --name-only -r "$SHA")
+            else
+              CHANGED=$(git diff --name-only "$BEFORE" "$SHA")
+            fi
+
+            PATTERN='^((_headers|_redirects|_routes\.json|index\.html|404\.html|robots\.txt|routes\.json|\.github/workflows/sync-and-deploy\.yml)$|(assets|mail|maker|functions)/)'
+            if printf '%s\n' "$CHANGED" | grep -Eq "$PATTERN"; then
+              should_deploy=true
+              reason="push modified deployable site/function files"
+            fi
+          fi
+
+          echo "should_deploy=${should_deploy} (${reason})"
+          echo "should_deploy=${should_deploy}" >> "$GITHUB_OUTPUT"
 
       - name: Commit synced files if changed
         run: |
@@ -48,18 +92,33 @@ jobs:
       github.actor != 'github-actions[bot]' &&
       (
         (github.event_name == 'workflow_dispatch' && inputs.deploy == true) ||
-        contains(github.event.head_commit.message, '[deploy]')
+        needs.sync.outputs.should_deploy == 'true'
       )
     runs-on: ubuntu-latest
     steps:
-      - name: Trigger Cloudflare Pages Deploy Hook
+      - name: Checkout latest main
+        uses: actions/checkout@v6
+        with:
+          ref: main
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Stage public assets and deploy via Wrangler Direct Upload
         env:
-          CF_DEPLOY_HOOK: ${{ secrets.CF_DEPLOY_HOOK }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          if [ -z "$CF_DEPLOY_HOOK" ]; then
-            echo "::error::CF_DEPLOY_HOOK secret is missing in GitHub repo settings."
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::CLOUDFLARE_API_TOKEN secret is missing in GitHub repo settings."
             exit 1
           fi
-          curl -fsS -X POST "$CF_DEPLOY_HOOK"
-          echo ""
-          echo "Cloudflare Pages deploy triggered successfully."
+          if [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::CLOUDFLARE_ACCOUNT_ID secret is missing in GitHub repo settings."
+            exit 1
+          fi
+          rm -rf _dist && mkdir -p _dist
+          cp -R _headers _redirects _routes.json index.html 404.html robots.txt routes.json assets mail maker _dist/
+          npx --yes wrangler@4 pages deploy _dist --project-name=drrkm --branch=main --commit-dirty=true
