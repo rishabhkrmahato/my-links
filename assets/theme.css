@@ -1,0 +1,218 @@
+/* Obsidian Atelier — Shared Font Declarations, Tokens & View Transitions */
+
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("/assets/fonts/newsreader-roman.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Newsreader";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/newsreader-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/assets/fonts/inter.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("/assets/fonts/jetbrains-mono.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "RishabhKRM";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/rishabhkrm.woff2") format("woff2");
+}
+
+:root,
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --font-serif: "Newsreader", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", "Nirmala UI", "Noto Sans Devanagari", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --bg: #000000;
+  --surface: #0B0B0D;
+  --surface-2: #121216;
+  --surface-hover: #141418;
+  --surface-active: #1D1D23;
+  --surface-elevated: #111115;
+  --surface-inset: #060608;
+  --border: #1F1F25;
+  --border-hover: #33333D;
+  --hairline: #17171C;
+  --top-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  --text: #F4F1EA;
+  --text-secondary: #A9A59D;
+  --text-muted: #7C7871;
+
+  --accent: #D8A979;
+  --accent-ink: #0A0908;
+  --accent-soft: rgba(216, 169, 121, 0.11);
+  --accent-border: rgba(216, 169, 121, 0.28);
+
+  --qr-plate: #F4F1EA;
+  --qr-ink: #141311;
+
+  --ok: #4ADE80;
+  --ok-soft: rgba(74, 222, 128, 0.12);
+  --ok-border: rgba(74, 222, 128, 0.34);
+
+  --warn: #FBBF24;
+  --warn-soft: rgba(251, 191, 36, 0.10);
+  --warn-border: rgba(251, 191, 36, 0.32);
+  --warn-ink: #FDE68A;
+
+  --danger: #FB7185;
+  --danger-soft: rgba(251, 113, 133, 0.11);
+  --danger-border: rgba(251, 113, 133, 0.28);
+  --danger-ink: #FECDD3;
+
+  --focus-ring: 0 0 0 3px rgba(216, 169, 121, 0.18);
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #EFECE6;
+  --surface: #F9F7F3;
+  --surface-2: #F2EFE8;
+  --surface-hover: #EBE7DF;
+  --surface-active: #E2DCD1;
+  --surface-elevated: #FCFBF8;
+  --surface-inset: #E8E3D9;
+  --border: #DAD4C9;
+  --border-hover: #C2BAAC;
+  --hairline: #E5E0D6;
+  --top-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+
+  --text: #161513;
+  --text-secondary: #4C4841;
+  --text-muted: #676259;
+
+  --accent: #8F5E32;
+  --accent-ink: #FCFBF8;
+  --accent-soft: rgba(143, 94, 50, 0.095);
+  --accent-border: rgba(143, 94, 50, 0.28);
+
+  --qr-plate: #F2EFE9;
+  --qr-ink: #161513;
+
+  --ok: #059669;
+  --ok-soft: #ECFDF5;
+  --ok-border: rgba(5, 150, 105, 0.30);
+
+  --warn: #B45309;
+  --warn-soft: #FFFBEB;
+  --warn-border: rgba(180, 83, 9, 0.30);
+  --warn-ink: #92400E;
+
+  --danger: #E11D48;
+  --danger-soft: #FFF1F2;
+  --danger-border: rgba(225, 29, 72, 0.28);
+  --danger-ink: #9F1239;
+
+  --focus-ring: 0 0 0 3px rgba(143, 94, 50, 0.16);
+}
+
+/* Room 1 layered constellation canvas & content stacking */
+.bg-mesh {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+body > .shell,
+body > .card {
+  position: relative;
+  z-index: 1;
+}
+
+/* Desktop-only cursor border-light sheen */
+.sheen-card {
+  position: relative;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sheen-card::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      240px circle at var(--mx, 50%) var(--my, 50%),
+      var(--accent-border),
+      transparent 72%
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    transition: opacity 200ms var(--ease-out);
+    z-index: 3;
+  }
+
+  .sheen-card:hover::before {
+    opacity: 1;
+  }
+}
+
+/* View Transitions circular radial wave */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+html.vt-running *,
+html.vt-running *::before,
+html.vt-running *::after {
+  transition: none !important;
+}
+
+html:not(.vt-running) body {
+  transition: background-color 240ms var(--ease-out), color 240ms var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

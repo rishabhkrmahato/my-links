@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#090b10" />
+  <meta name="theme-color" content="#000000" />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="google" content="notranslate" />
   <title>Link Maker · drrkm.pages.dev</title>
@@ -19,82 +19,32 @@
         var theme = saved === "light" || saved === "dark" ? saved : (osLight ? "light" : "dark");
         document.documentElement.dataset.theme = theme;
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute("content", theme === "light" ? "#f6f7f9" : "#090b10");
+        if (meta) meta.setAttribute("content", theme === "light" ? "#EFECE6" : "#000000");
       } catch (e) {}
     })();
   </script>
+  <link rel="stylesheet" href="/assets/theme.css" />
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #090b10;
-      --surface-1: #11151e;
-      --surface-2: #171c28;
-      --surface-hover: #1e2536;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-focus: rgba(56, 189, 248, 0.65);
-      --ink: #f8fafc;
-      --ink-muted: #94a3b8;
-      --ink-dim: #64748b;
-      --accent: #38bdf8;
-      --accent-ink: #04101c;
-      --accent-soft: rgba(56, 189, 248, 0.14);
-      --ok: #34d399;
-      --warn: #fbbf24;
-      --danger: #fb7185;
-      --radius-card: 18px;
+      --surface-1: var(--surface);
+      --ink: var(--text);
+      --ink-muted: var(--text-secondary);
+      --ink-dim: var(--text-muted);
+      --border-focus: var(--accent-border);
+      --radius-card: 20px;
       --radius-control: 12px;
       --radius-pill: 999px;
-      --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
-      --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --mono: var(--font-mono);
+      --sans: var(--font-sans);
+      --serif: var(--font-serif);
 
-      --shadow-card: 0 18px 44px -26px rgba(0, 0, 0, 0.72);
-      --shadow-btn: 0 2px 10px -2px rgba(56, 189, 248, 0.28);
-      --focus-ring: 0 0 0 3px rgba(56, 189, 248, 0.16);
-      --ok-soft: rgba(52, 211, 153, 0.12);
-      --ok-border: rgba(52, 211, 153, 0.34);
-      --warn-soft: rgba(251, 191, 36, 0.1);
-      --warn-border: rgba(251, 191, 36, 0.32);
-      --warn-ink: #fde68a;
-      --danger-soft: rgba(251, 113, 133, 0.11);
-      --danger-border: rgba(251, 113, 133, 0.28);
-      --danger-ink: #fecdd3;
-      --ambient-glow: radial-gradient(ellipse 85% 42% at 50% -12%, rgba(56, 189, 248, 0.12), transparent 72%);
-      --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      --shadow-card: var(--top-sheen);
+      --shadow-btn: none;
+      --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23A9A59D' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     }
 
     html[data-theme="light"] {
-      color-scheme: light;
-      --bg: #f6f7f9;
-      --surface-1: #ffffff;
-      --surface-2: #eef1f5;
-      --surface-hover: #e5eaf1;
-      --border: rgba(15, 23, 42, 0.09);
-      --border-focus: rgba(37, 99, 235, 0.55);
-      --ink: #0f172a;
-      --ink-muted: #475569;
-      --ink-dim: #64748b;
-      --accent: #2563eb;
-      --accent-ink: #ffffff;
-      --accent-soft: rgba(37, 99, 235, 0.1);
-      --ok: #059669;
-      --warn: #b45309;
-      --danger: #e11d48;
-
-      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.05), 0 12px 32px -16px rgba(15, 23, 42, 0.12);
-      --shadow-btn: 0 2px 10px -2px rgba(37, 99, 235, 0.32);
-      --focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.14);
-      --ok-soft: #ecfdf5;
-      --ok-border: rgba(5, 150, 105, 0.3);
-      --warn-soft: #fffbeb;
-      --warn-border: rgba(217, 119, 6, 0.3);
-      --warn-ink: #92400e;
-      --danger-soft: #fff1f2;
-      --danger-border: rgba(225, 29, 72, 0.28);
-      --danger-ink: #9f1239;
-      --ambient-glow: radial-gradient(ellipse 85% 42% at 50% -12%, rgba(37, 99, 235, 0.07), transparent 72%);
-      --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%234C4841' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -120,15 +70,6 @@
       line-height: 1.5;
       padding: 14px 14px calc(40px + env(safe-area-inset-bottom));
       -webkit-font-smoothing: antialiased;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background: var(--ambient-glow);
-      pointer-events: none;
-      z-index: 0;
     }
 
     .wrap {
@@ -159,12 +100,33 @@
     }
 
     .brand-dot {
-      width: 9px;
-      height: 9px;
+      position: relative;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       flex-shrink: 0;
       background: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-soft);
+      animation: dotBreathe 3.2s var(--ease-out) infinite;
+    }
+
+    .brand-dot::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent);
+      pointer-events: none;
+      animation: dotHalo 3.2s var(--ease-out) infinite;
+    }
+
+    @keyframes dotBreathe {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(0.9); opacity: 0.78; }
+    }
+
+    @keyframes dotHalo {
+      0% { transform: scale(0.9); opacity: 0.55; }
+      100% { transform: scale(2.4); opacity: 0; }
     }
 
     .brand-home {
@@ -183,6 +145,7 @@
       font-weight: 600;
       color: var(--accent);
       background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
       padding: 2px 8px;
       border-radius: var(--radius-pill);
     }
@@ -262,7 +225,7 @@
       align-items: center;
       min-height: 46px;
       background: var(--surface-2);
-      border: 1px solid transparent;
+      border: 1px solid var(--border);
       border-radius: var(--radius-control);
       padding: 4px 6px 4px 12px;
       gap: 6px;
@@ -274,7 +237,7 @@
     }
 
     .input-row-alias #aliasInput {
-      padding-left: 1px;
+      padding-left: 0;
     }
 
     .input-row-alias #randomBtn {
@@ -289,7 +252,7 @@
 
     html[data-theme="light"] .input-row:focus-within,
     html[data-theme="light"] select:focus {
-      background-color: #ffffff;
+      background-color: var(--surface-elevated);
     }
 
     .prefix {
@@ -328,7 +291,7 @@
       background-repeat: no-repeat;
       background-position: right 13px center;
       background-size: 15px 15px;
-      border: 1px solid transparent;
+      border: 1px solid var(--border);
       border-radius: var(--radius-control);
       padding: 10px 38px 10px 14px;
       line-height: 1.35;
@@ -355,7 +318,7 @@
       padding: 6px 12px;
       border-radius: var(--radius-pill);
       background: var(--surface-2);
-      border: 1px solid transparent;
+      border: 1px solid var(--border);
       color: var(--ink-muted);
       font-family: var(--sans);
       font-size: 0.8rem;
@@ -424,6 +387,7 @@
 
     .btn-secondary {
       background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
       color: var(--accent);
       min-height: 46px;
       padding: 0 16px;
@@ -462,6 +426,7 @@
 
     .btn-copy {
       background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
       color: var(--accent);
     }
 
@@ -582,7 +547,8 @@
       align-items: center;
       gap: 3px;
       padding: 3px;
-      background: var(--surface-2);
+      background: var(--surface-inset);
+      border: 1px solid var(--hairline);
       border-radius: var(--radius-control);
       min-width: 0;
     }
@@ -592,7 +558,7 @@
       align-items: center;
       gap: 6px;
       background: transparent;
-      border: none;
+      border: 1px solid transparent;
       color: var(--ink-muted);
       font-family: var(--sans);
       font-weight: 700;
@@ -607,13 +573,14 @@
     .tab:active { transform: scale(0.94); }
 
     .tab.active {
-      background: var(--surface-1);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
       color: var(--ink);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+      box-shadow: var(--top-sheen);
     }
 
     html[data-theme="light"] .tab.active {
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+      box-shadow: var(--top-sheen);
     }
 
     .count-pill {
@@ -667,7 +634,7 @@
 
     .item {
       background: var(--surface-2);
-      border: 1px solid transparent;
+      border: 1px solid var(--border);
       border-radius: 14px;
       padding: 13px 14px 12px;
       transition: border-color 0.15s ease, background-color 0.15s ease;
@@ -795,6 +762,7 @@
       margin: 0 auto 14px;
       border-radius: 14px;
       background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
       color: var(--accent);
       display: inline-flex;
       align-items: center;
@@ -802,8 +770,9 @@
     }
 
     .lock-title {
-      font-size: 1.18rem;
-      font-weight: 700;
+      font-family: var(--serif);
+      font-size: 1.38rem;
+      font-weight: 500;
       letter-spacing: -0.02em;
       color: var(--ink);
       margin-bottom: 6px;
@@ -862,7 +831,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(9, 11, 16, 0.76);
+      background: rgba(0, 0, 0, 0.72);
       backdrop-filter: blur(6px);
       display: none;
       place-items: center;
@@ -871,7 +840,7 @@
     }
 
     html[data-theme="light"] .modal-backdrop {
-      background: rgba(15, 23, 42, 0.48);
+      background: rgba(22, 21, 19, 0.44);
     }
 
     .modal-backdrop.open {
@@ -886,12 +855,12 @@
     .modal {
       width: 100%;
       max-width: 360px;
-      background: var(--surface-1);
+      background: var(--surface-elevated);
       border: 1px solid var(--border);
       border-radius: 22px;
       padding: 22px;
       text-align: center;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+      box-shadow: var(--top-sheen), 0 24px 64px rgba(0, 0, 0, 0.45);
     }
 
     .modal-head {
@@ -909,20 +878,19 @@
     }
 
     .qr-frame {
-      background: #ffffff;
+      background: var(--qr-plate);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 12px;
+      padding: 2px;
+      overflow: hidden;
       display: inline-block;
       margin-bottom: 14px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
     }
 
     .qr-frame canvas {
       display: block;
       width: 224px;
       height: 224px;
-      image-rendering: pixelated;
     }
 
     .modal-url {
@@ -969,7 +937,7 @@
 
     @keyframes cardMint {
       from { opacity: 0; transform: translateY(-8px) scale(0.98); border-color: var(--accent); }
-      to { opacity: 1; transform: none; border-color: transparent; }
+      to { opacity: 1; transform: none; border-color: var(--border); }
     }
 
     @keyframes fadeIn {
@@ -1026,7 +994,7 @@
         background: var(--surface-hover);
         color: var(--ink);
       }
-      .item:hover { border-color: var(--border); }
+      .item:hover { border-color: var(--border-hover); }
       .item-short:hover { text-decoration: underline; }
       .lock-back:hover { color: var(--accent); }
       .modal-url:hover { color: var(--accent); }
@@ -1065,6 +1033,9 @@
       *, *::before, *::after {
         animation: none !important;
         transition-duration: 0.01ms !important;
+      }
+      .brand-dot::after {
+        display: none;
       }
     }
   </style>
@@ -1111,7 +1082,7 @@
     </header>
 
     <!-- LOCK SCREEN -->
-    <section id="lockSection" class="card lock-card">
+    <section id="lockSection" class="card sheen-card lock-card">
       <div class="lock-head">
         <div class="lock-badge" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1141,7 +1112,7 @@
     <!-- MAIN APP -->
     <main id="appSection" class="hidden">
       <!-- CREATE / EDIT CARD -->
-      <section class="card composer-card">
+      <section class="card sheen-card composer-card">
         <div class="card-head">
           <span id="formHeading" class="card-title">Create Link</span>
           <button id="cancelEditBtn" class="btn btn-mini hidden" type="button">Cancel Edit</button>
@@ -1223,7 +1194,7 @@
       </section>
 
       <!-- LINKS LIST CARD -->
-      <section class="card library-card">
+      <section class="card sheen-card library-card">
         <div class="library-toolbar">
           <div class="segmented" role="tablist" aria-label="Link categories">
             <button id="tabKv" class="tab active" type="button" role="tab" aria-selected="true">
@@ -1278,73 +1249,32 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+  <script src="/assets/theme.js"></script>
+  <script src="/assets/qr.js"></script>
   <script>
     const BASE_URL = "https://drrkm.pages.dev";
     const TOKEN_KEY = "drrkm_maker_token_v1";
 
-    // === Theme Controller (respects OS theme, syncs across / and /maker) ===
-    const THEME_KEY = "drrkm_theme_v1";
+    // === Theme Controller (wired to shared DRRKM_THEME, syncs across tabs & redraws open QR) ===
     const themeBtn = document.getElementById("themeBtn");
-    const themeMeta = document.querySelector('meta[name="theme-color"]');
-    const osLightQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
 
-    function getOsTheme() {
-      return osLightQuery && osLightQuery.matches ? "light" : "dark";
-    }
-
-    function applyTheme(theme) {
-      const resolved = theme === "light" ? "light" : "dark";
-      document.documentElement.dataset.theme = resolved;
-      if (themeMeta) {
-        themeMeta.setAttribute("content", resolved === "light" ? "#f6f7f9" : "#090b10");
-      }
+    function syncThemeBtn(resolved) {
       if (themeBtn) {
         const nextLabel = resolved === "light" ? "Switch to dark mode" : "Switch to light mode";
         themeBtn.setAttribute("aria-label", nextLabel);
         themeBtn.setAttribute("title", nextLabel);
       }
+      const modalEl = document.getElementById("qrModal");
+      if (modalEl && modalEl.classList.contains("open") && activeQrUrl) {
+        drawMakerQr();
+      }
     }
-
-    function resolveCurrentTheme() {
-      try {
-        const saved = localStorage.getItem(THEME_KEY);
-        if (saved === "light" || saved === "dark") return saved;
-      } catch {}
-      return getOsTheme();
-    }
-
-    applyTheme(resolveCurrentTheme());
 
     if (themeBtn) {
-      themeBtn.addEventListener("click", () => {
-        const current = document.documentElement.dataset.theme === "light" ? "light" : "dark";
-        const next = current === "light" ? "dark" : "light";
-        applyTheme(next);
-        try {
-          if (next === getOsTheme()) {
-            localStorage.removeItem(THEME_KEY);
-          } else {
-            localStorage.setItem(THEME_KEY, next);
-          }
-        } catch {}
+      themeBtn.addEventListener("click", (e) => {
+        window.DRRKM_THEME.toggle(e);
       });
     }
-
-    if (osLightQuery) {
-      const onOsChange = () => {
-        try {
-          if (!localStorage.getItem(THEME_KEY)) applyTheme(getOsTheme());
-        } catch {
-          applyTheme(getOsTheme());
-        }
-      };
-      if (osLightQuery.addEventListener) osLightQuery.addEventListener("change", onOsChange);
-      else if (osLightQuery.addListener) osLightQuery.addListener(onOsChange);
-    }
-
-    window.addEventListener("storage", (e) => {
-      if (e.key === THEME_KEY) applyTheme(resolveCurrentTheme());
-    });
 
     const $ = (id) => document.getElementById(id);
 
@@ -1417,6 +1347,10 @@
     let activeQrUrl = "";
     let activeQrSlug = "link";
     let lastFocus = null;
+
+    syncThemeBtn(window.DRRKM_THEME.getTheme());
+    window.DRRKM_THEME.onChange(syncThemeBtn);
+    window.DRRKM_THEME.attachSheen(document.body, ".sheen-card");
 
     if (canShare) {
       saveShareBtn.classList.remove("hidden");
@@ -1629,295 +1563,19 @@
       }
     }
 
-    // === Pure-JS ISO/IEC 18004 QR Code Generator (Byte mode, EC Level M, V1–V10) ===
-    const QR = (() => {
-      const PARAMS = [
-        null,
-        [26, 10, 1, 16, 0, 0],
-        [44, 16, 1, 28, 0, 0],
-        [70, 26, 1, 44, 0, 0],
-        [100, 18, 2, 32, 0, 0],
-        [134, 24, 2, 43, 0, 0],
-        [172, 16, 4, 27, 0, 0],
-        [196, 18, 4, 31, 0, 0],
-        [242, 22, 2, 38, 2, 39],
-        [292, 22, 3, 36, 2, 37],
-        [346, 26, 4, 43, 1, 44],
-      ];
-      const ALIGN = [
-        [], [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34],
-        [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50],
-      ];
-      const VER_INFO = { 7: 0x07c94, 8: 0x085bc, 9: 0x09a99, 10: 0x0a4d3 };
-      const EXP = new Uint8Array(512);
-      const LOG = new Uint8Array(256);
-      let x = 1;
-      for (let i = 0; i < 255; i++) {
-        EXP[i] = x;
-        LOG[x] = i;
-        x <<= 1;
-        if (x & 0x100) x ^= 0x11d;
-      }
-      for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
-
-      const gfMul = (a, b) => (a && b ? EXP[LOG[a] + LOG[b]] : 0);
-
-      function rsEncode(data, ecLen) {
-        let poly = [1];
-        for (let i = 0; i < ecLen; i++) {
-          const nxt = new Array(poly.length + 1).fill(0);
-          const f = EXP[i];
-          for (let j = 0; j < poly.length; j++) {
-            nxt[j] ^= poly[j];
-            nxt[j + 1] ^= gfMul(poly[j], f);
-          }
-          poly = nxt;
-        }
-        const rem = new Array(ecLen).fill(0);
-        for (const b of data) {
-          const factor = b ^ rem.shift();
-          rem.push(0);
-          if (factor) {
-            for (let i = 0; i < ecLen; i++) rem[i] ^= gfMul(poly[i + 1], factor);
-          }
-        }
-        return rem;
-      }
-
-      function formatBits(mask) {
-        const data = mask;
-        let rem = data;
-        for (let i = 0; i < 10; i++) rem = (rem << 1) ^ (((rem >> 9) & 1) * 0x537);
-        return ((data << 10) | rem) ^ 0x5412;
-      }
-
-      function encode(text) {
-        const raw = new TextEncoder().encode(text);
-        const n = raw.length;
-        let ver = 0;
-        for (let v = 1; v <= 10; v++) {
-          const [, , g1b, g1d, g2b, g2d] = PARAMS[v];
-          const cap = g1b * g1d + g2b * g2d;
-          const cb = v < 10 ? 8 : 16;
-          if (4 + cb + n * 8 <= cap * 8) { ver = v; break; }
-        }
-        if (!ver) throw new Error("URL too long for QR");
-
-        const [, ecLen, g1b, g1d, g2b, g2d] = PARAMS[ver];
-        const cap = g1b * g1d + g2b * g2d;
-        const cb = ver < 10 ? 8 : 16;
-        const bits = [];
-        const push = (val, len) => {
-          for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
-        };
-
-        push(0b0100, 4);
-        push(n, cb);
-        for (const b of raw) push(b, 8);
-        push(0, Math.min(4, cap * 8 - bits.length));
-        while (bits.length % 8) bits.push(0);
-
-        const cw = [];
-        for (let i = 0; i < bits.length; i += 8) {
-          let v = 0;
-          for (let j = 0; j < 8; j++) v = (v << 1) | bits[i + j];
-          cw.push(v);
-        }
-        for (let tog = 0; cw.length < cap; tog ^= 1) cw.push(tog ? 0x11 : 0xec);
-
-        const bData = [], bEc = [];
-        let idx = 0;
-        for (let i = 0; i < g1b; i++) {
-          const blk = cw.slice(idx, idx + g1d); idx += g1d;
-          bData.push(blk); bEc.push(rsEncode(blk, ecLen));
-        }
-        for (let i = 0; i < g2b; i++) {
-          const blk = cw.slice(idx, idx + g2d); idx += g2d;
-          bData.push(blk); bEc.push(rsEncode(blk, ecLen));
-        }
-
-        const finalCw = [];
-        const maxD = Math.max(...bData.map((b) => b.length));
-        for (let i = 0; i < maxD; i++) {
-          for (const b of bData) if (i < b.length) finalCw.push(b[i]);
-        }
-        for (let i = 0; i < ecLen; i++) {
-          for (const b of bEc) finalCw.push(b[i]);
-        }
-
-        const size = 17 + 4 * ver;
-        const grid = Array.from({ length: size }, () => new Uint8Array(size));
-        const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
-        const setFunc = (r, c, val) => { grid[r][c] = val ? 1 : 0; isFunc[r][c] = 1; };
-
-        const drawFinder = (r0, c0) => {
-          for (let dr = -1; dr <= 7; dr++) {
-            for (let dc = -1; dc <= 7; dc++) {
-              const r = r0 + dr, c = c0 + dc;
-              if (r >= 0 && r < size && c >= 0 && c < size) {
-                const inOut = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
-                const onB = dr === 0 || dr === 6 || dc === 0 || dc === 6;
-                const inC = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
-                setFunc(r, c, inOut && (onB || inC));
-              }
-            }
-          }
-        };
-        drawFinder(0, 0);
-        drawFinder(0, size - 7);
-        drawFinder(size - 7, 0);
-
-        for (let i = 8; i < size - 8; i++) {
-          setFunc(6, i, i % 2 === 0);
-          setFunc(i, 6, i % 2 === 0);
-        }
-
-        const pos = ALIGN[ver];
-        if (pos.length) {
-          const last = pos[pos.length - 1];
-          for (const r0 of pos) {
-            for (const c0 of pos) {
-              if ((r0 === 6 && c0 === 6) || (r0 === 6 && c0 === last) || (r0 === last && c0 === 6)) continue;
-              for (let dr = -2; dr <= 2; dr++) {
-                for (let dc = -2; dc <= 2; dc++) {
-                  setFunc(r0 + dr, c0 + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
-                }
-              }
-            }
-          }
-        }
-
-        for (let i = 0; i < 9; i++) {
-          if (i !== 6) { setFunc(8, i, 0); setFunc(i, 8, 0); }
-        }
-        for (let i = 0; i < 8; i++) {
-          setFunc(8, size - 1 - i, 0);
-          setFunc(size - 1 - i, 8, 0);
-        }
-        setFunc(size - 8, 8, 1);
-
-        if (ver >= 7) {
-          const vb = VER_INFO[ver];
-          for (let i = 0; i < 18; i++) {
-            const bit = (vb >> i) & 1;
-            const r = Math.floor(i / 3), c = size - 11 + (i % 3);
-            setFunc(r, c, bit);
-            setFunc(c, r, bit);
-          }
-        }
-
-        const dataBits = [];
-        for (const byte of finalCw) {
-          for (let i = 7; i >= 0; i--) dataBits.push((byte >> i) & 1);
-        }
-
-        let bi = 0, up = true;
-        for (let col = size - 1; col > 0; col -= 2) {
-          if (col === 6) col--;
-          for (let step = 0; step < size; step++) {
-            const r = up ? size - 1 - step : step;
-            for (let dc = 0; dc >= -1; dc--) {
-              const c = col + dc;
-              if (!isFunc[r][c]) grid[r][c] = bi < dataBits.length ? dataBits[bi++] : 0;
-            }
-          }
-          up = !up;
-        }
-
-        const maskCond = (m, r, c) => {
-          switch (m) {
-            case 0: return (r + c) % 2 === 0;
-            case 1: return r % 2 === 0;
-            case 2: return c % 3 === 0;
-            case 3: return (r + c) % 3 === 0;
-            case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
-            case 5: return ((r * c) % 2) + ((r * c) % 3) === 0;
-            case 6: return (((r * c) % 2) + ((r * c) % 3)) % 2 === 0;
-            default: return (((r + c) % 2) + ((r * c) % 3)) % 2 === 0;
-          }
-        };
-
-        const coords1 = [
-          [8, 0], [8, 1], [8, 2], [8, 3], [8, 4], [8, 5], [8, 7], [8, 8],
-          [7, 8], [5, 8], [4, 8], [3, 8], [2, 8], [1, 8], [0, 8],
-        ];
-
-        const score = (mat) => {
-          let pen = 0, dark = 0;
-          for (let r = 0; r < size; r++) {
-            let run = 1;
-            dark += mat[r][0];
-            for (let c = 1; c < size; c++) {
-              dark += mat[r][c];
-              if (mat[r][c] === mat[r][c - 1]) run++;
-              else { if (run >= 5) pen += run - 2; run = 1; }
-            }
-            if (run >= 5) pen += run - 2;
-          }
-          for (let c = 0; c < size; c++) {
-            let run = 1;
-            for (let r = 1; r < size; r++) {
-              if (mat[r][c] === mat[r - 1][c]) run++;
-              else { if (run >= 5) pen += run - 2; run = 1; }
-            }
-            if (run >= 5) pen += run - 2;
-          }
-          for (let r = 0; r < size - 1; r++) {
-            for (let c = 0; c < size - 1; c++) {
-              const v = mat[r][c];
-              if (v === mat[r][c + 1] && v === mat[r + 1][c] && v === mat[r + 1][c + 1]) pen += 3;
-            }
-          }
-          pen += Math.floor(Math.abs(dark * 20 - size * size * 10) / (size * size)) * 10;
-          return pen;
-        };
-
-        let bestMat = null, bestPen = Infinity;
-        for (let m = 0; m < 8; m++) {
-          const mat = grid.map((row) => new Uint8Array(row));
-          for (let r = 0; r < size; r++) {
-            for (let c = 0; c < size; c++) {
-              if (!isFunc[r][c] && maskCond(m, r, c)) mat[r][c] ^= 1;
-            }
-          }
-          const fb = formatBits(m);
-          for (let i = 0; i < 15; i++) {
-            const [r, c] = coords1[i];
-            mat[r][c] = (fb >> (14 - i)) & 1;
-          }
-          for (let i = 0; i < 7; i++) mat[size - 1 - i][8] = (fb >> (14 - i)) & 1;
-          for (let i = 0; i < 8; i++) mat[8][size - 8 + i] = (fb >> (7 - i)) & 1;
-          const p = score(mat);
-          if (p < bestPen) { bestPen = p; bestMat = mat; }
-        }
-        return bestMat;
-      }
-
-      function drawToCanvas(canvas, text) {
-        const mat = encode(text);
-        const n = mat.length;
-        const quiet = 4;
-        const total = n + quiet * 2;
-        const px = 448;
-        const scale = Math.floor(px / total);
-        const actual = scale * total;
-        canvas.width = actual;
-        canvas.height = actual;
-        const ctx = canvas.getContext("2d");
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 0, actual, actual);
-        ctx.fillStyle = "#000000";
-        for (let r = 0; r < n; r++) {
-          for (let c = 0; c < n; c++) {
-            if (mat[r][c]) {
-              ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
-            }
-          }
-        }
-      }
-
-      return { drawToCanvas };
-    })();
+    // === Offline EC-H QR Rendering (uses shared window.DRRKM_QR) ===
+    function drawMakerQr() {
+      if (!activeQrUrl) return;
+      const cs = getComputedStyle(document.documentElement);
+      const bg = cs.getPropertyValue("--qr-plate").trim() || "#F4F1EA";
+      const fg = cs.getPropertyValue("--qr-ink").trim() || "#141311";
+      window.DRRKM_QR.drawToCanvas(qrCanvas, activeQrUrl, {
+        bg,
+        fg,
+        badge: "RKM",
+        sizePx: 448,
+      });
+    }
 
     function getModalFocusables() {
       const modalBox = qrModal.querySelector(".modal");
@@ -1961,7 +1619,7 @@
         qrTitle.textContent = info.pathLabel;
         qrUrlEl.textContent = info.fullUrl;
         qrUrlEl.href = info.fullUrl;
-        QR.drawToCanvas(qrCanvas, activeQrUrl);
+        drawMakerQr();
         qrModal.classList.add("open");
         qrCloseBtn.focus();
       } catch (e) {

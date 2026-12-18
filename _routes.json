@@ -17,6 +17,7 @@
     "/mail/*",
     "/maker",
     "/maker/*",
+    "/assets/*",
     "/gh/*",
     "/io/*",
     "/_assets/favicon",

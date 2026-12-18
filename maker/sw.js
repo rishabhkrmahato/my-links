@@ -1,4 +1,4 @@
-const CACHE_NAME = "drrkm-maker-v10";
+const CACHE_NAME = "drrkm-maker-v11";
 const SHELL_FILES = [
   "/maker/",
   "/maker/index.html",
@@ -7,7 +7,14 @@ const SHELL_FILES = [
   "/maker/icon-192.png",
   "/maker/icon-512.png",
   "/maker/icon-maskable-192.png",
-  "/maker/icon-maskable-512.png"
+  "/maker/icon-maskable-512.png",
+  "/assets/theme.css",
+  "/assets/theme.js",
+  "/assets/qr.js",
+  "/assets/fonts/newsreader-roman.woff2",
+  "/assets/fonts/newsreader-italic.woff2",
+  "/assets/fonts/inter.woff2",
+  "/assets/fonts/jetbrains-mono.woff2"
 ];
 
 self.addEventListener("install", (event) => {
@@ -32,7 +39,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  if (url.pathname.startsWith("/maker/")) {
+  if (url.pathname.startsWith("/maker/") || url.pathname.startsWith("/assets/")) {
     const cacheable = !url.search;
     event.respondWith(
       fetch(event.request)
@@ -45,7 +52,7 @@ self.addEventListener("fetch", (event) => {
         })
         .catch(() =>
           (cacheable ? caches.match(event.request) : Promise.resolve(null))
-            .then((r) => r || caches.match("/maker/index.html"))
+            .then((r) => r || (url.pathname.startsWith("/maker/") ? caches.match("/maker/index.html") : Response.error()))
         )
     );
   }

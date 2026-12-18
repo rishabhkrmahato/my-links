@@ -41,6 +41,7 @@ BASE_EXCLUDES = [
     "/mail/*",
     "/maker",
     "/maker/*",
+    "/assets/*",
 ]
 
 SECTION_RE = re.compile(r"^#\s*---\s*(.+?)\s*---\s*$")

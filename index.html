@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#090b10" />
+  <meta name="theme-color" content="#000000" />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="google" content="notranslate" />
   <title>Dr. Rishabh Kumar Mahato · drrkm.pages.dev</title>
@@ -16,95 +16,22 @@
         var theme = saved === "light" || saved === "dark" ? saved : (osLight ? "light" : "dark");
         document.documentElement.dataset.theme = theme;
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute("content", theme === "light" ? "#f6f7f9" : "#090b10");
+        if (meta) meta.setAttribute("content", theme === "light" ? "#EFECE6" : "#000000");
       } catch (e) {}
     })();
   </script>
+  <link rel="stylesheet" href="/assets/theme.css" />
   <style>
-    :root {
-      color-scheme: dark;
-      --bg: #090b10;
-      --surface-1: #11151e;
-      --surface-2: #171c28;
-      --surface-hover: #1e2536;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-focus: rgba(56, 189, 248, 0.65);
-      --ink: #f8fafc;
-      --ink-muted: #94a3b8;
-      --ink-dim: #64748b;
-      --accent: #38bdf8;
-      --accent-ink: #04101c;
-      --accent-soft: rgba(56, 189, 248, 0.14);
-      --ok: #34d399;
-      --warn: #fbbf24;
-      --danger: #fb7185;
-      --radius-card: 18px;
-      --radius-control: 12px;
-      --radius-pill: 999px;
-      --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
-      --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-
-      --shadow-card: 0 18px 44px -26px rgba(0, 0, 0, 0.72);
-      --shadow-btn: 0 2px 10px -2px rgba(56, 189, 248, 0.28);
-      --focus-ring: 0 0 0 3px rgba(56, 189, 248, 0.16);
-      --ok-soft: rgba(52, 211, 153, 0.12);
-      --ok-border: rgba(52, 211, 153, 0.34);
-      --warn-soft: rgba(251, 191, 36, 0.1);
-      --warn-border: rgba(251, 191, 36, 0.32);
-      --warn-ink: #fde68a;
-      --danger-soft: rgba(251, 113, 133, 0.11);
-      --danger-border: rgba(251, 113, 133, 0.28);
-      --danger-ink: #fecdd3;
-      --ambient-glow: radial-gradient(ellipse 85% 42% at 50% -12%, rgba(56, 189, 248, 0.12), transparent 72%);
-    }
-
-    html[data-theme="light"] {
-      color-scheme: light;
-      --bg: #f6f7f9;
-      --surface-1: #ffffff;
-      --surface-2: #eef1f5;
-      --surface-hover: #e5eaf1;
-      --border: rgba(15, 23, 42, 0.09);
-      --border-focus: rgba(37, 99, 235, 0.55);
-      --ink: #0f172a;
-      --ink-muted: #475569;
-      --ink-dim: #64748b;
-      --accent: #2563eb;
-      --accent-ink: #ffffff;
-      --accent-soft: rgba(37, 99, 235, 0.1);
-      --ok: #059669;
-      --warn: #b45309;
-      --danger: #e11d48;
-
-      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.05), 0 12px 32px -16px rgba(15, 23, 42, 0.12);
-      --shadow-btn: 0 2px 10px -2px rgba(37, 99, 235, 0.32);
-      --focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.14);
-      --ok-soft: #ecfdf5;
-      --ok-border: rgba(5, 150, 105, 0.3);
-      --warn-soft: #fffbeb;
-      --warn-border: rgba(217, 119, 6, 0.3);
-      --warn-ink: #92400e;
-      --danger-soft: #fff1f2;
-      --danger-border: rgba(225, 29, 72, 0.28);
-      --danger-ink: #9f1239;
-      --ambient-glow: radial-gradient(ellipse 85% 42% at 50% -12%, rgba(37, 99, 235, 0.07), transparent 72%);
-    }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
 
-    a, button, input, select {
+    a, button, input {
       -webkit-tap-highlight-color: transparent;
     }
 
     button:focus-visible,
     a:focus-visible,
-    .chip:focus-visible,
-    .icon-btn:focus-visible,
-    .qr-tab:focus-visible,
-    .top-btn:focus-visible {
+    input:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 2px;
     }
@@ -112,1108 +39,992 @@
     body {
       min-height: 100dvh;
       background: var(--bg);
-      color: var(--ink);
-      font-family: var(--sans);
+      color: var(--text);
+      font-family: var(--font-sans);
       line-height: 1.5;
-      padding: 20px 16px calc(48px + env(safe-area-inset-bottom));
+      padding: 20px 18px calc(52px + env(safe-area-inset-bottom));
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background: var(--ambient-glow);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .wrap {
+    .shell {
       position: relative;
-      z-index: 1;
-      max-width: 1040px;
+      max-width: 980px;
       margin: 0 auto;
+      transition: transform 280ms var(--ease-out), filter 280ms var(--ease-out), opacity 280ms var(--ease-out);
+      transform-origin: center top;
     }
 
-    /* Single-Row Topbar & Clean Identity Header */
-    .hero-header {
-      margin-bottom: 20px;
-      animation: cardEnter 340ms var(--spring) 0ms backwards;
+    body.modal-depth-open .shell {
+      transform: scale(0.984);
+      filter: blur(5px);
+      opacity: 0.72;
+      pointer-events: none;
     }
 
+    /* Top Utility Bar */
     .topbar {
       display: flex;
-      flex-wrap: nowrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 12px;
+      margin-bottom: 18px;
+      animation: fadeRise 320ms var(--ease-out) both;
     }
 
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text);
+      letter-spacing: -0.01em;
       min-width: 0;
-      font-family: var(--mono);
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .brand span:last-child {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
     }
 
     .brand-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      background: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-soft);
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .status-pill {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--ink-muted);
-      background: var(--surface-1);
-      border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
-      line-height: 1.3;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .icon-btn {
-      width: 36px;
-      height: 36px;
-      padding: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: var(--radius-control);
-      background: var(--surface-1);
-      border: 1px solid var(--border);
-      color: var(--ink-muted);
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease, transform 0.22s var(--spring);
-    }
-
-    .icon-btn:active { transform: scale(0.94); }
-    .theme-btn svg { transition: transform 0.22s var(--spring); }
-    .theme-btn:active svg { transform: rotate(-18deg) scale(0.92); }
-    .theme-btn .icon-moon { display: none; }
-    html[data-theme="light"] .theme-btn .icon-sun { display: none; }
-    html[data-theme="light"] .theme-btn .icon-moon { display: block; }
-
-    .hero-identity h1 {
-      font-size: clamp(1.48rem, 3.8vw, 1.95rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-      color: var(--ink);
-      margin-bottom: 4px;
-      text-wrap: balance;
-    }
-
-    .id-sub {
-      font-size: 0.88rem;
-      color: var(--ink-muted);
-      text-wrap: pretty;
-    }
-
-    .id-sub .handle {
-      font-family: var(--mono);
-      color: var(--ink);
-      font-size: 0.82rem;
-      font-weight: 600;
-    }
-
-    /* Tier 1 — Two Undisputed Heroes (/web & /gh) */
-    .spotlight-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .spotlight-card {
       position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 18px 18px 16px;
-      border-radius: var(--radius-card);
-      background: var(--surface-1);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-card);
-      overflow: hidden;
-      transition: border-color 0.18s ease, transform 0.22s var(--spring), box-shadow 0.18s ease;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+      animation: dotBreathe 3.2s var(--ease-out) infinite;
     }
 
-    .spotlight-card.hero-enter-1 { animation: cardEnter 340ms var(--spring) 50ms backwards; }
-    .spotlight-card.hero-enter-2 { animation: cardEnter 340ms var(--spring) 95ms backwards; }
-
-    .spotlight-card::after,
-    .project-card::after {
+    .brand-dot::after {
       content: "";
       position: absolute;
       inset: 0;
-      border-radius: inherit;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent);
       pointer-events: none;
-      opacity: 0;
-      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), var(--spot-glow, var(--accent-soft)), transparent 70%);
-      transition: opacity 0.2s ease;
-      z-index: 0;
+      animation: dotHalo 3.2s var(--ease-out) infinite;
     }
 
-    .spotlight-card.spot-web {
-      --spot-accent: #34d399;
-      --spot-soft: rgba(52, 211, 153, 0.14);
-      --spot-border: rgba(52, 211, 153, 0.45);
-      --spot-glow: rgba(52, 211, 153, 0.15);
-      background: linear-gradient(155deg, rgba(16, 185, 129, 0.08) 0%, var(--surface-1) 66%);
-      border-color: rgba(52, 211, 153, 0.24);
+    @keyframes dotBreathe {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(0.9); opacity: 0.78; }
     }
 
-    html[data-theme="light"] .spotlight-card.spot-web {
-      --spot-accent: #059669;
-      --spot-soft: rgba(5, 150, 105, 0.1);
-      --spot-border: rgba(5, 150, 105, 0.42);
-      --spot-glow: rgba(5, 150, 105, 0.11);
-      background: linear-gradient(155deg, #ecfdf5 0%, var(--surface-1) 68%);
-      border-color: rgba(5, 150, 105, 0.24);
+    @keyframes dotHalo {
+      0% { transform: scale(0.9); opacity: 0.55; }
+      100% { transform: scale(2.4); opacity: 0; }
     }
 
-    .spotlight-card.spot-gh {
-      --spot-accent: #a78bfa;
-      --spot-soft: rgba(167, 139, 250, 0.14);
-      --spot-border: rgba(167, 139, 250, 0.45);
-      --spot-glow: rgba(167, 139, 250, 0.15);
-      background: linear-gradient(155deg, rgba(139, 92, 246, 0.09) 0%, var(--surface-1) 66%);
-      border-color: rgba(167, 139, 250, 0.24);
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
     }
 
-    html[data-theme="light"] .spotlight-card.spot-gh {
-      --spot-accent: #7c3aed;
-      --spot-soft: rgba(124, 58, 237, 0.1);
-      --spot-border: rgba(124, 58, 237, 0.4);
-      --spot-glow: rgba(124, 58, 237, 0.1);
-      background: linear-gradient(155deg, #f5f3ff 0%, var(--surface-1) 68%);
-      border-color: rgba(124, 58, 237, 0.22);
+    .clock-pill {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--top-sheen);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
-    .spot-top {
+    .theme-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--top-sheen);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 160ms ease, background-color 160ms ease, transform 200ms var(--spring);
+    }
+
+    .theme-pill:active { transform: scale(0.95); }
+    .theme-pill .icon-moon { display: none; }
+    html[data-theme="light"] .theme-pill .icon-sun { display: none; }
+    html[data-theme="light"] .theme-pill .icon-moon { display: block; }
+
+    /* Hero Bento */
+    .hero-bento {
+      display: grid;
+      grid-template-columns: 1.54fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+      animation: fadeRise 360ms var(--ease-out) 40ms backwards;
+    }
+
+    .bento-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--top-sheen);
+    }
+
+    .hero-identity {
+      padding: 24px 26px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .identity-grid {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      column-gap: 18px;
+      row-gap: 6px;
+      align-items: center;
+    }
+
+    .avatar-medallion {
+      grid-row: 1 / 3;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      box-shadow: var(--top-sheen);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .avatar-medallion img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .avatar-fallback {
+      display: none;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      padding-left: 0.12em;
+    }
+
+    .avatar-medallion.is-fallback img { display: none; }
+    .avatar-medallion.is-fallback .avatar-fallback { display: block; }
+
+    .identity-copy {
+      grid-column: 2;
+      grid-row: 1;
+      min-width: 0;
+    }
+
+    .handle-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      text-transform: none;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 999px;
+      padding: 2px 10px;
+      margin-bottom: 7px;
+      text-decoration: none;
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+
+    .identity-copy h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.56rem, 2.8vw, 2.02rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      color: var(--text);
+      text-wrap: balance;
+    }
+
+    .hero-tagline {
+      grid-column: 2;
+      grid-row: 2;
+      display: block;
+      min-height: 24px;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.48;
+    }
+
+    .tagline-caret {
+      display: inline-block;
+      width: 1.5px;
+      height: 1.05em;
+      background: var(--accent);
+      margin-left: 3px;
+      vertical-align: -2px;
+      animation: caretBlink 1s steps(1) infinite;
+    }
+
+    @keyframes caretBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .hero-meta {
+      padding-top: 14px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .route-count-meta {
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Right Primary Stack (2 Flush Doors) */
+    .primary-stack {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      overflow: hidden;
+    }
+
+    .primary-door {
+      position: relative;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      transition: background-color 160ms ease;
+    }
+
+    .primary-door + .primary-door {
+      border-top: 1px solid var(--hairline);
+    }
+
+    .primary-door.is-featured {
+      background:
+        radial-gradient(circle at 100% 0%, var(--accent-soft), transparent 64%),
+        var(--surface);
+    }
+
+    .door-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .door-lead {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    html[data-theme="dark"] .brand-host {
+      --brand-hue: var(--brand-dark, var(--accent));
+    }
+
+    html[data-theme="light"] .brand-host {
+      --brand-hue: var(--brand-light, var(--accent));
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
+    }
+
+    .primary-door.is-featured .brand-icon {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .door-title {
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      font-weight: 500;
+      line-height: 1.18;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .door-sub {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      line-height: 1.35;
+      margin-top: 2px;
+    }
+
+    .door-foot {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 5px;
+      min-width: 0;
     }
 
-    .spot-kicker {
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--spot-accent, var(--accent));
-    }
-
-    .spot-arrow,
-    .card-arrow {
-      font-family: var(--mono);
-      font-size: 0.84rem;
-      color: var(--ink-dim);
-      transition: color 0.15s ease, transform 0.22s var(--spring);
+    .door-slug {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 2px 8px;
+      border-radius: 999px;
       flex-shrink: 0;
     }
 
-    .spot-title,
-    .project-title {
-      display: inline-block;
-      font-size: 1.12rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-      text-decoration: none;
-      margin-bottom: 3px;
+    .door-domain {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+      min-width: 0;
     }
 
-    .spot-title::after,
-    .project-title::after,
-    .alias-primary::after {
+    /* Stretched Real Anchor Overlay */
+    .card-link {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .card-link::after {
       content: "";
       position: absolute;
       inset: 0;
       z-index: 1;
     }
 
-    .spot-tagline,
-    .project-tagline {
-      font-size: 0.81rem;
-      color: var(--ink-muted);
-      line-height: 1.4;
-      margin-bottom: 6px;
+    .card-arrow {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: transform 200ms var(--spring), color 160ms ease;
     }
 
-    .dest-line,
-    .route-dest {
-      font-family: var(--mono);
-      font-size: 0.76rem;
-      color: var(--ink-muted);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+    .card-actions {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
-    .target-host {
-      color: var(--ink);
-      font-weight: 600;
+    .act-btn {
+      height: 28px;
+      padding: 0 9px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease, transform 180ms var(--spring);
     }
 
-    .target-path { color: var(--ink-muted); }
+    .act-btn:active { transform: scale(0.93); }
 
-    .spot-foot {
+    .act-btn.copied {
+      background: var(--ok-soft);
+      border-color: var(--ok-border);
+      color: var(--ok);
+    }
+
+    .act-btn svg {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+    }
+
+    /* Control Dock + Contextual Jump Strip */
+    .dock-wrap {
+      margin-bottom: 24px;
+      animation: fadeRise 360ms var(--ease-out) 80ms backwards;
+    }
+
+    .control-dock {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-    }
-
-    .spot-path {
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--spot-accent, var(--accent));
-      background: var(--spot-soft, var(--accent-soft));
-      padding: 3px 9px;
-      border-radius: var(--radius-pill);
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    /* Tier 2 — Command Bar + Wildcard Modes + 1-Tap Category Chips */
-    .router-card {
-      background: var(--surface-1);
+      gap: 12px;
+      padding: 8px;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-card);
-      padding: 13px 16px 12px;
-      margin-bottom: 12px;
-      box-shadow: var(--shadow-card);
-      animation: cardEnter 340ms var(--spring) 135ms backwards;
+      border-radius: 18px;
+      box-shadow: var(--top-sheen);
     }
 
-    .cmd-modes {
-      display: flex;
+    .dock-tabs {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-inset);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      padding: 3px;
+      flex-shrink: 0;
+    }
+
+    .tab-indicator {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      left: 0;
+      border-radius: 9px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      box-shadow: var(--top-sheen);
+      pointer-events: none;
+      transition: transform 280ms var(--spring), width 280ms var(--spring);
+      z-index: 0;
+    }
+
+    .dock-tab {
+      position: relative;
+      z-index: 1;
+      height: 32px;
+      padding: 0 11px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      border-radius: 9px;
+      display: inline-flex;
       align-items: center;
       gap: 6px;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-      margin-bottom: 10px;
-      padding: 1px 0;
-    }
-
-    .cmd-modes::-webkit-scrollbar { display: none; }
-
-    .mode-pill {
-      min-height: 30px;
-      padding: 4px 11px;
-      border-radius: var(--radius-pill);
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--ink-muted);
-      font-family: var(--mono);
-      font-size: 0.74rem;
-      font-weight: 700;
-      white-space: nowrap;
-      flex-shrink: 0;
       cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.22s var(--spring);
+      white-space: nowrap;
+      transition: color 160ms ease;
     }
 
-    .mode-pill:active { transform: scale(0.94); }
+    .dock-tab.active {
+      color: var(--text);
+    }
 
-    .mode-pill.active {
-      background: var(--accent-soft);
-      border-color: var(--border-focus);
+    .dock-tab-count {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dock-tab.active .dock-tab-count {
       color: var(--accent);
     }
 
-    .cmd-form {
-      display: flex;
-      gap: 8px;
-      align-items: stretch;
-    }
-
-    .cmd-actions {
-      display: flex;
-      align-items: stretch;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .cmd-actions .btn-mini {
-      min-height: 46px;
-      padding: 0 12px;
-      font-size: 0.78rem;
-      border-radius: var(--radius-control);
-    }
-
-    .cmd-bar {
+    .dock-search {
       flex: 1;
+      min-width: 0;
       display: flex;
       align-items: center;
-      min-height: 46px;
+      gap: 8px;
+      height: 38px;
+      padding: 0 10px 0 12px;
       background: var(--surface-2);
-      border: 1px solid transparent;
-      border-radius: var(--radius-control);
-      padding: 4px 8px 4px 12px;
-      gap: 0;
-      min-width: 0;
-      transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: border-color 160ms ease, box-shadow 160ms ease;
     }
 
-    .cmd-bar:focus-within {
-      border-color: var(--border-focus);
+    .dock-search:focus-within {
+      border-color: var(--accent-border);
       box-shadow: var(--focus-ring);
     }
 
-    html[data-theme="light"] .cmd-bar:focus-within {
-      background-color: #ffffff;
-    }
-
-    .cmd-host {
-      font-family: var(--mono);
-      font-size: 0.84rem;
-      color: var(--ink-dim);
+    .dock-search-icon {
+      color: var(--text-muted);
       flex-shrink: 0;
-      user-select: none;
     }
 
-    .cmd-input {
+    .dock-input {
       flex: 1;
       min-width: 0;
       background: transparent;
       border: none;
       outline: none;
-      font-family: var(--mono);
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--ink);
-      padding: 8px 4px 8px 1px;
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
       caret-color: var(--accent);
     }
 
-    .cmd-input::placeholder {
-      color: var(--ink-dim);
-      font-weight: 400;
-      opacity: 0.85;
+    .dock-input:focus-visible { outline: none; }
+
+    .dock-input::placeholder {
+      font-family: var(--font-sans);
+      color: var(--text-muted);
     }
 
     .clear-btn {
-      width: 28px;
-      height: 28px;
-      border: none;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
+      border: none;
       background: transparent;
-      color: var(--ink-muted);
-      font-size: 1.15rem;
+      color: var(--text-muted);
+      font-size: 1rem;
       line-height: 1;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
-      margin-right: 2px;
-      transition: background 0.15s ease, color 0.15s ease, transform 0.22s var(--spring);
     }
 
-    .clear-btn:active { transform: scale(0.9); }
-
-    .kbd {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      color: var(--ink-dim);
-      background: var(--surface-1);
+    .kbd-slash {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 3px 8px;
-      margin-left: 4px;
-      flex-shrink: 0;
+      border-radius: 6px;
+      padding: 2px 7px;
       user-select: none;
+      flex-shrink: 0;
     }
 
-    .cmd-hint {
-      margin-top: 9px;
+    /* Contextual Jump Strip */
+    .jump-strip {
+      margin-top: 8px;
+      padding: 9px 12px;
+      background: var(--surface);
+      border: 1px solid var(--accent-border);
+      border-radius: 14px;
+      box-shadow: var(--top-sheen);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      flex-wrap: wrap;
-      font-size: 0.74rem;
-      color: var(--ink-dim);
-      font-family: var(--mono);
     }
 
-    .cmd-hint strong {
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    /* 1-Tap Category Chips */
-    .cat-chips {
+    .jump-link {
+      flex: 1;
+      min-width: 0;
       display: flex;
       align-items: center;
-      flex-wrap: nowrap;
-      gap: 7px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-      padding: 2px 0 6px;
-      margin-bottom: 18px;
-      animation: cardEnter 340ms var(--spring) 135ms backwards;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      overflow: hidden;
     }
 
-    .cat-chips::-webkit-scrollbar { display: none; }
-
-    .chip {
-      min-height: 36px;
-      padding: 6px 13px;
-      border-radius: var(--radius-pill);
-      background: var(--surface-1);
-      border: 1px solid var(--border);
-      color: var(--ink-muted);
-      font-family: var(--sans);
-      font-size: 0.8rem;
-      font-weight: 600;
-      white-space: nowrap;
-      flex-shrink: 0;
-      cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.22s var(--spring);
-    }
-
-    .chip:active { transform: scale(0.94); }
-
-    .chip.active {
-      background: var(--accent-soft);
-      border-color: var(--border-focus);
+    .jump-kind {
+      font-size: 0.68rem;
+      font-weight: 500;
       color: var(--accent);
-      animation: popBounce 240ms var(--spring);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 2px 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
     }
 
-    /* Buttons */
-    .btn {
-      position: relative;
-      z-index: 2;
+    .jump-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--text-secondary);
+    }
+
+    .jump-text strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .jump-actions {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
       gap: 6px;
-      padding: 10px 14px;
-      border-radius: var(--radius-control);
-      font-family: var(--sans);
-      font-size: 0.86rem;
-      font-weight: 700;
-      border: 1px solid transparent;
-      cursor: pointer;
-      text-decoration: none;
-      transition: transform 0.22s var(--spring), filter 0.15s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-      white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    .btn:active { transform: scale(0.94); }
-
-    .btn-primary {
-      min-height: 46px;
-      padding: 0 18px;
-      background: var(--accent);
-      color: var(--accent-ink);
-      box-shadow: var(--shadow-btn);
+    /* Symmetrical Bands */
+    .band {
+      margin-bottom: 28px;
+      animation: fadeRise 360ms var(--ease-out) 120ms backwards;
     }
 
-    .btn-ghost {
-      background: var(--surface-2);
-      border-color: var(--border);
-      color: var(--ink-muted);
-    }
-
-    .btn-copy {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .spotlight-card .btn-copy {
-      background: var(--spot-soft, var(--accent-soft));
-      color: var(--spot-accent, var(--accent));
-    }
-
-    .btn-mini {
-      min-height: 34px;
-      padding: 5px 10px;
-      font-size: 0.75rem;
-      border-radius: 9px;
-      font-family: var(--mono);
-    }
-
-    .btn.copied {
-      background: var(--ok-soft) !important;
-      border-color: var(--ok-border) !important;
-      color: var(--ok) !important;
-      box-shadow: none !important;
-      animation: popBounce 240ms var(--spring);
-    }
-
-    /* Directory Sections */
-    #directory {
-      animation: cardEnter 340ms var(--spring) 175ms backwards;
-    }
-
-    #directory.dir-reveal {
-      animation: dirReveal 180ms var(--ease-out) backwards;
-    }
-
-    .section {
-      margin-bottom: 24px;
-    }
-
-    .section.reveal-pending,
-    .section.reveal-in {
-      transform-origin: top center;
-    }
-
-    .section.reveal-pending {
-      opacity: 0;
-      transform: translateY(16px) scale(0.95);
-    }
-
-    .section.reveal-in {
-      opacity: 1;
-      transform: none;
-      transition: opacity 420ms var(--ease-out), transform 460ms var(--ease-out);
-    }
-
-    .section-head {
+    .band-head {
       display: flex;
-      align-items: center;
+      align-items: baseline;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       padding: 0 2px;
     }
 
-    .section-title {
-      font-family: var(--mono);
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.09em;
-      color: var(--accent);
+    .band-title {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--text);
     }
 
-    .section-meta {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .section-count {
-      font-family: var(--mono);
+    .band-count {
+      font-family: var(--font-mono);
       font-size: 0.72rem;
-      color: var(--ink-dim);
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
     }
 
-    .rail-nav {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .rail-btn {
-      width: 26px;
-      height: 26px;
-      padding: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 8px;
-      background: var(--surface-1);
-      border: 1px solid var(--border);
-      color: var(--ink-muted);
-      font-family: var(--mono);
-      font-size: 0.95rem;
-      line-height: 1;
-      cursor: pointer;
-      transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease, transform 0.22s var(--spring);
-    }
-
-    .rail-btn:active:not(:disabled) { transform: scale(0.92); }
-
-    .rail-btn:disabled {
-      opacity: 0.35;
-      cursor: default;
-    }
-
-    /* Scalable Star Projects Shelf */
-    .projects-shelf {
+    /* Selected Builds: 4-up desktop / 2x2 mobile */
+    .builds-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
     }
 
-    .project-card {
+    .build-card {
       position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--top-sheen);
+      padding: 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
-      padding: 16px 16px 14px;
-      border-radius: var(--radius-card);
-      background: var(--surface-1);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-card);
-      overflow: hidden;
-      transition: border-color 0.16s ease, transform 0.22s var(--spring);
+      gap: 14px;
+      transition: border-color 160ms ease, background-color 160ms ease, transform 200ms var(--spring);
     }
 
-    .project-badge {
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 2px 9px;
-      border-radius: var(--radius-pill);
-      background: var(--accent-soft);
-      color: var(--accent);
+    .build-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
 
-    .project-path {
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--accent);
-      min-width: 0;
+    .build-title {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .build-desc {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .build-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 10px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .slug-mono {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--text-muted);
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
 
-    /* Compact Directory Cards + Overview Horizontal Rails */
-    .grid {
+    /* Connect & Socials: 4x2 desktop / 2-col mobile */
+    .socials-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 10px;
     }
 
-    .rail-wrap {
+    .social-card {
       position: relative;
-    }
-
-    .rail {
-      display: flex;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      gap: 10px;
-      scroll-snap-type: x proximity;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-      padding: 2px 2px 6px;
-    }
-
-    .rail::-webkit-scrollbar { display: none; }
-
-    .rail.dragging {
-      cursor: grabbing;
-      user-select: none;
-      scroll-snap-type: none;
-    }
-
-    .rail.gliding {
-      scroll-snap-type: none;
-    }
-
-    .projects-shelf.rail {
-      display: flex;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      gap: 10px;
-      scroll-snap-type: x proximity;
-      scrollbar-width: none;
-      padding: 2px 2px 6px;
-    }
-
-    .projects-shelf.rail .project-card {
-      flex: 1 0 300px;
-      scroll-snap-align: start;
-    }
-
-    @media (max-width: 639px) {
-      .projects-shelf.rail .project-card {
-        flex: 0 0 min(82vw, 300px);
-      }
-    }
-
-    .grid.rail .route-card {
-      flex: 0 0 256px;
-      scroll-snap-align: start;
-    }
-
-    @media (max-width: 479px) {
-      .grid.rail .route-card {
-        flex-basis: 232px;
-      }
-    }
-
-    @supports (animation-timeline: view()) {
-      @media (prefers-reduced-motion: no-preference) {
-        .rail-wrap.is-scrollable .rail > * {
-          transform-origin: left center;
-          animation: railCoachIn linear both;
-          animation-timeline: view(inline);
-          animation-range: entry 0% entry 95%;
-          will-change: opacity, scale, translate;
-        }
-        @keyframes railCoachIn {
-          0%   { opacity: 0.88; scale: 0.86; translate: 16px 0; }
-          100% { opacity: 1;    scale: 1;    translate: 0 0;    }
-        }
-      }
-    }
-
-    .route-card {
-      position: relative;
-      background: var(--surface-1);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 12px 13px;
-      box-shadow: var(--shadow-card);
+      border-radius: 16px;
+      box-shadow: var(--top-sheen);
+      padding: 13px 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 9px;
-      transition: border-color 0.16s ease, transform 0.22s var(--spring), background 0.16s ease;
+      gap: 12px;
+      transition: border-color 160ms ease, background-color 160ms ease, transform 200ms var(--spring);
     }
 
-    .route-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 3px;
-    }
-
-    .alias-group {
+    .social-top {
       display: flex;
       align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .social-lead {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       min-width: 0;
     }
 
-    .alias-primary {
-      font-family: var(--mono);
-      font-size: 0.94rem;
-      font-weight: 700;
-      color: var(--ink);
-      text-decoration: none;
-      word-break: break-all;
-      transition: color 0.15s ease;
+    .social-name {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.25;
     }
 
-    .alias-alt {
-      position: relative;
-      z-index: 2;
-      font-family: var(--mono);
+    .social-tag {
+      font-family: var(--font-mono);
       font-size: 0.71rem;
-      font-weight: 700;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 2px 8px;
-      border-radius: var(--radius-pill);
-      text-decoration: none;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-
-    .route-actions {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 6px;
-    }
-
-    .route-btns {
-      display: flex;
-      gap: 6px;
-      flex-wrap: nowrap;
-      flex-shrink: 0;
-    }
-
-    .btn-info {
-      position: relative;
-      z-index: 2;
-      min-width: 34px;
-      padding: 5px 8px;
-    }
-
-    /* Destination Previews: Desktop Hover Popover & Mobile/Universal Sheet */
-    .preview-popover {
-      position: fixed;
-      left: 0;
-      top: 0;
-      width: 310px;
-      max-width: calc(100vw - 24px);
-      background: var(--surface-1);
-      border: 1px solid var(--border-focus);
-      border-radius: 16px;
-      box-shadow: 0 18px 44px -10px rgba(0, 0, 0, 0.55);
+      color: var(--text-muted);
       overflow: hidden;
-      pointer-events: none;
-      z-index: 55;
-      opacity: 0;
-      transform: translateY(4px) scale(0.97);
-      transition: opacity 0.14s var(--ease-out), transform 0.18s var(--spring);
-      display: none;
-    }
-
-    html[data-theme="light"] .preview-popover {
-      box-shadow: 0 16px 40px -12px rgba(15, 23, 42, 0.22);
-    }
-
-    .preview-popover.measuring {
-      display: block;
-      opacity: 0;
-      visibility: hidden;
-      left: -9999px;
-      top: -9999px;
-    }
-
-    .preview-popover.visible {
-      display: block;
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    .preview-media {
-      position: relative;
-      min-height: 52px;
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      border-bottom: 1px solid var(--border);
-      background:
-        radial-gradient(circle at 12% 20%, color-mix(in srgb, var(--preview-accent, var(--accent)) 28%, transparent), transparent 65%),
-        linear-gradient(135deg, color-mix(in srgb, var(--preview-accent, var(--accent)) 16%, var(--surface-2)), var(--surface-2));
-      overflow: hidden;
-    }
-
-    .preview-media::before {
-      content: "";
-      position: absolute;
-      inset: 0 0 auto 0;
-      height: 3px;
-      background: var(--preview-accent, var(--accent));
-      z-index: 2;
-    }
-
-    .preview-media.has-loaded-img {
-      aspect-ratio: 16 / 9;
-      min-height: 0;
-      padding: 0;
-    }
-
-    .preview-media img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      opacity: 0;
-      transition: opacity 0.18s ease;
-    }
-
-    .preview-media.has-loaded-img img {
-      opacity: 1;
-    }
-
-    .preview-media.has-loaded-img .preview-media-bar {
-      position: relative;
-      z-index: 2;
-      align-self: flex-end;
-      width: 100%;
-      padding: 20px 12px 10px;
-      background: linear-gradient(to top, rgba(9, 11, 16, 0.78), transparent);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .preview-media-bar {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .preview-platform {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: var(--ink);
-      background: var(--surface-1);
-      border: 1px solid color-mix(in srgb, var(--preview-accent, var(--accent)) 45%, var(--border));
-      padding: 3px 9px;
-      border-radius: var(--radius-pill);
+      text-overflow: ellipsis;
       white-space: nowrap;
     }
 
-    .preview-media.has-loaded-img .preview-platform {
-      color: #f8fafc;
-      background: rgba(9, 11, 16, 0.75);
-      border-color: rgba(255, 255, 255, 0.22);
-      backdrop-filter: blur(4px);
+    .social-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
     }
 
-    .preview-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--preview-accent, var(--accent));
+    /* Profiles & Utilities: 8x2 desktop / 1-col mobile (Hairline Bento Table) */
+    .utilities-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--top-sheen);
+      overflow: hidden;
+    }
+
+    .utility-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 15px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--hairline);
+      min-width: 0;
+      transition: background-color 150ms ease;
+    }
+
+    .utility-row:nth-child(odd) {
+      border-right: 1px solid var(--hairline);
+    }
+
+    .utility-row.is-last-row {
+      border-bottom: none;
+    }
+
+    .utility-row.is-full-row {
+      grid-column: 1 / -1;
+      border-right: none;
+      border-bottom: none;
+      background: var(--surface);
+    }
+
+    .utility-lead {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand-icon-sm {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+    }
+
+    .utility-copy {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .utility-title-line {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .utility-name {
+      font-size: 0.87rem;
+      font-weight: 500;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .alias-pill {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 1px 7px;
+      border-radius: 999px;
       flex-shrink: 0;
     }
 
-    .preview-short-badge {
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: var(--ink-muted);
-    }
-
-    .preview-media.has-loaded-img .preview-short-badge {
-      color: #e2e8f0;
-      background: rgba(9, 11, 16, 0.72);
-      padding: 2px 8px;
-      border-radius: var(--radius-pill);
-    }
-
-    .preview-body {
-      padding: 12px 14px 13px;
-      text-align: left;
-    }
-
-    .preview-title {
-      font-size: 0.94rem;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      color: var(--ink);
-      margin-bottom: 3px;
-    }
-
-    .preview-desc {
-      font-size: 0.78rem;
-      color: var(--ink-muted);
-      line-height: 1.4;
-      margin-bottom: 8px;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .preview-popover .preview-desc {
-      -webkit-line-clamp: 1;
-    }
-
-    .preview-url {
-      font-family: var(--mono);
+    .utility-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
       font-size: 0.72rem;
-      color: var(--accent);
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 6px 9px;
-      word-break: break-all;
-      line-height: 1.4;
-    }
-
-    .sheet-modal {
-      max-width: 420px;
-      padding: 18px;
-      text-align: left;
-    }
-
-    .sheet-card {
-      border: 1px solid var(--border);
-      border-radius: 15px;
+      color: var(--text-muted);
       overflow: hidden;
-      background: var(--surface-2);
-      margin-bottom: 14px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
-    .sheet-card .preview-body {
-      background: var(--surface-1);
-    }
-
-    .sheet-actions {
+    .utility-right {
+      display: inline-flex;
+      align-items: center;
       gap: 8px;
-    }
-
-    .sheet-actions .btn {
-      flex: 1 1 0;
-    }
-
-    @media (hover: none), (pointer: coarse) {
-      #previewPopover { display: none !important; }
+      flex-shrink: 0;
     }
 
     .empty-state {
       text-align: center;
-      padding: 32px 16px;
-      background: var(--surface-1);
+      padding: 36px 20px;
+      background: var(--surface);
       border: 1px dashed var(--border);
-      border-radius: var(--radius-card);
-      color: var(--ink-muted);
+      border-radius: 18px;
+      color: var(--text-secondary);
       font-size: 0.88rem;
     }
 
     .empty-state code {
-      font-family: var(--mono);
+      font-family: var(--font-mono);
       color: var(--accent);
     }
 
-    /* Offline QR Modal */
+    /* Footer Colophon */
+    footer {
+      margin-top: 38px;
+      padding-top: 18px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .footer-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .footer-sig {
+      font-family: "RishabhKRM", var(--font-serif);
+      font-style: normal;
+      font-size: 1.18rem;
+      letter-spacing: 0.01em;
+      color: var(--text-secondary);
+      text-decoration: none;
+      text-shadow: 0 0 12px rgba(216, 169, 121, 0.36);
+      transition: color 150ms ease, text-shadow 180ms ease;
+    }
+
+    html[data-theme="light"] .footer-sig {
+      text-shadow: 0 0 10px rgba(143, 94, 50, 0.22);
+    }
+
+    .footer-domain {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+    }
+
+    .footer-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+    }
+
+    .footer-link {
+      color: var(--text-secondary);
+      text-decoration: none;
+      border-bottom: 1px dotted var(--border-hover);
+      padding-bottom: 1px;
+      transition: color 150ms ease, border-color 150ms ease;
+    }
+
+    .all-routes-btn {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--top-sheen);
+      border-radius: 9px;
+      padding: 5px 10px;
+      cursor: pointer;
+      transition: border-color 150ms ease, background-color 150ms ease, transform 180ms var(--spring);
+    }
+
+    .all-routes-btn:active { transform: scale(0.95); }
+
+    /* Layered-Depth Offline QR Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(9, 11, 16, 0.76);
-      backdrop-filter: blur(6px);
+      background: rgba(0, 0, 0, 0.72);
       display: none;
       place-items: center;
       padding: 20px;
@@ -1221,41 +1032,83 @@
     }
 
     html[data-theme="light"] .modal-backdrop {
-      background: rgba(15, 23, 42, 0.48);
+      background: rgba(22, 21, 19, 0.44);
     }
 
     .modal-backdrop.open {
       display: grid;
-      animation: fadeIn 160ms var(--ease-out);
+      animation: fadeIn 180ms var(--ease-out);
     }
 
     .modal-backdrop.open .modal {
-      animation: modalPop 240ms var(--spring);
+      animation: modalEnter 260ms var(--spring);
     }
 
     .modal {
       width: 100%;
-      max-width: 360px;
-      background: var(--surface-1);
+      max-width: 372px;
+      background: var(--surface-elevated);
       border: 1px solid var(--border);
       border-radius: 22px;
+      box-shadow: var(--top-sheen), 0 28px 72px rgba(0, 0, 0, 0.55);
       padding: 22px;
       text-align: center;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
     }
 
     .modal-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
+      gap: 12px;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .modal-id {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      flex: 1;
     }
 
     .modal-title {
-      font-family: var(--mono);
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--accent);
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    .modal-sub {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    .modal-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+    }
+
+    #qrModalIcon {
+      color: var(--brand-hue);
+      background: color-mix(in srgb, var(--brand-hue) 15%, var(--surface-2));
+      border-color: color-mix(in srgb, var(--brand-hue) 34%, transparent);
     }
 
     .qr-switcher {
@@ -1263,71 +1116,89 @@
       justify-content: center;
       gap: 6px;
       flex-wrap: wrap;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .qr-switcher.visible { display: flex; }
 
     .qr-tab {
-      font-family: var(--mono);
-      font-size: 0.74rem;
-      font-weight: 600;
-      padding: 5px 11px;
-      border-radius: var(--radius-pill);
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      padding: 4px 11px;
+      border-radius: 999px;
       background: var(--surface-2);
-      border: 1px solid transparent;
-      color: var(--ink-muted);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
       cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.22s var(--spring);
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
     }
-
-    .qr-tab:active { transform: scale(0.94); }
 
     .qr-tab.active {
       background: var(--accent-soft);
-      border-color: var(--border-focus);
+      border-color: var(--accent-border);
       color: var(--accent);
-      animation: popBounce 240ms var(--spring);
     }
 
-    .qr-frame {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px;
+    .qr-plate {
       display: inline-block;
-      margin-bottom: 14px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      padding: 2px;
+      overflow: hidden;
+      border-radius: 16px;
+      background: var(--qr-plate);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
     }
 
-    .qr-frame canvas {
+    .qr-plate canvas {
       display: block;
       width: 224px;
       height: 224px;
-      image-rendering: pixelated;
-    }
-
-    .modal-url {
-      font-family: var(--mono);
-      font-size: 0.8rem;
-      color: var(--ink);
-      word-break: break-all;
-      margin-bottom: 16px;
-      display: block;
-      text-decoration: none;
     }
 
     .modal-actions {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
-      justify-content: center;
     }
 
-    .modal-actions .btn {
-      flex: 1;
-      min-height: 42px;
-      padding: 10px 12px;
-      font-size: 0.82rem;
+    .modal-btn {
+      min-height: 40px;
+      padding: 0 10px;
+      border-radius: 11px;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      transition: border-color 150ms ease, background-color 150ms ease, transform 180ms var(--spring);
+      white-space: nowrap;
+    }
+
+    .modal-btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .modal-btn:active { transform: scale(0.95); }
+
+    .modal-btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .modal-btn.copied {
+      background: var(--ok-soft);
+      border-color: var(--ok-border);
+      color: var(--ok);
     }
 
     /* Toast */
@@ -1335,23 +1206,23 @@
       position: fixed;
       bottom: calc(20px + env(safe-area-inset-bottom));
       left: 50%;
-      transform: translateX(-50%) translateY(14px) scale(0.95);
-      background: var(--surface-1);
-      border: 1px solid var(--border-focus);
-      color: var(--ink);
-      font-size: 0.84rem;
-      font-weight: 600;
-      padding: 10px 16px;
-      border-radius: var(--radius-pill);
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+      transform: translateX(-50%) translateY(12px) scale(0.96);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-hover);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 9px 15px;
+      border-radius: 999px;
+      box-shadow: var(--top-sheen), 0 14px 36px rgba(0, 0, 0, 0.45);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.26s var(--spring);
+      transition: opacity 180ms ease, transform 240ms var(--spring);
       z-index: 80;
       max-width: calc(100vw - 32px);
-      white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .toast.show {
@@ -1359,66 +1230,254 @@
       transform: translateX(-50%) translateY(0) scale(1);
     }
 
-    /* Footer */
-    footer {
-      margin-top: 34px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-family: var(--mono);
-      font-size: 0.74rem;
-      color: var(--ink-dim);
+    /* Desktop Hover & Focus Reveals */
+    @media (hover: hover) and (pointer: fine) {
+      .theme-pill:hover,
+      .all-routes-btn:hover,
+      .modal-close:hover,
+      .modal-btn:hover:not(.modal-btn-primary) {
+        border-color: var(--border-hover);
+        background: var(--surface-hover);
+        color: var(--text);
+      }
+
+      .modal-btn-primary:hover {
+        filter: brightness(1.06);
+      }
+
+      .primary-door:hover {
+        background: var(--surface-hover);
+      }
+
+      .primary-door.is-featured:hover {
+        background:
+          radial-gradient(circle at 100% 0%, var(--accent-soft), transparent 64%),
+          var(--surface-hover);
+      }
+
+      .build-card:hover,
+      .social-card:hover {
+        border-color: var(--border-hover);
+        background: var(--surface-hover);
+        transform: translateY(-1px);
+      }
+
+      .utility-row:hover {
+        background: var(--surface-hover);
+      }
+
+      .primary-door:hover .brand-icon,
+      .primary-door:focus-within .brand-icon,
+      .build-card:hover .brand-icon,
+      .build-card:focus-within .brand-icon,
+      .social-card:hover .brand-icon,
+      .social-card:focus-within .brand-icon,
+      .utility-row:hover .brand-icon,
+      .utility-row:focus-within .brand-icon {
+        color: var(--brand-hue);
+        background: color-mix(in srgb, var(--brand-hue) 15%, var(--surface-2));
+        border-color: color-mix(in srgb, var(--brand-hue) 34%, transparent);
+      }
+
+      .primary-door:hover .card-arrow,
+      .build-card:hover .card-arrow,
+      .social-card:hover .card-arrow,
+      .utility-row:hover .card-arrow {
+        color: var(--accent);
+        transform: translate(2px, -2px);
+      }
+
+      .card-actions {
+        opacity: 0;
+        transition: opacity 150ms ease;
+      }
+
+      .primary-door:hover .card-actions,
+      .primary-door:focus-within .card-actions,
+      .build-card:hover .card-actions,
+      .build-card:focus-within .card-actions,
+      .social-card:hover .card-actions,
+      .social-card:focus-within .card-actions,
+      .utility-row:hover .card-actions,
+      .utility-row:focus-within .card-actions {
+        opacity: 1;
+      }
+
+      .act-btn:hover {
+        border-color: var(--border-hover);
+        background: var(--surface-active);
+        color: var(--text);
+      }
+
+      .handle-badge:hover {
+        border-color: var(--accent);
+      }
+
+      .footer-sig:hover {
+        color: var(--text);
+        text-shadow: 0 0 16px rgba(216, 169, 121, 0.56);
+      }
+
+      html[data-theme="light"] .footer-sig:hover {
+        text-shadow: 0 0 14px rgba(143, 94, 50, 0.36);
+      }
+
+      .footer-link:hover {
+        color: var(--accent);
+        border-bottom-color: var(--accent);
+      }
     }
 
-    .footer-right {
-      display: inline-flex;
-      align-items: center;
-      gap: 14px;
+    /* Touch Policy: hide '/', Card Copy, and card arrows; keep single quiet QR tap button */
+    @media (hover: none), (pointer: coarse) {
+      .kbd-slash,
+      .card-actions .btn-copy-act,
+      .card-arrow {
+        display: none !important;
+      }
+
+      .card-actions {
+        opacity: 1;
+      }
     }
 
-    .source-link {
-      font-size: 0.72rem;
-      color: var(--ink-dim);
-      text-decoration: none;
-      border-bottom: 1px dotted var(--ink-dim);
-      padding-bottom: 1px;
-      transition: color 0.15s ease, border-color 0.15s ease;
+    /* Responsive Breakpoints */
+    @media (max-width: 860px) {
+      .hero-bento {
+        grid-template-columns: 1fr;
+      }
+
+      .primary-stack {
+        grid-template-rows: none;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .primary-door + .primary-door {
+        border-top: none;
+        border-left: 1px solid var(--hairline);
+      }
+
+      .control-dock {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .dock-search {
+        flex: none;
+        width: 100%;
+        height: 40px;
+      }
+
+      .dock-tabs {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .dock-tab {
+        flex: 1;
+        justify-content: center;
+      }
+
+      .builds-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .socials-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
-    .top-btn {
-      font-family: var(--mono);
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: var(--ink-muted);
-      background: var(--surface-1);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 6px 11px;
-      cursor: pointer;
-      transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease, transform 0.22s var(--spring);
+    @media (max-width: 600px) {
+      body {
+        padding: 16px 14px calc(44px + env(safe-area-inset-bottom));
+      }
+
+      .clock-pill,
+      .route-count-meta,
+      .kbd-slash {
+        display: none;
+      }
+
+      .hero-identity {
+        padding: 18px 18px 16px;
+        gap: 14px;
+      }
+
+      .identity-grid {
+        column-gap: 14px;
+        row-gap: 4px;
+      }
+
+      .avatar-medallion {
+        grid-row: 1;
+        width: 48px;
+        height: 48px;
+      }
+
+      .hero-tagline {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        margin-top: 6px;
+        font-size: 0.84rem;
+        line-height: 1.45;
+        min-height: 40px;
+      }
+
+      .dock-tab-count {
+        display: none;
+      }
+
+      .primary-stack {
+        grid-template-columns: 1fr;
+      }
+
+      .primary-door + .primary-door {
+        border-left: none;
+        border-top: 1px solid var(--hairline);
+      }
+
+      .dock-tab {
+        padding: 0 7px;
+        font-size: 0.76rem;
+        gap: 4px;
+      }
+
+      .builds-grid {
+        gap: 10px;
+      }
+
+      .utilities-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .utility-row:nth-child(odd) {
+        border-right: none;
+      }
+
+      .utility-row.is-last-row {
+        border-bottom: 1px solid var(--hairline);
+      }
+
+      .utility-row:last-child {
+        border-bottom: none;
+      }
+
+      .jump-strip {
+        flex-wrap: wrap;
+      }
+
+      footer {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+      }
     }
 
-    .top-btn:active { transform: translateY(-2px) scale(0.94); }
+    .hidden { display: none !important; }
 
-    /* Animations */
-    @keyframes cardEnter {
-      from { opacity: 0; transform: translateY(10px); }
+    @keyframes fadeRise {
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: none; }
-    }
-
-    @keyframes dirReveal {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: none; }
-    }
-
-    @keyframes popBounce {
-      0% { transform: scale(0.94); }
-      55% { transform: scale(1.04); }
-      100% { transform: scale(1); }
     }
 
     @keyframes fadeIn {
@@ -1426,230 +1485,123 @@
       to { opacity: 1; }
     }
 
-    @keyframes modalPop {
-      from { opacity: 0; transform: scale(0.93); }
-      to { opacity: 1; transform: scale(1); }
+    @keyframes modalEnter {
+      from { opacity: 0; transform: scale(0.95) translateY(6px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
     }
-
-    @keyframes sheetUp {
-      from { opacity: 0; transform: translateY(24px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Fine-Pointer Hover Rules Only */
-    @media (hover: hover) and (pointer: fine) {
-      .icon-btn:hover:not(:disabled),
-      .rail-btn:hover:not(:disabled) {
-        color: var(--ink);
-        background: var(--surface-hover);
-        border-color: var(--border-focus);
-      }
-      .spotlight-card:hover {
-        transform: translateY(-2px);
-        border-color: var(--spot-border, var(--border-focus));
-      }
-      .spotlight-card:hover::after,
-      .project-card:hover::after { opacity: 1; }
-      .spotlight-card:hover .spot-arrow {
-        color: var(--spot-accent, var(--accent));
-        transform: translate(2px, -2px);
-      }
-      .project-card:hover {
-        transform: translateY(-2px);
-        border-color: var(--border-focus);
-      }
-      .project-card:hover .card-arrow {
-        color: var(--accent);
-        transform: translate(2px, -2px);
-      }
-      .route-card:hover {
-        transform: translateY(-1px);
-        border-color: var(--border-focus);
-      }
-      .route-card:hover .alias-primary { color: var(--accent); }
-      .route-card:hover .card-arrow {
-        color: var(--accent);
-        transform: translate(2px, -1px);
-      }
-      .alias-alt:hover {
-        background: var(--accent);
-        color: var(--accent-ink);
-      }
-      .clear-btn:hover {
-        background: var(--surface-hover);
-        color: var(--ink);
-      }
-      .chip:hover:not(.active),
-      .mode-pill:hover:not(.active) {
-        background: var(--surface-hover);
-        color: var(--ink);
-      }
-      .btn-primary:hover:not(:disabled) { filter: brightness(1.06); }
-      .btn-ghost:hover:not(:disabled) {
-        background: var(--surface-hover);
-        border-color: var(--border-focus);
-        color: var(--ink);
-      }
-      .btn-copy:hover:not(:disabled) {
-        background: var(--surface-hover);
-        border-color: var(--border-focus);
-      }
-      .spotlight-card .btn-copy:hover:not(:disabled) {
-        background: var(--spot-soft, var(--accent-soft));
-        border-color: var(--spot-border, var(--border-focus));
-        filter: brightness(1.08);
-      }
-      .qr-tab:hover:not(.active) {
-        background: var(--surface-hover);
-        color: var(--ink);
-      }
-      .modal-url:hover { color: var(--accent); }
-      .source-link:hover {
-        color: var(--accent);
-        border-bottom-color: var(--accent);
-      }
-      .top-btn:hover {
-        color: var(--accent);
-        border-color: var(--border-focus);
-        background: var(--surface-hover);
-        transform: translateY(-2px);
-      }
-    }
-
-    @media (max-width: 639px) {
-      .spotlight-grid { grid-template-columns: 1fr; }
-      .cmd-form { flex-direction: column; }
-      .cmd-actions { width: 100%; }
-      .cmd-actions .btn-primary { flex: 1; }
-      .kbd { display: none; }
-      .sheet-backdrop {
-        align-items: end;
-        justify-items: stretch;
-        padding: 0;
-      }
-      .sheet-modal {
-        max-width: none;
-        border-radius: 22px 22px 0 0;
-        border-bottom: none;
-        padding: 18px 18px calc(20px + env(safe-area-inset-bottom));
-      }
-      .modal-backdrop.open .sheet-modal {
-        animation: sheetUp 240ms var(--spring);
-      }
-    }
-
-    @media (min-width: 860px) {
-      .hero-header { margin-bottom: 14px; }
-      .topbar { margin-bottom: 10px; }
-      .hero-identity {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 12px;
-        flex-wrap: wrap;
-      }
-      .hero-identity h1 { margin-bottom: 0; }
-      .spotlight-card {
-        padding: 15px 17px 14px;
-        gap: 9px;
-      }
-    }
-
-    @media (min-width: 900px) {
-      .projects-shelf {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-    }
-
-    @media (min-width: 960px) {
-      body { padding: 28px 24px 56px; }
-    }
-
-    @media (min-width: 1024px) {
-      body { padding: 24px 28px 56px; }
-      .wrap { max-width: 1280px; }
-    }
-
-    .hidden { display: none !important; }
 
     @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after {
-        animation: none !important;
-        transition-duration: 0.01ms !important;
-      }
-      .section.reveal-pending {
-        opacity: 1;
+      body.modal-depth-open .shell {
         transform: none;
+        filter: none;
+        opacity: 1;
+      }
+      .tagline-caret {
+        display: none;
+      }
+      .brand-dot::after {
+        display: none;
       }
     }
   </style>
 </head>
 <body>
-  <div class="wrap" id="top">
-    <header class="hero-header">
-      <div class="topbar">
-        <div class="brand">
-          <span class="brand-dot" aria-hidden="true"></span>
-          <span>drrkm.pages.dev</span>
-        </div>
-        <div class="header-actions">
-          <span class="status-pill" id="routeBadge">URL Router</span>
-          <button class="icon-btn theme-btn" id="themeBtn" type="button" aria-label="Toggle color theme" title="Switch theme">
-            <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="4"></circle>
-              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-            </svg>
-            <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-            </svg>
-          </button>
-        </div>
+  <div class="shell" id="top">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>drrkm.pages.dev</span>
       </div>
-      <div class="hero-identity">
-        <h1>Dr. Rishabh Kumar Mahato</h1>
-        <p class="id-sub">
-          <span class="handle">@rishabhkrm</span> · Geek x Dr. — Personal link hub &amp; URL router.
-        </p>
+      <div class="topbar-right">
+        <span class="clock-pill" id="istClock" aria-label="Current India Standard Time">IST</span>
+        <button class="theme-pill" id="themeBtn" type="button" aria-label="Switch to light mode" title="Switch to light mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span id="themeLabel">Light</span>
+        </button>
       </div>
     </header>
 
-    <!-- Tier 1: Two Undisputed Heroes (/web & /gh) -->
-    <section class="spotlight-grid" id="spotlightGrid" aria-label="Primary destinations"></section>
-
-    <!-- Tier 2: Command Bar + Wildcard Modes + 1-Tap Category Chips -->
-    <section class="router-card">
-      <div class="cmd-modes" id="cmdModes" role="group" aria-label="Shortcut prefix modes">
-        <button type="button" class="mode-pill active" data-prefix="" aria-pressed="true">Root (/)</button>
+    <section class="hero-bento" aria-label="Identity and primary destinations">
+      <div class="bento-card sheen-card hero-identity">
+        <div class="identity-grid">
+          <div class="avatar-medallion" id="avatarBox">
+            <img id="avatarImg" src="/_assets/favicon" alt="Dr. Rishabh Kumar Mahato" decoding="async" />
+            <span class="avatar-fallback" aria-hidden="true">RKM</span>
+          </div>
+          <div class="identity-copy">
+            <a class="handle-badge" href="https://www.google.com/search?q=rishabhkrm&nfpr=1" target="_blank" rel="noopener noreferrer" title="Search rishabhkrm on Google">@rishabhkrm</a>
+            <h1>Dr. Rishabh Kumar Mahato</h1>
+          </div>
+          <p class="hero-tagline" aria-live="off">
+            <span id="taglineText">Geek x Dr. — doctor &amp; self-taught tinkerer.</span><span class="tagline-caret" aria-hidden="true"></span>
+          </p>
+        </div>
+        <div class="hero-meta">
+          <span>Personal link hub &amp; router</span>
+          <span class="route-count-meta" id="heroRouteCount">Direct routes</span>
+        </div>
       </div>
-      <form class="cmd-form" id="cmdForm" autocomplete="off" spellcheck="false">
-        <div class="cmd-bar">
-          <span class="cmd-host" id="cmdHost">drrkm.pages.dev/</span>
+
+      <div class="bento-card primary-stack" id="primaryStack" aria-label="Primary links"></div>
+    </section>
+
+    <section class="dock-wrap" aria-label="Filter and quick navigation">
+      <div class="control-dock">
+        <div class="dock-tabs" id="dockTabs" role="tablist" aria-label="Route views">
+          <div class="tab-indicator" id="tabIndicator" aria-hidden="true"></div>
+          <button type="button" class="dock-tab active" role="tab" aria-selected="true" data-tab="featured">
+            <span>Featured</span>
+          </button>
+          <button type="button" class="dock-tab" role="tab" aria-selected="false" data-tab="builds">
+            <span>Builds</span>
+            <span class="dock-tab-count" id="countBuilds">4</span>
+          </button>
+          <button type="button" class="dock-tab" role="tab" aria-selected="false" data-tab="socials">
+            <span>Socials</span>
+            <span class="dock-tab-count" id="countSocials">8</span>
+          </button>
+          <button type="button" class="dock-tab" role="tab" aria-selected="false" data-tab="all">
+            <span>All</span>
+            <span class="dock-tab-count" id="countAll">31</span>
+          </button>
+        </div>
+
+        <form class="dock-search" id="dockForm" autocomplete="off" spellcheck="false">
+          <svg class="dock-search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
           <input
             type="text"
-            class="cmd-input"
-            id="cmdInput"
-            placeholder="type alias or search (e.g. upi, yt, mail)..."
-            aria-label="Enter short link route or filter directory"
+            class="dock-input"
+            id="dockInput"
+            placeholder="Search links or /slug..."
+            aria-label="Search links or jump to slug"
             autocapitalize="off"
             autocorrect="off"
           />
-          <button id="clearCmdBtn" class="clear-btn hidden" type="button" aria-label="Clear search" title="Clear search">&times;</button>
-          <span class="kbd" title="Press / to focus">/</span>
+          <button type="button" class="clear-btn hidden" id="clearDockBtn" aria-label="Clear search" title="Clear search">&times;</button>
+          <span class="kbd-slash" title="Press / to focus">/</span>
+        </form>
+      </div>
+
+      <div class="jump-strip hidden" id="jumpStrip">
+        <a class="jump-link" id="jumpGoLink" href="/">
+          <span class="jump-kind" id="jumpKind">Direct</span>
+          <span class="jump-text" id="jumpText"></span>
+        </a>
+        <div class="jump-actions">
+          <button type="button" class="act-btn" id="jumpQrBtn">QR</button>
+          <button type="button" class="act-btn btn-copy-act" id="jumpCopyBtn">Copy</button>
         </div>
-        <div class="cmd-actions">
-          <button type="button" class="btn btn-ghost btn-mini hidden" id="cmdQrBtn">QR</button>
-          <button type="button" class="btn btn-copy btn-mini hidden" id="cmdCopyBtn">Copy</button>
-          <button type="submit" class="btn btn-primary" id="goBtn">Open →</button>
-        </div>
-      </form>
-      <div class="cmd-hint">
-        <span id="hintLeft">Press <strong>/</strong> to jump in · <strong>Enter</strong> opens any public or unlisted alias</span>
-        <span>zero tracking · offline QR</span>
       </div>
     </section>
-
-    <div class="cat-chips" id="categoryChips" role="tablist" aria-label="Route categories"></div>
 
     <main id="directory" aria-live="polite"></main>
 
@@ -1660,419 +1612,306 @@
     </noscript>
 
     <footer>
-      <span>Dr. Rishabh Kumar Mahato · drrkm.pages.dev</span>
+      <div class="footer-left">
+        <a class="footer-sig" href="https://www.google.com/search?q=rishabhkrm&nfpr=1" target="_blank" rel="noopener noreferrer" title="Search rishabhkrm on Google">rishabhkrm</a>
+        <span class="footer-domain">· drrkm.pages.dev</span>
+      </div>
       <div class="footer-right">
-        <a class="source-link" href="/gh/my-links" title="View repository source on GitHub">source</a>
-        <button class="top-btn" id="topBtn" type="button">↑ Top</button>
+        <a class="footer-link" href="/gh/my-links" title="View repository source on GitHub">source</a>
+        <button class="all-routes-btn" id="allRoutesBtn" type="button">All routes</button>
       </div>
     </footer>
   </div>
 
-  <!-- Offline QR Modal with Multi-Alias Switcher -->
+  <!-- Layered-Depth Offline QR Modal -->
   <div class="modal-backdrop" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
     <div class="modal">
       <div class="modal-head">
-        <span class="modal-title" id="qrTitle">QR Code</span>
-        <button class="btn btn-ghost btn-mini" id="qrCloseBtn" type="button">Close</button>
+        <div class="modal-id">
+          <span class="brand-icon brand-host" id="qrModalIcon" aria-hidden="true"></span>
+          <div style="min-width:0;">
+            <div class="modal-title" id="qrTitle">QR Code</div>
+            <div class="modal-sub" id="qrSub">drrkm.pages.dev</div>
+          </div>
+        </div>
+        <button class="modal-close" id="qrCloseBtn" type="button" aria-label="Close QR dialog" title="Close">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
       </div>
       <div class="qr-switcher" id="qrSwitcher"></div>
-      <div class="qr-frame">
+      <div class="qr-plate">
         <canvas id="qrCanvas" width="224" height="224"></canvas>
       </div>
-      <a class="modal-url" id="qrUrl" href="#" target="_blank" rel="noopener"></a>
       <div class="modal-actions">
-        <button class="btn btn-ghost" id="qrCopyBtn" type="button">Copy URL</button>
-        <button class="btn btn-primary" id="qrDownloadBtn" type="button">Download PNG</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Desktop Hover Preview Popover -->
-  <div class="preview-popover" id="previewPopover" aria-hidden="true"></div>
-
-  <!-- Mobile / Universal Destination Preview Sheet -->
-  <div class="modal-backdrop sheet-backdrop" id="previewSheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
-    <div class="modal sheet-modal">
-      <div class="modal-head">
-        <span class="modal-title" id="sheetTitle">Destination Preview</span>
-        <button class="btn btn-ghost btn-mini" id="sheetCloseBtn" type="button">Close</button>
-      </div>
-      <div id="sheetPreviewBody"></div>
-      <div class="modal-actions sheet-actions">
-        <a class="btn btn-primary" id="sheetOpenBtn" href="#" target="_blank" rel="noopener">Open ↗</a>
-        <button class="btn btn-ghost" id="sheetQrBtn" type="button">QR</button>
-        <button class="btn btn-copy" id="sheetCopyBtn" type="button">Copy</button>
+        <button class="modal-btn" id="qrCopyBtn" type="button">Copy</button>
+        <button class="modal-btn" id="qrDownloadBtn" type="button">Save PNG</button>
+        <a class="modal-btn modal-btn-primary" id="qrOpenBtn" href="/" target="_blank" rel="noopener">Open ↗</a>
       </div>
     </div>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="/assets/theme.js"></script>
+  <script src="/assets/mesh.js"></script>
+  <script src="/assets/qr.js"></script>
   <script>
     const BASE_URL = "https://drrkm.pages.dev";
-
-    // === Theme Controller (respects OS theme, syncs across tabs on this origin) ===
-    const THEME_KEY = "drrkm_theme_v1";
-    const themeBtn = document.getElementById("themeBtn");
-    const themeMeta = document.querySelector('meta[name="theme-color"]');
-    const osLightQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
-
-    function getOsTheme() {
-      return osLightQuery && osLightQuery.matches ? "light" : "dark";
-    }
-
-    function applyTheme(theme) {
-      const resolved = theme === "light" ? "light" : "dark";
-      document.documentElement.dataset.theme = resolved;
-      if (themeMeta) {
-        themeMeta.setAttribute("content", resolved === "light" ? "#f6f7f9" : "#090b10");
-      }
-      if (themeBtn) {
-        const nextLabel = resolved === "light" ? "Switch to dark mode" : "Switch to light mode";
-        themeBtn.setAttribute("aria-label", nextLabel);
-        themeBtn.setAttribute("title", nextLabel);
-      }
-    }
-
-    function resolveCurrentTheme() {
-      try {
-        const saved = localStorage.getItem(THEME_KEY);
-        if (saved === "light" || saved === "dark") return saved;
-      } catch {}
-      return getOsTheme();
-    }
-
-    applyTheme(resolveCurrentTheme());
-
-    if (themeBtn) {
-      themeBtn.addEventListener("click", () => {
-        const current = document.documentElement.dataset.theme === "light" ? "light" : "dark";
-        const next = current === "light" ? "dark" : "light";
-        applyTheme(next);
-        try {
-          if (next === getOsTheme()) {
-            localStorage.removeItem(THEME_KEY);
-          } else {
-            localStorage.setItem(THEME_KEY, next);
-          }
-        } catch {}
-      });
-    }
-
-    if (osLightQuery) {
-      const onOsChange = () => {
-        try {
-          if (!localStorage.getItem(THEME_KEY)) applyTheme(getOsTheme());
-        } catch {
-          applyTheme(getOsTheme());
-        }
-      };
-      if (osLightQuery.addEventListener) osLightQuery.addEventListener("change", onOsChange);
-      else if (osLightQuery.addListener) osLightQuery.addListener(onOsChange);
-    }
-
-    window.addEventListener("storage", (e) => {
-      if (e.key === THEME_KEY) applyTheme(resolveCurrentTheme());
-    });
-
     const isLocalFile = window.location.protocol === "file:";
 
-    const SPOTLIGHT_META = {
-      "/web": {
-        kicker: "Primary Website",
-        title: "Personal Website",
-        tagline: "Portfolio, bio & UPI hub",
-        themeClass: "spot-web",
-      },
-      "/gh": {
-        kicker: "Code & Projects",
-        title: "GitHub Profile",
-        tagline: "Open-source tools, scripts & repos",
-        themeClass: "spot-gh",
-      },
+    // Crisp monochrome/brand inline SVG glyphs (24x24 viewBox)
+    const ICONS = {
+      web: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"></path></svg>`,
+      gh: `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2C6.48 2 2 6.59 2 12.25c0 4.53 2.86 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 6.95c.85 0 1.71.12 2.51.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.25C22 6.59 17.52 2 12 2Z"/></svg>`,
+      slate: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"></path></svg>`,
+      dereddit: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path><path d="m9.5 12 1.8 1.8 3.7-3.8"></path></svg>`,
+      gists: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19v20H6.5a2.5 2.5 0 0 1 0-5H19"></path><path d="M8 7h7M8 11h5"></path></svg>`,
+      simklhub: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path><polygon points="10 8.5 14 11 10 13.5 10 8.5" fill="currentColor" stroke="none"></polygon></svg>`,
+      wa: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"></path></svg>`,
+      tg: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path></svg>`,
+      mail: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>`,
+      ig: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"></circle></svg>`,
+      x: `<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`,
+      yt: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4"></rect><polygon points="10 9 16 12 10 15 10 9" fill="currentColor" stroke="none"></polygon></svg>`,
+      li: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0"></path></svg>`,
+      dc: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6a14 14 0 0 0-3.5-1l-.5 1a12 12 0 0 0-4 0L9.5 5A14 14 0 0 0 6 6C3.8 9.2 3.2 12.4 3.5 15.5a13 13 0 0 0 4 2l.9-1.4a8 8 0 0 1-1.3-.6M20.5 15.5a13 13 0 0 1-4 2l-.9-1.4a8 8 0 0 0 1.3-.6C20.8 12.4 20.2 9.2 18 6Z"></path><circle cx="9.5" cy="12" r="1" fill="currentColor"></circle><circle cx="14.5" cy="12" r="1" fill="currentColor"></circle></svg>`,
+      user: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 20a8 8 0 0 1 16 0"></path></svg>`,
+      upi: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 14h3v3h-3zM17 17h4v4h-4z"></path></svg>`,
+      tree: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h8M6 12h12M12 3v18"></path></svg>`,
+      cam: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3Z"></path><circle cx="12" cy="13" r="3"></circle></svg>`,
+      threads: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"></path></svg>`,
+      fb: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3Z"></path></svg>`,
+      pin: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="7"></circle><path d="m10 16-2 6"></path></svg>`,
+      tw: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2H3v16h5v4l4-4h5l4-4V2ZM11 11V7M16 11V7"></path></svg>`,
+      stk: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15v5h14v-5M8 16h8M8.5 12.5l7.5 1.5M9.5 8.5l7 3.5M12 4.5l5.5 5.5"></path></svg>`,
+      gitl: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 21-9-7 3-10 3 6h6l3-6 3 10Z"></path></svg>`,
+      steam: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="9" r="4"></circle><circle cx="7" cy="17" r="2.5"></circle><path d="m12 12-3 3M3 12l3 3"></path></svg>`,
+      simkl: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M7 4v16M17 4v16M3 9h4M17 9h4M3 15h4M17 15h4"></path></svg>`,
+      ytm: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor" stroke="none"></polygon></svg>`,
+      gmaps: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.4-6-11a6 6 0 1 1 12 0c0 5.6-6 11-6 11Z"></path><circle cx="12" cy="10" r="2"></circle></svg>`,
+      term: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>`,
+      link: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>`,
     };
 
-    const STAR_PROJECTS = [
-      {
-        path: "/slate",
-        target: "https://rishabhkrmahato.github.io/slate/",
-        badge: "App",
-        title: "DRRKM Slate",
-        tagline: "Local-first multi-pad scratchpad with checklists, images & PWA share",
-      },
-      {
-        path: "/dereddit",
-        target: "https://rishabhkrmahato.github.io/de-reddit/",
-        badge: "Tool",
-        title: "de-reddit",
-        tagline: "Client-side Reddit export auditor & wipe script generator",
-      },
-      {
-        path: "/gists",
-        target: "https://rishabhkrmahato.github.io/my-gists/",
-        badge: "Guides",
-        title: "my-gists",
-        tagline: "Interactive online field manual for PC setups, workflows & scripts",
-      },
+    const COPY_SVG = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>`;
+    const CHECK_SVG = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+
+    // Real routes mapping for Obsidian Atelier bands (0 mock entries)
+    const ROUTE_META = {
+      "/web":      { band: "hero", order: 1, title: "Personal Website", tag: "Portfolio, bio & UPI hub", icon: "web", brandDark: "#D8A979", brandLight: "#8F5E32", featured: true },
+      "/gh":       { band: "hero", order: 2, title: "GitHub", tag: "Open-source tools & repos", icon: "gh", brandDark: "#E6E3DC", brandLight: "#24292F" },
+
+      "/slate":    { band: "builds", order: 1, title: "DRRKM Slate", tag: "App · Offline scratchpad PWA", icon: "slate", brandDark: "#67B7F7", brandLight: "#0284C7" },
+      "/dereddit": { band: "builds", order: 2, title: "de-reddit", tag: "Privacy · Export auditor & scrubber", icon: "dereddit", brandDark: "#FB7185", brandLight: "#E11D48" },
+      "/gists":    { band: "builds", order: 3, title: "my-gists", tag: "Manual · Setups, workflows & scripts", icon: "gists", brandDark: "#C084FC", brandLight: "#7C3AED" },
+      "/simklhub": { band: "builds", order: 4, title: "Simkl Hub", tag: "Search · Films, series & anime", icon: "simklhub", brandDark: "#F472B6", brandLight: "#DB2777" },
+
+      "/wa":       { band: "socials", order: 1, title: "WhatsApp", tag: "Direct chat", icon: "wa", brandDark: "#4ADE80", brandLight: "#16A34A" },
+      "/tg":       { band: "socials", order: 2, title: "Telegram", tag: "@rishabhkrm", icon: "tg", brandDark: "#38BDF8", brandLight: "#0284C7" },
+      "/mail":     { band: "socials", order: 3, title: "Email", tag: "Mail app helper", icon: "mail", brandDark: "#D8A979", brandLight: "#8F5E32" },
+      "/ig":       { band: "socials", order: 4, title: "Instagram", tag: "@rishabhkrm", icon: "ig", brandDark: "#F472B6", brandLight: "#DB2777" },
+      "/x":        { band: "socials", order: 5, title: "X (Twitter)", tag: "@rishabhkrm", icon: "x", brandDark: "#EAE6DF", brandLight: "#1F2937" },
+      "/yt":       { band: "socials", order: 6, title: "YouTube", tag: "@rishabhkrm", icon: "yt", brandDark: "#F87171", brandLight: "#DC2626" },
+      "/li":       { band: "socials", order: 7, title: "LinkedIn", tag: "in/rishabhkrm", icon: "li", brandDark: "#60A5FA", brandLight: "#2563EB" },
+      "/dc":       { band: "socials", order: 8, title: "Discord", tag: "Direct profile", icon: "dc", brandDark: "#818CF8", brandLight: "#4F46E5" },
+
+      "/me":        { band: "utilities", order: 1,  title: "Gravatar", tag: "Unified identity & bio", icon: "user", brandDark: "#60A5FA", brandLight: "#2563EB" },
+      "/upi":       { band: "utilities", order: 2,  title: "UPI Pay", tag: "Instant UPI QR & handles", icon: "upi", brandDark: "#4ADE80", brandLight: "#059669" },
+      "/lt":        { band: "utilities", order: 3,  title: "Linktree", tag: "External bio links", icon: "tree", brandDark: "#4ADE80", brandLight: "#16A34A" },
+      "/ig/pixels": { band: "utilities", order: 4,  title: "Instagram · Pixels", tag: "Photography & frames", icon: "cam", brandDark: "#F472B6", brandLight: "#DB2777" },
+      "/th":        { band: "utilities", order: 5,  title: "Threads", tag: "@rishabhkrm", icon: "threads", brandDark: "#EAE6DF", brandLight: "#1F2937" },
+      "/fb":        { band: "utilities", order: 6,  title: "Facebook", tag: "Personal profile", icon: "fb", brandDark: "#60A5FA", brandLight: "#2563EB" },
+      "/pin":       { band: "utilities", order: 7,  title: "Pinterest", tag: "Saved visual boards", icon: "pin", brandDark: "#FB7185", brandLight: "#E11D48" },
+      "/tw":        { band: "utilities", order: 8,  title: "Twitch", tag: "Livestreams", icon: "tw", brandDark: "#C084FC", brandLight: "#7C3AED" },
+      "/stk":       { band: "utilities", order: 9,  title: "Stack Overflow", tag: "Developer Q&A", icon: "stk", brandDark: "#FBBF24", brandLight: "#B45309" },
+      "/gitl":      { band: "utilities", order: 10, title: "GitLab", tag: "Mirrors & repos", icon: "gitl", brandDark: "#FB923C", brandLight: "#C2410C" },
+      "/steam":     { band: "utilities", order: 11, title: "Steam", tag: "PC gaming library", icon: "steam", brandDark: "#60A5FA", brandLight: "#2563EB" },
+      "/simkl":     { band: "utilities", order: 12, title: "Simkl", tag: "Watchlist & anime", icon: "simkl", brandDark: "#38BDF8", brandLight: "#0284C7" },
+      "/ytm":       { band: "utilities", order: 13, title: "YouTube Music", tag: "Playlists & audio", icon: "ytm", brandDark: "#F87171", brandLight: "#DC2626" },
+      "/gmaps":     { band: "utilities", order: 14, title: "Google Maps", tag: "Local Guide reviews", icon: "gmaps", brandDark: "#4ADE80", brandLight: "#059669" },
+      "/gh/*":      { band: "utilities", order: 15, title: "GitHub Repo", tag: "Prefix /gh/<repo>", icon: "term", brandDark: "#D8A979", brandLight: "#8F5E32", prefill: "/gh/" },
+      "/io/*":      { band: "utilities", order: 16, title: "GitHub Pages", tag: "Prefix /io/<page>", icon: "term", brandDark: "#D8A979", brandLight: "#8F5E32", prefill: "/io/" },
+    };
+
+    const TAGLINES = [
+      "Geek x Dr. — doctor & self-taught tinkerer.",
+      "ज़िंदगी नाइंसाफ़ है, शिकायत करना बेकार है।",
+      "MBBS · Future MS OB-GYN · Curious builder of quiet tools.",
     ];
 
-    const FEATURED_PATHS = new Set(["/web", "/gh", "/slate", "/dereddit", "/gists"]);
-
-    const DYNAMIC_PLACEHOLDERS = {
-      "/gh/": "my-links",
-      "/io/": "slate",
-    };
-
-    const PREVIEW_META = {
-      "/web": {
-        title: "Personal Website",
-        desc: "Portfolio, bio, projects & UPI hub on GitHub Pages",
-        platform: "GitHub Pages",
-        accent: "#34d399",
-        image: "https://rishabhkrmahato.github.io/assets/img/og-banner.jpg",
-      },
-      "/gh": {
-        title: "GitHub Profile",
-        desc: "Open-source tools, Android apps, scripts & repos",
-        platform: "GitHub",
-        accent: "#a78bfa",
-      },
-      "/slate": {
-        title: "DRRKM Slate",
-        desc: "Local-first multi-pad scratchpad with checklists, images & PWA share",
-        platform: "Web App",
-        accent: "#38bdf8",
-        image: "https://rishabhkrmahato.github.io/slate/og-preview.png",
-      },
-      "/dereddit": {
-        title: "de-reddit",
-        desc: "Client-side Reddit export auditor & wipe script generator",
-        platform: "Privacy Tool",
-        accent: "#fb7185",
-        image: "https://rishabhkrmahato.github.io/de-reddit/og-preview.png",
-      },
-      "/gists": {
-        title: "my-gists",
-        desc: "Interactive online field manual for PC setups, workflows & scripts",
-        platform: "Live Book",
-        accent: "#a78bfa",
-      },
-      "/simklhub": {
-        title: "Simkl Search Hub",
-        desc: "Kinetic AMOLED search launchpad for films, series, anime & soundtracks",
-        platform: "Web App",
-        accent: "#e65370",
-      },
-      "/me": {
-        title: "Gravatar Profile",
-        desc: "Unified identity card, avatar & verified links",
-        platform: "Gravatar",
-        accent: "#38bdf8",
-      },
-      "/lt": {
-        title: "Linktree Hub",
-        desc: "External Linktree bio directory",
-        platform: "Linktree",
-        accent: "#34d399",
-      },
-      "/upi": {
-        title: "UPI & Payment Page",
-        desc: "Scan-ready UPI QR & instant payment handles",
-        platform: "UPI / Pay",
-        accent: "#34d399",
-        image: "https://rishabhkrmahato.github.io/assets/img/og-banner.jpg",
-      },
-      "/yt": {
-        title: "YouTube Channel",
-        desc: "Videos, demos & playlists by @rishabhkrm",
-        platform: "YouTube",
-        accent: "#ef4444",
-      },
-      "/ig/pixels": {
-        title: "Instagram · Pixels",
-        desc: "Photography, mobile shots & visual frames",
-        platform: "Instagram",
-        accent: "#f472b6",
-      },
-      "/ig": {
-        title: "Instagram",
-        desc: "Personal profile @rishabhkrm",
-        platform: "Instagram",
-        accent: "#f472b6",
-      },
-      "/x": {
-        title: "X (Twitter)",
-        desc: "Updates, dev notes & threads by @rishabhkrm",
-        platform: "X",
-        accent: "#94a3b8",
-      },
-      "/li": {
-        title: "LinkedIn",
-        desc: "Professional profile & background",
-        platform: "LinkedIn",
-        accent: "#38bdf8",
-      },
-      "/th": {
-        title: "Threads",
-        desc: "Short updates & posts @rishabhkrm",
-        platform: "Threads",
-        accent: "#94a3b8",
-      },
-      "/fb": {
-        title: "Facebook",
-        desc: "Personal profile on Facebook",
-        platform: "Facebook",
-        accent: "#60a5fa",
-      },
-      "/pin": {
-        title: "Pinterest",
-        desc: "Saved visual boards & design inspiration",
-        platform: "Pinterest",
-        accent: "#fb7185",
-      },
-      "/tw": {
-        title: "Twitch",
-        desc: "Livestreams & channel @rishabhkrm",
-        platform: "Twitch",
-        accent: "#a78bfa",
-      },
-      "/stk": {
-        title: "Stack Overflow",
-        desc: "Developer Q&A profile & answers",
-        platform: "Stack Overflow",
-        accent: "#fbbf24",
-      },
-      "/gitl": {
-        title: "GitLab",
-        desc: "GitLab repositories & profile",
-        platform: "GitLab",
-        accent: "#fb923c",
-      },
-      "/steam": {
-        title: "Steam Profile",
-        desc: "PC gaming library, activity & Steam ID",
-        platform: "Steam",
-        accent: "#60a5fa",
-      },
-      "/simkl": {
-        title: "Simkl Watchlist",
-        desc: "Tracked movies, TV series & anime history",
-        platform: "Simkl",
-        accent: "#38bdf8",
-      },
-      "/ytm": {
-        title: "YouTube Music",
-        desc: "Music profile & playlists on YouTube Music",
-        platform: "YT Music",
-        accent: "#ef4444",
-      },
-      "/gmaps": {
-        title: "Google Maps",
-        desc: "Local Guide reviews, photos & contributions",
-        platform: "Google Maps",
-        accent: "#34d399",
-      },
-      "/tg": {
-        title: "Telegram",
-        desc: "Direct chat with @rishabhkrm on Telegram",
-        platform: "Telegram",
-        accent: "#38bdf8",
-      },
-      "/dc": {
-        title: "Discord",
-        desc: "Discord user profile & direct contact",
-        platform: "Discord",
-        accent: "#818cf8",
-      },
-      "/wa": {
-        title: "WhatsApp",
-        desc: "Direct WhatsApp message link",
-        platform: "WhatsApp",
-        accent: "#34d399",
-      },
-      "/mail": {
-        title: "Direct Email Helper",
-        desc: "One-tap mailto launcher & address copy page",
-        platform: "Email",
-        accent: "#38bdf8",
-      },
-    };
-
-    const SECTION_CHIP_LABELS = {
-      "Identity & Main Hubs": "Hubs",
-      "Socials": "Socials",
-      "Gaming, Media & Reviews": "Media",
-      "Messaging & Contact": "Contact",
-      "Projects & Web Tools": "Tools",
-      "Dynamic Shortcuts": "Shortcuts",
-    };
-
-    const DEFAULT_CMD_PLACEHOLDER = "type alias or search (e.g. upi, yt, mail)...";
-
-    const cmdModesEl = document.getElementById("cmdModes");
-    const cmdForm = document.getElementById("cmdForm");
-    const cmdHost = document.getElementById("cmdHost");
-    const cmdInput = document.getElementById("cmdInput");
-    const clearCmdBtn = document.getElementById("clearCmdBtn");
-    const cmdQrBtn = document.getElementById("cmdQrBtn");
-    const cmdCopyBtn = document.getElementById("cmdCopyBtn");
-    const hintLeft = document.getElementById("hintLeft");
-    const routeBadge = document.getElementById("routeBadge");
-    const spotlightGrid = document.getElementById("spotlightGrid");
-    const categoryChipsEl = document.getElementById("categoryChips");
+    const avatarBox = document.getElementById("avatarBox");
+    const avatarImg = document.getElementById("avatarImg");
+    const istClock = document.getElementById("istClock");
+    const themeBtn = document.getElementById("themeBtn");
+    const themeLabel = document.getElementById("themeLabel");
+    const taglineText = document.getElementById("taglineText");
+    const heroRouteCount = document.getElementById("heroRouteCount");
+    const primaryStack = document.getElementById("primaryStack");
+    const dockTabs = document.getElementById("dockTabs");
+    const tabIndicator = document.getElementById("tabIndicator");
+    const countBuilds = document.getElementById("countBuilds");
+    const countSocials = document.getElementById("countSocials");
+    const countAll = document.getElementById("countAll");
+    const dockForm = document.getElementById("dockForm");
+    const dockInput = document.getElementById("dockInput");
+    const clearDockBtn = document.getElementById("clearDockBtn");
+    const jumpStrip = document.getElementById("jumpStrip");
+    const jumpGoLink = document.getElementById("jumpGoLink");
+    const jumpKind = document.getElementById("jumpKind");
+    const jumpText = document.getElementById("jumpText");
+    const jumpQrBtn = document.getElementById("jumpQrBtn");
+    const jumpCopyBtn = document.getElementById("jumpCopyBtn");
     const directoryEl = document.getElementById("directory");
+    const allRoutesBtn = document.getElementById("allRoutesBtn");
     const toastEl = document.getElementById("toast");
-    const topBtn = document.getElementById("topBtn");
 
     const qrModal = document.getElementById("qrModal");
+    const qrModalIcon = document.getElementById("qrModalIcon");
     const qrTitle = document.getElementById("qrTitle");
+    const qrSub = document.getElementById("qrSub");
     const qrSwitcher = document.getElementById("qrSwitcher");
     const qrCanvas = document.getElementById("qrCanvas");
-    const qrUrlEl = document.getElementById("qrUrl");
     const qrCloseBtn = document.getElementById("qrCloseBtn");
     const qrCopyBtn = document.getElementById("qrCopyBtn");
     const qrDownloadBtn = document.getElementById("qrDownloadBtn");
+    const qrOpenBtn = document.getElementById("qrOpenBtn");
 
-    const previewPopover = document.getElementById("previewPopover");
-    const previewSheet = document.getElementById("previewSheet");
-    const sheetPreviewBody = document.getElementById("sheetPreviewBody");
-    const sheetCloseBtn = document.getElementById("sheetCloseBtn");
-    const sheetOpenBtn = document.getElementById("sheetOpenBtn");
-    const sheetQrBtn = document.getElementById("sheetQrBtn");
-    const sheetCopyBtn = document.getElementById("sheetCopyBtn");
-
-    const fineHoverQuery = window.matchMedia ? window.matchMedia("(hover: hover) and (pointer: fine)") : null;
     const reducedMotionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+    const isReducedMotion = () => Boolean(reducedMotionQuery && reducedMotionQuery.matches);
 
-    function isReducedMotion() {
-      return Boolean(reducedMotionQuery && reducedMotionQuery.matches);
-    }
-
-    let sections = [];
-    let spotlightItems = [];
+    let allEntries = [];
+    let heroEntries = [];
+    let directoryEntries = [];
     let dynamicRules = [];
-    let staticRoutePaths = new Set();
-    let activePrefix = "";
-    let activeCategory = "all";
-    let hasAnimatedHeroes = false;
+    let staticRouteMap = new Map();
+    let activeTab = "featured";
+    let activeQrItem = null;
     let activeQrUrl = "";
     let activeQrSlug = "link";
-    let toastTimer = null;
     let lastFocus = null;
-    let sheetLastFocus = null;
-    let activeSheetItem = null;
-    let hoverTimer = null;
-    let hoveredCard = null;
-    let railDrag = null;
-    let railGlide = null;
-    let suppressRailClick = false;
-    let railResizeRaf = 0;
-    let sectionObserver = null;
-    const previewRegistry = new Map();
+    let toastTimer = null;
 
-    topBtn.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: isReducedMotion() ? "auto" : "smooth" });
+    // Avatar fallback on error
+    function triggerAvatarFallback() {
+      avatarBox.classList.add("is-fallback");
+    }
+    avatarImg.addEventListener("error", triggerAvatarFallback, { once: true });
+    if (avatarImg.complete && avatarImg.naturalWidth === 0) triggerAvatarFallback();
+
+    // Theme UI sync & radial toggle
+    function syncThemeUi(theme) {
+      const next = theme === "light" ? "Dark" : "Light";
+      const label = theme === "light" ? "Switch to dark mode" : "Switch to light mode";
+      themeLabel.textContent = next;
+      themeBtn.setAttribute("aria-label", label);
+      themeBtn.setAttribute("title", label);
+      if (qrModal.classList.contains("open") && activeQrUrl) {
+        drawQrCanvas();
+      }
+    }
+    syncThemeUi(window.DRRKM_THEME.getTheme());
+    window.DRRKM_THEME.onChange(syncThemeUi);
+    themeBtn.addEventListener("click", (e) => {
+      window.DRRKM_THEME.toggle(e);
     });
+
+    // Cursor border-light sheen (desktop mouse only)
+    window.DRRKM_THEME.attachSheen(document.body, ".sheen-card");
+
+    // Live IST Clock (refreshed every 30s)
+    function updateIstClock() {
+      try {
+        const formatted = new Intl.DateTimeFormat("en-IN", {
+          timeZone: "Asia/Kolkata",
+          hour: "numeric",
+          minute: "2-digit",
+          hour12: true,
+        }).format(new Date()).toUpperCase();
+        istClock.textContent = `${formatted} IST`;
+      } catch {
+        istClock.textContent = "IST";
+      }
+    }
+    updateIstClock();
+    setInterval(updateIstClock, 30000);
+
+    // 3-line cycling tagline (grapheme-safe for Devanagari, pauses when hidden or modal open)
+    (() => {
+      if (isReducedMotion()) {
+        taglineText.textContent = TAGLINES[0];
+        return;
+      }
+      const segmenter = typeof Intl !== "undefined" && Intl.Segmenter
+        ? new Intl.Segmenter("hi", { granularity: "grapheme" })
+        : null;
+      const toClusters = (s) => (segmenter ? Array.from(segmenter.segment(s), (x) => x.segment) : Array.from(s));
+      const clusters = TAGLINES.map(toClusters);
+
+      let lineIdx = 0;
+      let charIdx = clusters[0].length;
+      let phase = "hold"; // hold | deleting | typing
+      let timer = null;
+
+      function scheduleNext(delay) {
+        clearTimeout(timer);
+        if (document.hidden || qrModal.classList.contains("open")) return;
+        timer = setTimeout(step, delay);
+      }
+
+      function step() {
+        if (document.hidden || qrModal.classList.contains("open")) return;
+        const current = clusters[lineIdx];
+        if (phase === "hold") {
+          phase = "deleting";
+          scheduleNext(3600);
+          return;
+        }
+        if (phase === "deleting") {
+          if (charIdx > 0) {
+            charIdx--;
+            taglineText.textContent = current.slice(0, charIdx).join("");
+            scheduleNext(16);
+          } else {
+            lineIdx = (lineIdx + 1) % clusters.length;
+            phase = "typing";
+            scheduleNext(180);
+          }
+          return;
+        }
+        if (phase === "typing") {
+          const target = clusters[lineIdx];
+          if (charIdx < target.length) {
+            charIdx++;
+            taglineText.textContent = target.slice(0, charIdx).join("");
+            scheduleNext(28);
+          } else {
+            phase = "hold";
+            scheduleNext(3600);
+          }
+        }
+      }
+
+      window.resumeTagline = () => {
+        if (!isReducedMotion() && !document.hidden && !qrModal.classList.contains("open")) {
+          scheduleNext(phase === "hold" ? 1200 : 80);
+        }
+      };
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) clearTimeout(timer);
+        else window.resumeTagline();
+      });
+
+      scheduleNext(3600);
+    })();
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
     function showToast(msg) {
       toastEl.textContent = msg;
@@ -2095,403 +1934,531 @@
       showToast("Copied " + text.replace(/^https?:\/\//, ""));
     }
 
+    function setCopyBtnIdle(btn) {
+      btn.classList.remove("copied");
+      btn.innerHTML = `${COPY_SVG}<span>Copy</span>`;
+    }
+
     function flashCopied(btn) {
       if (!btn) return;
-      if (!btn.dataset.origLabel) {
-        btn.dataset.origLabel = btn.textContent.trim();
-      }
-      btn.textContent = "Copied \u2713";
+      btn.innerHTML = `${CHECK_SVG}<span>Copied</span>`;
       btn.classList.add("copied");
       clearTimeout(Number(btn.dataset.copyTimer || 0));
-      btn.dataset.copyTimer = String(setTimeout(() => {
-        btn.textContent = btn.dataset.origLabel || "Copy";
-        btn.classList.remove("copied");
-      }, 1500));
+      btn.dataset.copyTimer = String(setTimeout(() => setCopyBtnIdle(btn), 1500));
     }
 
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function formatTargetParts(rawUrl) {
-      const raw = String(rawUrl || "").trim();
-      try {
-        const parsed = new URL(raw);
-        const host = parsed.hostname.replace(/^www\./i, "");
-        const suffix = (parsed.pathname === "/" ? "" : parsed.pathname) + parsed.search + parsed.hash;
-        return { host: host || raw, path: suffix, full: raw };
-      } catch {
-        return { host: "", path: raw, full: raw };
-      }
-    }
-
-    function renderTargetHtml(rawUrl) {
-      const parts = formatTargetParts(rawUrl);
-      const hostHtml = parts.host ? `<span class="target-host">${escapeHtml(parts.host)}</span>` : "";
-      const pathHtml = parts.path ? `<span class="target-path">${escapeHtml(parts.path)}</span>` : "";
-      return hostHtml + pathHtml;
-    }
-
-    function cleanDisplayTarget(url) {
-      return String(url || "").replace(/^https?:\/\/(www\.)?/i, "").replace(/\/$/, "");
-    }
-
-    function normalizeRoute(raw) {
+    function normalizeSlug(raw) {
       return String(raw || "")
         .trim()
         .replace(/^https?:\/\/[^/]+/i, "")
         .replace(/^\/+/, "");
     }
 
-    function navigateTo(path) {
-      const clean = "/" + normalizeRoute(path);
-      window.location.href = isLocalFile ? BASE_URL + clean : clean;
+    function cleanDisplayTarget(url) {
+      return String(url || "").replace(/^https?:\/\/(www\.)?/i, "").replace(/\/$/, "");
     }
 
-    // Lightweight mouse-only card sheen (disabled on touch)
-    function attachCardSheen(container, selector) {
-      container.addEventListener("pointermove", (e) => {
-        if (e.pointerType !== "mouse" || (railDrag && railDrag.active)) return;
-        const card = e.target.closest(selector);
-        if (!card) return;
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+    function resolveHref(path) {
+      const clean = path.startsWith("/") ? path : "/" + path;
+      return isLocalFile ? BASE_URL + clean : clean;
+    }
+
+    function buildBrandStyle(item) {
+      const dark = item.brandDark || "#D8A979";
+      const light = item.brandLight || "#8F5E32";
+      return `--brand-dark:${dark};--brand-light:${light};`;
+    }
+
+    function mapFallbackBand(sectionTitle) {
+      if (sectionTitle === "Projects & Web Tools") return "builds";
+      if (sectionTitle === "Messaging & Contact" || sectionTitle === "Socials") return "socials";
+      return "utilities";
+    }
+
+    function hydrateEntry(item, sectionTitle, fallbackIdx) {
+      const paths = Array.isArray(item.paths) && item.paths.length ? item.paths : [item.path];
+      const primary = paths[0];
+      const meta = ROUTE_META[primary] || null;
+      let host = "drrkm.pages.dev";
+      if (!item.isStaticPage && item.target) {
+        try {
+          host = new URL(item.target).hostname.replace(/^www\./i, "") || host;
+        } catch {}
+      }
+      return {
+        paths,
+        primary,
+        target: item.target || "",
+        displayTarget: item.isStaticPage ? "Direct email helper" : cleanDisplayTarget(item.target),
+        dynamic: Boolean(item.dynamic),
+        isStaticPage: Boolean(item.isStaticPage),
+        section: sectionTitle || "",
+        band: (meta && meta.band) || mapFallbackBand(sectionTitle),
+        order: (meta && meta.order) || 1000 + fallbackIdx,
+        title: (meta && meta.title) || primary.replace(/^\/+/, "") || host,
+        tag: (meta && meta.tag) || (item.isStaticPage ? "Static page" : host),
+        icon: (meta && meta.icon) || (item.dynamic ? "term" : "link"),
+        brandDark: (meta && meta.brandDark) || "#D8A979",
+        brandLight: (meta && meta.brandLight) || "#8F5E32",
+        featured: Boolean(meta && meta.featured),
+        prefill: (meta && meta.prefill) || "",
+      };
+    }
+
+    function renderActionsHtml(item) {
+      const fullPrimary = BASE_URL + item.primary;
+      const qrPayload = escapeHtml(JSON.stringify(item.paths));
+      if (item.prefill) {
+        return `
+          <div class="card-actions">
+            <button type="button" class="act-btn" data-prefill="${escapeHtml(item.prefill)}">Try</button>
+          </div>
+        `;
+      }
+      return `
+        <div class="card-actions">
+          <button type="button" class="act-btn btn-copy-act" data-copy="${escapeHtml(fullPrimary)}">${COPY_SVG}<span>Copy</span></button>
+          <button type="button" class="act-btn" data-qr-paths="${qrPayload}">QR</button>
+        </div>
+      `;
+    }
+
+    function renderHeroStack() {
+      const list = heroEntries.length
+        ? heroEntries
+        : [
+            hydrateEntry({ paths: ["/web"], target: "https://rishabhkrmahato.github.io" }, "Identity & Main Hubs", 0),
+            hydrateEntry({ paths: ["/gh"], target: "https://github.com/rishabhkrmahato" }, "Identity & Main Hubs", 1),
+          ];
+
+      primaryStack.innerHTML = list.map((it) => {
+        const href = resolveHref(it.primary);
+        const iconSvg = ICONS[it.icon] || ICONS.link;
+        return `
+          <article class="primary-door sheen-card brand-host${it.featured ? " is-featured" : ""}" style="${buildBrandStyle(it)}">
+            <div class="door-top">
+              <div class="door-lead">
+                <span class="brand-icon" aria-hidden="true">${iconSvg}</span>
+                <div style="min-width:0;">
+                  <div class="door-title"><a class="card-link" href="${escapeHtml(href)}">${escapeHtml(it.title)}</a></div>
+                  <div class="door-sub">${escapeHtml(it.tag)}</div>
+                </div>
+              </div>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div class="door-foot">
+              <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1;">
+                <span class="door-slug">${escapeHtml(it.primary)}</span>
+                <span class="door-domain">${escapeHtml(it.displayTarget)}</span>
+              </div>
+              ${renderActionsHtml(it)}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // Sliding Spring Pill Indicator
+    function positionTabIndicator() {
+      const activeBtn = dockTabs.querySelector(".dock-tab.active");
+      if (!activeBtn) return;
+      tabIndicator.style.width = `${activeBtn.offsetWidth}px`;
+      tabIndicator.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
+    }
+
+    function setActiveTab(tab) {
+      activeTab = tab;
+      dockTabs.querySelectorAll(".dock-tab").forEach((btn) => {
+        const isOn = btn.dataset.tab === tab;
+        btn.classList.toggle("active", isOn);
+        btn.setAttribute("aria-selected", String(isOn));
       });
-    }
-    attachCardSheen(spotlightGrid, ".spotlight-card");
-    attachCardSheen(directoryEl, ".project-card");
-
-    // === Pure-JS ISO/IEC 18004 QR Code Generator (Byte mode, EC Level M, V1–V10) ===
-    const QR = (() => {
-      const PARAMS = [
-        null,
-        [26, 10, 1, 16, 0, 0],
-        [44, 16, 1, 28, 0, 0],
-        [70, 26, 1, 44, 0, 0],
-        [100, 18, 2, 32, 0, 0],
-        [134, 24, 2, 43, 0, 0],
-        [172, 16, 4, 27, 0, 0],
-        [196, 18, 4, 31, 0, 0],
-        [242, 22, 2, 38, 2, 39],
-        [292, 22, 3, 36, 2, 37],
-        [346, 26, 4, 43, 1, 44],
-      ];
-      const ALIGN = [
-        [], [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34],
-        [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50],
-      ];
-      const VER_INFO = { 7: 0x07c94, 8: 0x085bc, 9: 0x09a99, 10: 0x0a4d3 };
-      const EXP = new Uint8Array(512);
-      const LOG = new Uint8Array(256);
-      let x = 1;
-      for (let i = 0; i < 255; i++) {
-        EXP[i] = x;
-        LOG[x] = i;
-        x <<= 1;
-        if (x & 0x100) x ^= 0x11d;
-      }
-      for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
-
-      const gfMul = (a, b) => (a && b ? EXP[LOG[a] + LOG[b]] : 0);
-
-      function rsEncode(data, ecLen) {
-        let poly = [1];
-        for (let i = 0; i < ecLen; i++) {
-          const nxt = new Array(poly.length + 1).fill(0);
-          const f = EXP[i];
-          for (let j = 0; j < poly.length; j++) {
-            nxt[j] ^= poly[j];
-            nxt[j + 1] ^= gfMul(poly[j], f);
-          }
-          poly = nxt;
-        }
-        const rem = new Array(ecLen).fill(0);
-        for (const b of data) {
-          const factor = b ^ rem.shift();
-          rem.push(0);
-          if (factor) {
-            for (let i = 0; i < ecLen; i++) rem[i] ^= gfMul(poly[i + 1], factor);
-          }
-        }
-        return rem;
-      }
-
-      function formatBits(mask) {
-        const data = mask;
-        let rem = data;
-        for (let i = 0; i < 10; i++) rem = (rem << 1) ^ (((rem >> 9) & 1) * 0x537);
-        return ((data << 10) | rem) ^ 0x5412;
-      }
-
-      function encode(text) {
-        const raw = new TextEncoder().encode(text);
-        const n = raw.length;
-        let ver = 0;
-        for (let v = 1; v <= 10; v++) {
-          const [, , g1b, g1d, g2b, g2d] = PARAMS[v];
-          const cap = g1b * g1d + g2b * g2d;
-          const cb = v < 10 ? 8 : 16;
-          if (4 + cb + n * 8 <= cap * 8) { ver = v; break; }
-        }
-        if (!ver) throw new Error("URL too long for QR");
-
-        const [, ecLen, g1b, g1d, g2b, g2d] = PARAMS[ver];
-        const cap = g1b * g1d + g2b * g2d;
-        const cb = ver < 10 ? 8 : 16;
-        const bits = [];
-        const push = (val, len) => {
-          for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
-        };
-
-        push(0b0100, 4);
-        push(n, cb);
-        for (const b of raw) push(b, 8);
-        push(0, Math.min(4, cap * 8 - bits.length));
-        while (bits.length % 8) bits.push(0);
-
-        const cw = [];
-        for (let i = 0; i < bits.length; i += 8) {
-          let v = 0;
-          for (let j = 0; j < 8; j++) v = (v << 1) | bits[i + j];
-          cw.push(v);
-        }
-        for (let tog = 0; cw.length < cap; tog ^= 1) cw.push(tog ? 0x11 : 0xec);
-
-        const bData = [], bEc = [];
-        let idx = 0;
-        for (let i = 0; i < g1b; i++) {
-          const blk = cw.slice(idx, idx + g1d); idx += g1d;
-          bData.push(blk); bEc.push(rsEncode(blk, ecLen));
-        }
-        for (let i = 0; i < g2b; i++) {
-          const blk = cw.slice(idx, idx + g2d); idx += g2d;
-          bData.push(blk); bEc.push(rsEncode(blk, ecLen));
-        }
-
-        const finalCw = [];
-        const maxD = Math.max(...bData.map((b) => b.length));
-        for (let i = 0; i < maxD; i++) {
-          for (const b of bData) if (i < b.length) finalCw.push(b[i]);
-        }
-        for (let i = 0; i < ecLen; i++) {
-          for (const b of bEc) finalCw.push(b[i]);
-        }
-
-        const size = 17 + 4 * ver;
-        const grid = Array.from({ length: size }, () => new Uint8Array(size));
-        const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
-        const setFunc = (r, c, val) => { grid[r][c] = val ? 1 : 0; isFunc[r][c] = 1; };
-
-        const drawFinder = (r0, c0) => {
-          for (let dr = -1; dr <= 7; dr++) {
-            for (let dc = -1; dc <= 7; dc++) {
-              const r = r0 + dr, c = c0 + dc;
-              if (r >= 0 && r < size && c >= 0 && c < size) {
-                const inOut = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
-                const onB = dr === 0 || dr === 6 || dc === 0 || dc === 6;
-                const inC = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
-                setFunc(r, c, inOut && (onB || inC));
-              }
-            }
-          }
-        };
-        drawFinder(0, 0);
-        drawFinder(0, size - 7);
-        drawFinder(size - 7, 0);
-
-        for (let i = 8; i < size - 8; i++) {
-          setFunc(6, i, i % 2 === 0);
-          setFunc(i, 6, i % 2 === 0);
-        }
-
-        const pos = ALIGN[ver];
-        if (pos.length) {
-          const last = pos[pos.length - 1];
-          for (const r0 of pos) {
-            for (const c0 of pos) {
-              if ((r0 === 6 && c0 === 6) || (r0 === 6 && c0 === last) || (r0 === last && c0 === 6)) continue;
-              for (let dr = -2; dr <= 2; dr++) {
-                for (let dc = -2; dc <= 2; dc++) {
-                  setFunc(r0 + dr, c0 + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
-                }
-              }
-            }
-          }
-        }
-
-        for (let i = 0; i < 9; i++) {
-          if (i !== 6) { setFunc(8, i, 0); setFunc(i, 8, 0); }
-        }
-        for (let i = 0; i < 8; i++) {
-          setFunc(8, size - 1 - i, 0);
-          setFunc(size - 1 - i, 8, 0);
-        }
-        setFunc(size - 8, 8, 1);
-
-        if (ver >= 7) {
-          const vb = VER_INFO[ver];
-          for (let i = 0; i < 18; i++) {
-            const bit = (vb >> i) & 1;
-            const r = Math.floor(i / 3), c = size - 11 + (i % 3);
-            setFunc(r, c, bit);
-            setFunc(c, r, bit);
-          }
-        }
-
-        const dataBits = [];
-        for (const byte of finalCw) {
-          for (let i = 7; i >= 0; i--) dataBits.push((byte >> i) & 1);
-        }
-
-        let bi = 0, up = true;
-        for (let col = size - 1; col > 0; col -= 2) {
-          if (col === 6) col--;
-          for (let step = 0; step < size; step++) {
-            const r = up ? size - 1 - step : step;
-            for (let dc = 0; dc >= -1; dc--) {
-              const c = col + dc;
-              if (!isFunc[r][c]) grid[r][c] = bi < dataBits.length ? dataBits[bi++] : 0;
-            }
-          }
-          up = !up;
-        }
-
-        const maskCond = (m, r, c) => {
-          switch (m) {
-            case 0: return (r + c) % 2 === 0;
-            case 1: return r % 2 === 0;
-            case 2: return c % 3 === 0;
-            case 3: return (r + c) % 3 === 0;
-            case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
-            case 5: return ((r * c) % 2) + ((r * c) % 3) === 0;
-            case 6: return (((r * c) % 2) + ((r * c) % 3)) % 2 === 0;
-            default: return (((r + c) % 2) + ((r * c) % 3)) % 2 === 0;
-          }
-        };
-
-        const coords1 = [
-          [8, 0], [8, 1], [8, 2], [8, 3], [8, 4], [8, 5], [8, 7], [8, 8],
-          [7, 8], [5, 8], [4, 8], [3, 8], [2, 8], [1, 8], [0, 8],
-        ];
-
-        const score = (mat) => {
-          let pen = 0, dark = 0;
-          for (let r = 0; r < size; r++) {
-            let run = 1;
-            dark += mat[r][0];
-            for (let c = 1; c < size; c++) {
-              dark += mat[r][c];
-              if (mat[r][c] === mat[r][c - 1]) run++;
-              else { if (run >= 5) pen += run - 2; run = 1; }
-            }
-            if (run >= 5) pen += run - 2;
-          }
-          for (let c = 0; c < size; c++) {
-            let run = 1;
-            for (let r = 1; r < size; r++) {
-              if (mat[r][c] === mat[r - 1][c]) run++;
-              else { if (run >= 5) pen += run - 2; run = 1; }
-            }
-            if (run >= 5) pen += run - 2;
-          }
-          for (let r = 0; r < size - 1; r++) {
-            for (let c = 0; c < size - 1; c++) {
-              const v = mat[r][c];
-              if (v === mat[r][c + 1] && v === mat[r + 1][c] && v === mat[r + 1][c + 1]) pen += 3;
-            }
-          }
-          pen += Math.floor(Math.abs(dark * 20 - size * size * 10) / (size * size)) * 10;
-          return pen;
-        };
-
-        let bestMat = null, bestPen = Infinity;
-        for (let m = 0; m < 8; m++) {
-          const mat = grid.map((row) => new Uint8Array(row));
-          for (let r = 0; r < size; r++) {
-            for (let c = 0; c < size; c++) {
-              if (!isFunc[r][c] && maskCond(m, r, c)) mat[r][c] ^= 1;
-            }
-          }
-          const fb = formatBits(m);
-          for (let i = 0; i < 15; i++) {
-            const [r, c] = coords1[i];
-            mat[r][c] = (fb >> (14 - i)) & 1;
-          }
-          for (let i = 0; i < 7; i++) mat[size - 1 - i][8] = (fb >> (14 - i)) & 1;
-          for (let i = 0; i < 8; i++) mat[8][size - 8 + i] = (fb >> (7 - i)) & 1;
-          const p = score(mat);
-          if (p < bestPen) { bestPen = p; bestMat = mat; }
-        }
-        return bestMat;
-      }
-
-      function drawToCanvas(canvas, text) {
-        const mat = encode(text);
-        const n = mat.length;
-        const quiet = 4;
-        const total = n + quiet * 2;
-        const px = 448;
-        const scale = Math.floor(px / total);
-        const actual = scale * total;
-        canvas.width = actual;
-        canvas.height = actual;
-        const ctx = canvas.getContext("2d");
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 0, actual, actual);
-        ctx.fillStyle = "#000000";
-        for (let r = 0; r < n; r++) {
-          for (let c = 0; c < n; c++) {
-            if (mat[r][c]) {
-              ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
-            }
-          }
-        }
-      }
-
-      return { drawToCanvas };
-    })();
-
-    function getModalFocusables(backdropEl) {
-      const modalBox = backdropEl && backdropEl.querySelector(".modal");
-      if (!modalBox) return [];
-      return Array.from(
-        modalBox.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
-      ).filter((el) => el.getClientRects().length > 0);
+      positionTabIndicator();
+      renderDirectory();
     }
 
-    function getOpenModal() {
-      if (previewSheet.classList.contains("open")) return previewSheet;
-      if (qrModal.classList.contains("open")) return qrModal;
-      return null;
+    dockTabs.addEventListener("click", (e) => {
+      const btn = e.target.closest(".dock-tab[data-tab]");
+      if (!btn) return;
+      setActiveTab(btn.dataset.tab);
+    });
+
+    window.addEventListener("resize", positionTabIndicator);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(positionTabIndicator);
+    }
+
+    function resolveDynamicTarget(rule, seg) {
+      const cleanSeg = String(seg || "").replace(/^\/+/, "");
+      const t = String(rule.target || "");
+      if (t.includes(":splat")) return t.replace(/:splat/g, cleanSeg);
+      if (t.includes("*")) return t.replace(/\*/g, cleanSeg);
+      return cleanSeg ? t.replace(/\/+$/, "") + "/" + cleanSeg : t;
+    }
+
+    function resolveJumpState() {
+      const raw = dockInput.value;
+      const slug = normalizeSlug(raw);
+      if (!slug) return null;
+
+      const candidate = "/" + slug;
+      const lower = candidate.toLowerCase();
+
+      const staticMatch = staticRouteMap.get(lower);
+      if (staticMatch) {
+        return {
+          kind: "Route",
+          path: staticMatch.primary,
+          paths: staticMatch.paths,
+          href: resolveHref(staticMatch.primary),
+          targetDisplay: staticMatch.displayTarget,
+          readyToNavigate: true,
+        };
+      }
+
+      const dynMatch = dynamicRules.find((r) => lower.startsWith(r.prefix.toLowerCase()));
+      if (dynMatch) {
+        const seg = candidate.slice(dynMatch.prefix.length);
+        const resolvedUrl = resolveDynamicTarget(dynMatch, seg || ":splat");
+        return {
+          kind: "Dynamic",
+          path: candidate,
+          paths: [candidate],
+          href: resolveHref(candidate),
+          targetDisplay: cleanDisplayTarget(resolvedUrl),
+          readyToNavigate: Boolean(seg),
+          prefix: dynMatch.prefix,
+        };
+      }
+
+      return {
+        kind: "Direct",
+        path: candidate,
+        paths: [candidate],
+        href: resolveHref(candidate),
+        targetDisplay: `drrkm.pages.dev${candidate}`,
+        readyToNavigate: true,
+      };
+    }
+
+    function syncJumpStrip() {
+      const hasText = dockInput.value.trim().length > 0;
+      clearDockBtn.classList.toggle("hidden", !hasText);
+      const state = resolveJumpState();
+      if (!state) {
+        jumpStrip.classList.add("hidden");
+        return;
+      }
+
+      jumpKind.textContent = state.kind;
+      jumpGoLink.href = state.href;
+      if (state.kind === "Dynamic" && !state.readyToNavigate) {
+        jumpText.innerHTML = `Type path after <strong>${escapeHtml(state.prefix)}</strong> → <strong>${escapeHtml(state.targetDisplay)}</strong>`;
+      } else if (state.kind === "Direct") {
+        jumpText.innerHTML = `Open <strong>${escapeHtml(state.targetDisplay)}</strong> directly (includes unlisted links)`;
+      } else {
+        jumpText.innerHTML = `<strong>${escapeHtml(state.path)}</strong> → ${escapeHtml(state.targetDisplay)}`;
+      }
+      jumpStrip.classList.remove("hidden");
+    }
+
+    function matchesQuery(item, q) {
+      if (!q) return true;
+      return (
+        item.paths.some((p) => p.toLowerCase().includes(q)) ||
+        item.title.toLowerCase().includes(q) ||
+        item.tag.toLowerCase().includes(q) ||
+        item.target.toLowerCase().includes(q) ||
+        item.section.toLowerCase().includes(q)
+      );
+    }
+
+    function renderBuildCards(items) {
+      return `
+        <section class="band">
+          <div class="band-head">
+            <h2 class="band-title">Selected Builds</h2>
+            <span class="band-count">${items.length}</span>
+          </div>
+          <div class="builds-grid">
+            ${items.map((it) => {
+              const iconSvg = ICONS[it.icon] || ICONS.link;
+              const href = resolveHref(it.primary);
+              return `
+                <article class="build-card sheen-card brand-host" style="${buildBrandStyle(it)}">
+                  <div>
+                    <div class="build-top">
+                      <span class="brand-icon" aria-hidden="true">${iconSvg}</span>
+                      <span class="card-arrow" aria-hidden="true">↗</span>
+                    </div>
+                    <h3 class="build-title" style="margin-top:12px;"><a class="card-link" href="${escapeHtml(href)}">${escapeHtml(it.title)}</a></h3>
+                    <p class="build-desc">${escapeHtml(it.tag)}</p>
+                  </div>
+                  <div class="build-foot">
+                    <span class="slug-mono">${escapeHtml(it.primary)}</span>
+                    ${renderActionsHtml(it)}
+                  </div>
+                </article>
+              `;
+            }).join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderSocialCards(items) {
+      return `
+        <section class="band">
+          <div class="band-head">
+            <h2 class="band-title">Connect &amp; Socials</h2>
+            <span class="band-count">${items.length}</span>
+          </div>
+          <div class="socials-grid">
+            ${items.map((it) => {
+              const iconSvg = ICONS[it.icon] || ICONS.link;
+              const href = resolveHref(it.primary);
+              return `
+                <article class="social-card sheen-card brand-host" style="${buildBrandStyle(it)}">
+                  <div class="social-top">
+                    <div class="social-lead">
+                      <span class="brand-icon brand-icon-sm" aria-hidden="true">${iconSvg}</span>
+                      <div style="min-width:0;">
+                        <div class="social-name"><a class="card-link" href="${escapeHtml(href)}">${escapeHtml(it.title)}</a></div>
+                        <div class="social-tag">${escapeHtml(it.tag)}</div>
+                      </div>
+                    </div>
+                    <span class="card-arrow" aria-hidden="true">↗</span>
+                  </div>
+                  <div class="social-foot">
+                    <span class="slug-mono">${escapeHtml(it.primary)}</span>
+                    ${renderActionsHtml(it)}
+                  </div>
+                </article>
+              `;
+            }).join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderUtilityRows(items) {
+      const len = items.length;
+      const isOdd = len % 2 === 1;
+      return `
+        <section class="band">
+          <div class="band-head">
+            <h2 class="band-title">Profiles &amp; Utilities</h2>
+            <span class="band-count">${len}</span>
+          </div>
+          <div class="utilities-grid">
+            ${items.map((it, idx) => {
+              const iconSvg = ICONS[it.icon] || ICONS.link;
+              const isLast = idx === len - 1;
+              const isSecondLast = !isOdd && idx === len - 2;
+              const rowClasses = ["utility-row"];
+              if (isOdd && isLast) rowClasses.push("is-full-row");
+              else if (isLast || isSecondLast) rowClasses.push("is-last-row");
+
+              const alts = it.paths.slice(1);
+              const altHtml = alts.map((a) => `<span class="alias-pill">${escapeHtml(a)}</span>`).join("");
+              const href = it.prefill ? "#" : resolveHref(it.primary);
+              const linkAttr = it.prefill ? ` data-prefill="${escapeHtml(it.prefill)}"` : "";
+
+              return `
+                <article class="${rowClasses.join(" ")} brand-host" style="${buildBrandStyle(it)}">
+                  <div class="utility-lead">
+                    <span class="brand-icon brand-icon-sm" aria-hidden="true">${iconSvg}</span>
+                    <div class="utility-copy">
+                      <div class="utility-title-line">
+                        <a class="card-link utility-name" href="${escapeHtml(href)}"${linkAttr}>${escapeHtml(it.title)}</a>
+                        ${altHtml}
+                      </div>
+                      <div class="utility-meta">
+                        <span>${escapeHtml(it.primary)}</span>
+                        <span>·</span>
+                        <span>${escapeHtml(it.tag)}</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="utility-right">
+                    ${renderActionsHtml(it)}
+                    <span class="card-arrow" aria-hidden="true">↗</span>
+                  </div>
+                </article>
+              `;
+            }).join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderDirectory() {
+      const q = normalizeSlug(dockInput.value).toLowerCase();
+      const searching = q.length > 0;
+
+      const builds = directoryEntries.filter((it) => it.band === "builds" && matchesQuery(it, q));
+      const socials = directoryEntries.filter((it) => it.band === "socials" && matchesQuery(it, q));
+      const utilities = directoryEntries.filter((it) => it.band === "utilities" && matchesQuery(it, q));
+      const heroMatched = searching ? heroEntries.filter((it) => matchesQuery(it, q)) : [];
+
+      const parts = [];
+      if (searching) {
+        if (heroMatched.length) {
+          parts.push(renderUtilityRows(heroMatched).replace("Profiles &amp; Utilities", "Primary Destinations"));
+        }
+        if (builds.length) parts.push(renderBuildCards(builds));
+        if (socials.length) parts.push(renderSocialCards(socials));
+        if (utilities.length) parts.push(renderUtilityRows(utilities));
+      } else {
+        if ((activeTab === "featured" || activeTab === "builds" || activeTab === "all") && builds.length) {
+          parts.push(renderBuildCards(builds));
+        }
+        if ((activeTab === "featured" || activeTab === "socials" || activeTab === "all") && socials.length) {
+          parts.push(renderSocialCards(socials));
+        }
+        if (activeTab === "all" && utilities.length) {
+          parts.push(renderUtilityRows(utilities));
+        }
+      }
+
+      if (!parts.length && searching) {
+        directoryEl.innerHTML = `
+          <div class="empty-state">
+            No public route matches <code>/${escapeHtml(q)}</code>.<br />
+            Press <strong>Enter</strong> above to open <code>drrkm.pages.dev/${escapeHtml(q)}</code> directly (works for unlisted private links too).
+          </div>
+        `;
+        return;
+      }
+
+      directoryEl.innerHTML = parts.join("");
+    }
+
+    // Search & Jump Strip events
+    function prefillDock(prefix) {
+      dockInput.value = prefix;
+      syncJumpStrip();
+      renderDirectory();
+      dockInput.focus();
+      dockInput.setSelectionRange(prefix.length, prefix.length);
+      window.scrollTo({ top: Math.max(0, dockTabs.getBoundingClientRect().top + window.scrollY - 24), behavior: isReducedMotion() ? "auto" : "smooth" });
+    }
+
+    dockInput.addEventListener("input", () => {
+      syncJumpStrip();
+      renderDirectory();
+    });
+
+    clearDockBtn.addEventListener("click", () => {
+      dockInput.value = "";
+      syncJumpStrip();
+      renderDirectory();
+      dockInput.focus();
+    });
+
+    dockForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const state = resolveJumpState();
+      if (!state) {
+        dockInput.focus();
+        return;
+      }
+      if (state.kind === "Dynamic" && !state.readyToNavigate) {
+        showToast("Type a path after " + state.prefix);
+        dockInput.focus();
+        return;
+      }
+      window.location.href = state.href;
+    });
+
+    jumpGoLink.addEventListener("click", (e) => {
+      const state = resolveJumpState();
+      if (state && state.kind === "Dynamic" && !state.readyToNavigate) {
+        e.preventDefault();
+        showToast("Type a path after " + state.prefix);
+        dockInput.focus();
+      }
+    });
+
+    jumpQrBtn.addEventListener("click", () => {
+      const state = resolveJumpState();
+      if (!state || !state.readyToNavigate) {
+        showToast(state && state.prefix ? "Type a path after " + state.prefix : "Type a route first");
+        dockInput.focus();
+        return;
+      }
+      openQr(state.paths, jumpQrBtn);
+    });
+
+    jumpCopyBtn.addEventListener("click", async () => {
+      const state = resolveJumpState();
+      if (!state || !state.readyToNavigate) {
+        showToast(state && state.prefix ? "Type a path after " + state.prefix : "Type a route first");
+        dockInput.focus();
+        return;
+      }
+      await copyText(BASE_URL + state.path);
+      flashCopied(jumpCopyBtn);
+    });
+
+    allRoutesBtn.addEventListener("click", () => {
+      if (dockInput.value) {
+        dockInput.value = "";
+        syncJumpStrip();
+      }
+      setActiveTab("all");
+      window.scrollTo({ top: 0, behavior: isReducedMotion() ? "auto" : "smooth" });
+    });
+
+    // Offline EC-H RKM QR Modal
+    function getQrColors() {
+      const cs = getComputedStyle(document.documentElement);
+      return {
+        bg: cs.getPropertyValue("--qr-plate").trim() || "#F4F1EA",
+        fg: cs.getPropertyValue("--qr-ink").trim() || "#141311",
+      };
+    }
+
+    function drawQrCanvas() {
+      if (!activeQrUrl) return;
+      const { bg, fg } = getQrColors();
+      window.DRRKM_QR.drawToCanvas(qrCanvas, activeQrUrl, {
+        bg,
+        fg,
+        badge: "RKM",
+        sizePx: 448,
+      });
     }
 
     function setQrTarget(path) {
       const cleanPath = path.startsWith("/") ? path : "/" + path;
       activeQrUrl = BASE_URL + cleanPath;
       activeQrSlug = cleanPath.replace(/[^a-z0-9_-]/gi, "-").replace(/^-+|-+$/g, "") || "link";
-      qrTitle.textContent = cleanPath;
-      qrUrlEl.textContent = activeQrUrl;
-      qrUrlEl.href = activeQrUrl;
-      QR.drawToCanvas(qrCanvas, activeQrUrl);
+
+      const matched = staticRouteMap.get(cleanPath.toLowerCase());
+      const title = (matched && matched.title) || cleanPath;
+      const iconKey = (matched && matched.icon) || "link";
+      const iconBrand = matched ? buildBrandStyle(matched) : "";
+
+      qrModalIcon.setAttribute("style", iconBrand);
+      qrModalIcon.innerHTML = ICONS[iconKey] || ICONS.link;
+      qrTitle.textContent = title;
+      qrSub.textContent = `drrkm.pages.dev${cleanPath}`;
+      qrOpenBtn.href = resolveHref(cleanPath);
+      setCopyBtnIdle(qrCopyBtn);
+      drawQrCanvas();
     }
 
     function openQr(paths, focusReturnEl = null) {
       const list = Array.isArray(paths) ? paths : [paths];
       if (!list.length) return;
-
-      cancelHoverPreview();
       if (!qrModal.classList.contains("open")) {
         lastFocus = focusReturnEl || document.activeElement;
       }
 
       if (list.length > 1) {
         qrSwitcher.innerHTML = list
-          .map((p, i) => `<button type="button" class="qr-tab ${i === 0 ? "active" : ""}" data-qr-pick="${escapeHtml(p)}">${escapeHtml(p)}</button>`)
+          .map((p, i) => `<button type="button" class="qr-tab${i === 0 ? " active" : ""}" data-qr-pick="${escapeHtml(p)}">${escapeHtml(p)}</button>`)
           .join("");
         qrSwitcher.classList.add("visible");
       } else {
@@ -2501,21 +2468,28 @@
 
       try {
         setQrTarget(list[0]);
+        activeQrItem = list;
         qrModal.classList.add("open");
+        document.body.classList.add("modal-depth-open");
         qrCloseBtn.focus();
-      } catch (e) {
+      } catch (err) {
         lastFocus = null;
-        showToast(e.message || "Could not generate QR");
+        showToast(err.message || "Could not generate QR");
       }
     }
 
     function closeQr() {
       if (!qrModal.classList.contains("open")) return;
       qrModal.classList.remove("open");
+      document.body.classList.remove("modal-depth-open");
+      activeQrItem = null;
       if (lastFocus && typeof lastFocus.focus === "function") {
         lastFocus.focus();
       }
       lastFocus = null;
+      if (typeof window.resumeTagline === "function") {
+        window.resumeTagline();
+      }
     }
 
     qrSwitcher.addEventListener("click", (e) => {
@@ -2531,7 +2505,9 @@
     });
 
     qrCloseBtn.addEventListener("click", closeQr);
-    qrModal.addEventListener("click", (e) => { if (e.target === qrModal) closeQr(); });
+    qrModal.addEventListener("click", (e) => {
+      if (e.target === qrModal) closeQr();
+    });
     qrCopyBtn.addEventListener("click", async () => {
       if (!activeQrUrl) return;
       await copyText(activeQrUrl);
@@ -2544,981 +2520,16 @@
       a.click();
     });
 
-    // === Destination Previews (Desktop Hover Popover + Universal/Mobile Sheet) ===
-    function getPreviewData(item) {
-      const paths = Array.isArray(item.paths) && item.paths.length ? item.paths : [item.path];
-      const primary = paths[0];
-      let meta = null;
-      for (const p of paths) {
-        if (PREVIEW_META[p]) {
-          meta = PREVIEW_META[p];
-          break;
-        }
-      }
-
-      const rawTarget = String(item.target || "");
-      let hostname = "drrkm.pages.dev";
-      if (!item.isStaticPage) {
-        try {
-          hostname = new URL(rawTarget).hostname.replace(/^www\./i, "") || hostname;
-        } catch {}
-      }
-
-      const displayUrl = item.isStaticPage ? BASE_URL + primary : rawTarget;
-      return {
-        paths,
-        primary,
-        shortUrl: BASE_URL + primary,
-        href: isLocalFile ? BASE_URL + primary : primary,
-        displayUrl,
-        title: (meta && meta.title) || item.title || primary,
-        desc: (meta && meta.desc) || item.tagline || (item.section ? `${item.section} · Opens ${hostname}` : `Opens ${hostname}`),
-        platform: (meta && meta.platform) || hostname,
-        accent: (meta && meta.accent) || "#38bdf8",
-        image: (meta && meta.image) || "",
-      };
-    }
-
-    function registerPreviewItem(item) {
-      const data = getPreviewData(item);
-      previewRegistry.set(data.primary, data);
-      return data;
-    }
-
-    function renderPreviewMarkup(data, wrapClass = "") {
-      const imgHtml = data.image
-        ? `<img src="${escapeHtml(data.image)}" alt="" decoding="async" />`
-        : "";
-      const pathBadge = data.paths.length > 1 ? data.paths.join(" · ") : data.primary;
-      return `
-        <div class="${wrapClass}" style="--preview-accent: ${escapeHtml(data.accent)};">
-          <div class="preview-media">
-            ${imgHtml}
-            <div class="preview-media-bar">
-              <span class="preview-platform">
-                <span class="preview-dot" aria-hidden="true"></span>
-                ${escapeHtml(data.platform)}
-              </span>
-              <span class="preview-short-badge">${escapeHtml(pathBadge)}</span>
-            </div>
-          </div>
-          <div class="preview-body">
-            <div class="preview-title">${escapeHtml(data.title)}</div>
-            <div class="preview-desc">${escapeHtml(data.desc)}</div>
-            <div class="preview-url">${escapeHtml(data.displayUrl)}</div>
-          </div>
-        </div>
-      `;
-    }
-
-    function bindPreviewImages(container, onReveal) {
-      const media = container.querySelector(".preview-media");
-      const img = media && media.querySelector("img");
-      if (!media || !img) return;
-      if (img.complete) {
-        if (img.naturalWidth > 0) {
-          media.classList.add("has-loaded-img");
-        } else {
-          img.remove();
-        }
-        return;
-      }
-      img.addEventListener("load", () => {
-        if (img.naturalWidth > 0) {
-          media.classList.add("has-loaded-img");
-          if (onReveal) onReveal();
-        } else {
-          img.remove();
-        }
-      }, { once: true });
-      img.addEventListener("error", () => {
-        img.remove();
-      }, { once: true });
-    }
-
-    function positionPopover(card) {
-      if (!card || !card.isConnected) return;
-      previewPopover.classList.add("measuring");
-      const popW = previewPopover.offsetWidth || 310;
-      const popH = previewPopover.offsetHeight || 160;
-      previewPopover.classList.remove("measuring");
-
-      const rect = card.getBoundingClientRect();
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-      const pad = 12;
-      const gap = 10;
-
-      const rawLeft = rect.left + rect.width / 2 - popW / 2;
-      const left = Math.max(pad, Math.min(rawLeft, vw - popW - pad));
-
-      const placeBelow = rect.top < popH + 16;
-      let top = placeBelow ? rect.bottom + gap : rect.top - popH - gap;
-      top = Math.max(pad, Math.min(top, vh - popH - pad));
-
-      previewPopover.style.left = `${Math.round(left)}px`;
-      previewPopover.style.top = `${Math.round(top)}px`;
-    }
-
-    function cancelHoverPreview() {
-      clearTimeout(hoverTimer);
-      hoverTimer = null;
-      hoveredCard = null;
-      previewPopover.classList.remove("visible", "measuring");
-    }
-
-    function showHoverPreview(card) {
-      if (!card || !card.isConnected || getOpenModal() || (railDrag && railDrag.active)) return;
-      const key = card.dataset.previewKey;
-      const data = key && previewRegistry.get(key);
-      if (!data) return;
-
-      previewPopover.innerHTML = renderPreviewMarkup(data);
-      bindPreviewImages(previewPopover, () => {
-        if (hoveredCard === card && previewPopover.classList.contains("visible")) {
-          positionPopover(card);
-        }
-      });
-      positionPopover(card);
-      previewPopover.classList.add("visible");
-    }
-
-    function scheduleHoverPreview(card) {
-      if (!fineHoverQuery || !fineHoverQuery.matches) return;
-      if (!card || getOpenModal() || (railDrag && railDrag.active)) return;
-      if (hoveredCard === card && (hoverTimer || previewPopover.classList.contains("visible"))) return;
-
-      cancelHoverPreview();
-      hoveredCard = card;
-      hoverTimer = setTimeout(() => {
-        hoverTimer = null;
-        if (hoveredCard === card) showHoverPreview(card);
-      }, 260);
-    }
-
-    function attachCardHoverHandlers(container) {
-      container.addEventListener("pointerover", (e) => {
-        if (e.pointerType !== "mouse") return;
-        if (e.target.closest("button")) {
-          cancelHoverPreview();
-          return;
-        }
-        const card = e.target.closest(".spotlight-card, .project-card, .route-card");
-        if (!card) {
-          cancelHoverPreview();
-          return;
-        }
-        scheduleHoverPreview(card);
-      });
-
-      container.addEventListener("pointerout", (e) => {
-        if (e.pointerType !== "mouse") return;
-        const fromCard = e.target.closest(".spotlight-card, .project-card, .route-card");
-        if (!fromCard) return;
-        const toCard = e.relatedTarget && e.relatedTarget.closest
-          ? e.relatedTarget.closest(".spotlight-card, .project-card, .route-card")
-          : null;
-        if (toCard !== fromCard) cancelHoverPreview();
-      });
-
-      container.addEventListener("pointerdown", cancelHoverPreview);
-    }
-
-    attachCardHoverHandlers(spotlightGrid);
-    attachCardHoverHandlers(directoryEl);
-    window.addEventListener("scroll", cancelHoverPreview, { passive: true });
-    window.addEventListener("resize", cancelHoverPreview);
-
-    function openPreviewSheet(key, triggerEl) {
-      const data = key && previewRegistry.get(key);
-      if (!data) return;
-
-      cancelHoverPreview();
-      if (!previewSheet.classList.contains("open")) {
-        sheetLastFocus = triggerEl || document.activeElement;
-      }
-      activeSheetItem = data;
-
-      sheetPreviewBody.innerHTML = renderPreviewMarkup(data, "sheet-card");
-      bindPreviewImages(sheetPreviewBody);
-
-      sheetOpenBtn.href = data.href;
-      sheetCopyBtn.textContent = "Copy";
-      sheetCopyBtn.classList.remove("copied");
-      delete sheetCopyBtn.dataset.origLabel;
-
-      previewSheet.classList.add("open");
-      sheetCloseBtn.focus();
-    }
-
-    function closePreviewSheet(restoreFocus = true) {
-      if (!previewSheet.classList.contains("open")) return;
-      previewSheet.classList.remove("open");
-      const prev = sheetLastFocus;
-      sheetLastFocus = null;
-      activeSheetItem = null;
-      if (restoreFocus && prev && typeof prev.focus === "function") {
-        prev.focus();
-      }
-    }
-
-    sheetCloseBtn.addEventListener("click", () => closePreviewSheet(true));
-    previewSheet.addEventListener("click", (e) => {
-      if (e.target === previewSheet) closePreviewSheet(true);
-    });
-    sheetOpenBtn.addEventListener("click", () => closePreviewSheet(true));
-    sheetQrBtn.addEventListener("click", () => {
-      if (!activeSheetItem) return;
-      const paths = activeSheetItem.paths;
-      const focusTarget = sheetLastFocus;
-      closePreviewSheet(false);
-      openQr(paths, focusTarget);
-    });
-    sheetCopyBtn.addEventListener("click", async () => {
-      if (!activeSheetItem) return;
-      await copyText(activeSheetItem.shortUrl);
-      flashCopied(sheetCopyBtn);
-    });
-
-    // === Category Chips & Dynamic Command Bar Modes ===
-    function getVisibleSectionItems(sec) {
-      if (!sec || !Array.isArray(sec.items)) return [];
-      if (sec.items.every((it) => it.dynamic)) return [];
-      return sec.items.filter((it) => !it.dynamic && !it.paths.some((p) => FEATURED_PATHS.has(p)));
-    }
-
-    function buildDynamicRule(path, target) {
-      const rawPrefix = String(path || "").replace(/\*.*$/, "");
-      const prefix = rawPrefix.startsWith("/") ? rawPrefix : "/" + rawPrefix;
-      return {
-        path,
-        prefix,
-        target: String(target || ""),
-        placeholder: DYNAMIC_PLACEHOLDERS[prefix] || "path",
-      };
-    }
-
-    function resolveDynamicDestination(rule, seg = "") {
-      const cleanSeg = String(seg || "").replace(/^\/+/, "");
-      const baseTarget = String(rule.target || "");
-      if (baseTarget.includes(":splat")) {
-        return baseTarget.replace(/:splat/g, cleanSeg);
-      }
-      if (baseTarget.includes("*")) {
-        return baseTarget.replace(/\*/g, cleanSeg);
-      }
-      return cleanSeg ? baseTarget.replace(/\/+$/, "") + "/" + cleanSeg : baseTarget;
-    }
-
-    function getActiveDynamicRule() {
-      if (!activePrefix) return null;
-      return dynamicRules.find((r) => r.prefix === activePrefix) || null;
-    }
-
-    function getCleanInputSegment() {
-      let val = normalizeRoute(cmdInput.value);
-      if (activePrefix) {
-        const p = activePrefix.slice(1).toLowerCase();
-        if (val.toLowerCase().startsWith(p)) val = val.slice(p.length);
-      }
-      return val;
-    }
-
-    function renderCmdModes() {
-      const pills = [
-        { prefix: "", label: "Root (/)" },
-        ...dynamicRules.map((r) => ({ prefix: r.prefix, label: r.path })),
-      ];
-      cmdModesEl.innerHTML = pills.map((pill) => {
-        const isActive = pill.prefix === activePrefix;
-        return `<button type="button" class="mode-pill${isActive ? " active" : ""}" data-prefix="${escapeHtml(pill.prefix)}" aria-pressed="${isActive}">${escapeHtml(pill.label)}</button>`;
-      }).join("");
-    }
-
-    function syncCommandBarUi() {
-      const rawVal = getCleanInputSegment();
-      const rule = getActiveDynamicRule();
-
-      cmdHost.textContent = "drrkm.pages.dev" + (rule ? rule.prefix : "/");
-      cmdInput.placeholder = rule ? rule.placeholder : DEFAULT_CMD_PLACEHOLDER;
-      clearCmdBtn.classList.toggle("hidden", cmdInput.value.length === 0);
-
-      const showExtras = Boolean(rule || rawVal.length > 0);
-      cmdQrBtn.classList.toggle("hidden", !showExtras);
-      cmdCopyBtn.classList.toggle("hidden", !showExtras);
-
-      if (rule) {
-        if (rawVal) {
-          const resolved = resolveDynamicDestination(rule, rawVal);
-          hintLeft.innerHTML = `→ <strong>${escapeHtml(cleanDisplayTarget(resolved))}</strong> · <strong>Enter</strong> opens <strong>${escapeHtml(rule.prefix + rawVal)}</strong>`;
-        } else {
-          hintLeft.innerHTML = `→ <strong>${escapeHtml(cleanDisplayTarget(rule.target))}</strong> · type path or <strong>Esc</strong> for Root`;
-        }
-        return;
-      }
-
-      if (!rawVal) {
-        hintLeft.innerHTML = `Press <strong>/</strong> to jump in · <strong>Enter</strong> opens any public or unlisted alias`;
-        return;
-      }
-
-      const fullCandidate = "/" + rawVal;
-      const fullLower = fullCandidate.toLowerCase();
-      const matchedDyn = !staticRoutePaths.has(fullLower)
-        ? dynamicRules.find((r) => fullLower.startsWith(r.prefix.toLowerCase()))
-        : null;
-
-      if (matchedDyn) {
-        const seg = fullCandidate.slice(matchedDyn.prefix.length);
-        const displayTarget = seg
-          ? cleanDisplayTarget(resolveDynamicDestination(matchedDyn, seg))
-          : cleanDisplayTarget(matchedDyn.target);
-        hintLeft.innerHTML = `→ <strong>${escapeHtml(displayTarget)}</strong> · <strong>Enter</strong> to open`;
-      } else {
-        hintLeft.innerHTML = `Press <strong>Enter</strong> to open <strong>/${escapeHtml(rawVal)}</strong> directly`;
-      }
-    }
-
-    function setCommandMode(prefix, focusInput = false) {
-      const exists = !prefix || dynamicRules.some((r) => r.prefix === prefix);
-      const nextPrefix = exists ? prefix : "";
-      if (nextPrefix && !activePrefix && cmdInput.value) {
-        const p = nextPrefix.slice(1).toLowerCase();
-        const norm = normalizeRoute(cmdInput.value);
-        if (norm.toLowerCase().startsWith(p)) {
-          cmdInput.value = norm.slice(p.length);
-        }
-      }
-      activePrefix = nextPrefix;
-      cmdModesEl.querySelectorAll(".mode-pill[data-prefix]").forEach((btn) => {
-        const isActive = btn.dataset.prefix === activePrefix;
-        btn.classList.toggle("active", isActive);
-        btn.setAttribute("aria-pressed", String(isActive));
-      });
-      syncCommandBarUi();
-      if (!activePrefix) {
-        renderDirectory(getCleanInputSegment());
-      } else {
-        renderDirectory("");
-      }
-      if (focusInput) cmdInput.focus();
-    }
-
-    cmdModesEl.addEventListener("click", (e) => {
-      const btn = e.target.closest("button.mode-pill[data-prefix]");
-      if (!btn) return;
-      setCommandMode(btn.dataset.prefix, true);
-    });
-
-    function syncActiveChipUi() {
-      categoryChipsEl.querySelectorAll(".chip[data-cat]").forEach((chip) => {
-        const isActive = chip.dataset.cat === activeCategory;
-        chip.classList.toggle("active", isActive);
-        chip.setAttribute("aria-selected", String(isActive));
-      });
-    }
-
-    function renderCategoryChips() {
-      const chips = [
-        { id: "all", label: "All" },
-        { id: "projects", label: "Star Projects" },
-      ];
-      for (const sec of sections) {
-        if (!getVisibleSectionItems(sec).length) continue;
-        chips.push({
-          id: "section:" + sec.title,
-          label: SECTION_CHIP_LABELS[sec.title] || sec.title,
-        });
-      }
-      if (!chips.some((c) => c.id === activeCategory)) {
-        activeCategory = "all";
-      }
-      categoryChipsEl.innerHTML = chips.map((c) => {
-        const isActive = c.id === activeCategory;
-        return `<button type="button" class="chip${isActive ? " active" : ""}" role="tab" aria-selected="${isActive}" data-cat="${escapeHtml(c.id)}">${escapeHtml(c.label)}</button>`;
-      }).join("");
-    }
-
-    categoryChipsEl.addEventListener("click", (e) => {
-      const chip = e.target.closest("button.chip[data-cat]");
-      if (!chip) return;
-      activeCategory = chip.dataset.cat;
-      syncActiveChipUi();
-      if (!activePrefix && cmdInput.value) {
-        cmdInput.value = "";
-        syncCommandBarUi();
-      }
-      renderDirectory("");
-      directoryEl.classList.remove("dir-reveal");
-      void directoryEl.offsetWidth;
-      directoryEl.classList.add("dir-reveal");
-    });
-
-    // === Shared Card Action Buttons & Card Renderers ===
-    function renderRouteBtnsHtml(primary, paths, fullPrimary) {
-      return `
-        <div class="route-btns">
-          <button class="btn btn-ghost btn-mini btn-info" type="button" data-preview-key="${escapeHtml(primary)}" aria-label="Preview destination" title="Preview destination">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="9"></circle>
-              <path d="M12 16v-4"></path>
-              <path d="M12 8h.01"></path>
-            </svg>
-          </button>
-          <button class="btn btn-ghost btn-mini" type="button" data-qr-paths="${escapeHtml(JSON.stringify(paths))}">QR</button>
-          <button class="btn btn-copy btn-mini" type="button" data-copy="${escapeHtml(fullPrimary)}">Copy</button>
-        </div>
-      `;
-    }
-
-    function renderHeroCard(item, idx) {
-      const { paths, target, meta } = item;
-      const { kicker, title, tagline, themeClass } = meta;
-      const primary = paths[0];
-      const fullPrimary = BASE_URL + primary;
-      const href = isLocalFile ? fullPrimary : primary;
-      const enterClass = !hasAnimatedHeroes
-        ? (idx === 0 ? " hero-enter-1" : " hero-enter-2")
-        : "";
-      registerPreviewItem({ paths, target, title, tagline });
-      return `
-        <article class="spotlight-card ${themeClass || ""}${enterClass}" data-preview-key="${escapeHtml(primary)}">
-          <div>
-            <div class="spot-top">
-              <span class="spot-kicker">${escapeHtml(kicker)}</span>
-              <span class="spot-arrow" aria-hidden="true">↗</span>
-            </div>
-            <a class="spot-title" href="${escapeHtml(href)}">${escapeHtml(title)}</a>
-            ${tagline ? `<div class="spot-tagline">${escapeHtml(tagline)}</div>` : ""}
-            <div class="dest-line" title="${escapeHtml(target)}">${renderTargetHtml(target)}</div>
-          </div>
-          <div class="spot-foot">
-            <span class="spot-path">${escapeHtml(primary)}</span>
-            ${renderRouteBtnsHtml(primary, paths, fullPrimary)}
-          </div>
-        </article>
-      `;
-    }
-
-    function renderSpotlight(filter = "") {
-      const q = filter.trim().toLowerCase().replace(/^\/+/, "");
-      const visible = spotlightItems.filter((it) => {
-        if (!q) return true;
-        return (
-          it.paths.some((p) => p.toLowerCase().includes(q)) ||
-          it.target.toLowerCase().includes(q) ||
-          it.meta.title.toLowerCase().includes(q) ||
-          it.meta.kicker.toLowerCase().includes(q) ||
-          it.meta.tagline.toLowerCase().includes(q)
-        );
-      });
-
-      if (!visible.length) {
-        spotlightGrid.style.display = "none";
-        return 0;
-      }
-
-      spotlightGrid.style.display = "grid";
-      spotlightGrid.innerHTML = visible.map((it, idx) => renderHeroCard(it, idx)).join("");
-
-      hasAnimatedHeroes = true;
-      return visible.length;
-    }
-
-    function renderProjectsShelfHtml(q, isOverview = false) {
-      if (!q && activeCategory !== "all" && activeCategory !== "projects") {
-        return { html: "", count: 0 };
-      }
-
-      const matched = STAR_PROJECTS.filter((it) => {
-        if (!q) return true;
-        return (
-          it.path.toLowerCase().includes(q) ||
-          it.target.toLowerCase().includes(q) ||
-          it.title.toLowerCase().includes(q) ||
-          it.badge.toLowerCase().includes(q) ||
-          it.tagline.toLowerCase().includes(q) ||
-          "star projects".includes(q)
-        );
-      });
-
-      if (!matched.length) return { html: "", count: 0 };
-
-      const cardsHtml = matched.map((it) => {
-        const fullPrimary = BASE_URL + it.path;
-        const href = isLocalFile ? fullPrimary : it.path;
-        registerPreviewItem({ paths: [it.path], target: it.target, title: it.title, tagline: it.tagline });
-        return `
-          <article class="project-card" data-preview-key="${escapeHtml(it.path)}">
-            <div>
-              <div class="spot-top">
-                <span class="project-badge">${escapeHtml(it.badge)}</span>
-                <span class="card-arrow" aria-hidden="true">↗</span>
-              </div>
-              <a class="project-title" href="${escapeHtml(href)}">${escapeHtml(it.title)}</a>
-              <div class="project-tagline">${escapeHtml(it.tagline)}</div>
-              <div class="dest-line" title="${escapeHtml(it.target)}">${renderTargetHtml(it.target)}</div>
-            </div>
-            <div class="spot-foot">
-              <span class="project-path">${escapeHtml(it.path)}</span>
-              ${renderRouteBtnsHtml(it.path, [it.path], fullPrimary)}
-            </div>
-          </article>
-        `;
-      }).join("");
-
-      if (isOverview) {
-        return {
-          html: `
-            <section class="section">
-              <div class="section-head">
-                <h2 class="section-title">Star Projects</h2>
-                <div class="section-meta">
-                  <span class="section-count">${matched.length}</span>
-                  <div class="rail-nav" aria-label="Scroll Star Projects">
-                    <button class="rail-btn" type="button" data-rail-dir="-1" aria-label="Scroll Star Projects left">‹</button>
-                    <button class="rail-btn" type="button" data-rail-dir="1" aria-label="Scroll Star Projects right">›</button>
-                  </div>
-                </div>
-              </div>
-              <div class="rail-wrap">
-                <div class="projects-shelf rail">${cardsHtml}</div>
-              </div>
-            </section>
-          `,
-          count: matched.length,
-        };
-      }
-
-      return {
-        html: `
-          <section class="section">
-            <div class="section-head">
-              <h2 class="section-title">Star Projects</h2>
-              <span class="section-count">${matched.length}</span>
-            </div>
-            <div class="projects-shelf">${cardsHtml}</div>
-          </section>
-        `,
-        count: matched.length,
-      };
-    }
-
-    // === Horizontal Rails Sync, Flick Inertia & Section Reveals ===
-    function syncRailState(sectionEl) {
-      const wrap = sectionEl.querySelector(".rail-wrap");
-      const rail = sectionEl.querySelector(".rail");
-      const nav = sectionEl.querySelector(".rail-nav");
-      if (!wrap || !rail || !nav) return;
-
-      const maxScroll = rail.scrollWidth - rail.clientWidth;
-      const hasOverflow = maxScroll > 2;
-      nav.classList.toggle("hidden", !hasOverflow);
-      wrap.classList.toggle("is-scrollable", hasOverflow);
-
-      const canLeft = hasOverflow && rail.scrollLeft > 2;
-      const canRight = hasOverflow && rail.scrollLeft < maxScroll - 2;
-
-      const prevBtn = nav.querySelector('[data-rail-dir="-1"]');
-      const nextBtn = nav.querySelector('[data-rail-dir="1"]');
-      if (prevBtn) prevBtn.disabled = !canLeft;
-      if (nextBtn) nextBtn.disabled = !canRight;
-    }
-
-    function syncAllRails() {
-      directoryEl.querySelectorAll(".section").forEach(syncRailState);
-    }
-
-    function stopRailGlide(targetRail = null) {
-      if (!railGlide) return;
-      if (targetRail && railGlide.rail !== targetRail) return;
-      cancelAnimationFrame(railGlide.rafId);
-      railGlide.rail.classList.remove("gliding");
-      railGlide = null;
-    }
-
-    function startRailGlide(rail, initialVx) {
-      stopRailGlide();
-      rail.classList.add("gliding");
-      let vx = Math.max(-48, Math.min(48, initialVx));
-      let lastTs = 0;
-      const step = (ts) => {
-        if (!railGlide || railGlide.rail !== rail || !rail.isConnected) {
-          stopRailGlide(rail);
-          return;
-        }
-        const factor = lastTs ? Math.min(Math.max((ts - lastTs) / 16.67, 0.25), 2.5) : 1;
-        lastTs = ts;
-        const prevLeft = rail.scrollLeft;
-        rail.scrollLeft = prevLeft + vx * factor;
-        const moved = Math.abs(rail.scrollLeft - prevLeft);
-        const maxScroll = rail.scrollWidth - rail.clientWidth;
-        const hitEdge = (vx < 0 && rail.scrollLeft <= 0) || (vx > 0 && rail.scrollLeft >= maxScroll - 1 && moved < 0.1);
-        vx *= Math.pow(0.92, factor);
-        if (Math.abs(vx) < 0.35 || hitEdge) {
-          stopRailGlide(rail);
-          return;
-        }
-        railGlide.vx = vx;
-        railGlide.rafId = requestAnimationFrame(step);
-      };
-      railGlide = { rail, vx, rafId: requestAnimationFrame(step) };
-    }
-
-    directoryEl.addEventListener("scroll", (e) => {
-      cancelHoverPreview();
-      const rail = e.target && e.target.closest ? e.target.closest(".rail") : null;
-      if (!rail) return;
-      const sectionEl = rail.closest(".section");
-      if (sectionEl) syncRailState(sectionEl);
-    }, { capture: true, passive: true });
-
-    directoryEl.addEventListener("wheel", (e) => {
-      const rail = e.target && e.target.closest ? e.target.closest(".rail") : null;
-      if (rail) stopRailGlide(rail);
-    }, { passive: true });
-
-    window.addEventListener("resize", () => {
-      if (railResizeRaf) cancelAnimationFrame(railResizeRaf);
-      railResizeRaf = requestAnimationFrame(syncAllRails);
-    });
-
-    directoryEl.addEventListener("dragstart", (e) => {
-      if (e.target.closest && e.target.closest(".rail")) {
-        e.preventDefault();
-      }
-    });
-
-    directoryEl.addEventListener("pointerdown", (e) => {
-      stopRailGlide();
-      if (e.button !== 0 || e.pointerType !== "mouse") return;
-      const rail = e.target.closest(".rail");
-      if (!rail || rail.scrollWidth <= rail.clientWidth + 2) return;
-      if (e.target.closest("button, .alias-alt, input")) return;
-      const now = performance.now();
-      railDrag = {
-        rail,
-        startX: e.clientX,
-        startScroll: rail.scrollLeft,
-        lastX: e.clientX,
-        lastTime: now,
-        lastMoveTime: now,
-        vx: 0,
-        active: false,
-      };
-    });
-
-    window.addEventListener("pointermove", (e) => {
-      if (!railDrag) return;
-      const now = performance.now();
-      const dx = e.clientX - railDrag.startX;
-      if (!railDrag.active && Math.abs(dx) > 6) {
-        railDrag.active = true;
-        railDrag.rail.classList.add("dragging");
-        if (window.getSelection) window.getSelection().removeAllRanges();
-        cancelHoverPreview();
-      }
-      const stepDx = e.clientX - railDrag.lastX;
-      const dt = Math.max(now - railDrag.lastTime, 4);
-      if (stepDx !== 0) {
-        const instVx = Math.max(-48, Math.min(48, (-stepDx / dt) * 16.67));
-        railDrag.vx = dt > 50 ? instVx : Math.max(-48, Math.min(48, railDrag.vx * 0.35 + instVx * 0.65));
-        railDrag.lastX = e.clientX;
-        railDrag.lastTime = now;
-        railDrag.lastMoveTime = now;
-      } else if (now - railDrag.lastMoveTime > 50) {
-        railDrag.vx = 0;
-      }
-      if (railDrag.active) {
-        railDrag.rail.scrollLeft = railDrag.startScroll - dx;
-      }
-    });
-
-    function endRailDrag(allowGlide = true) {
-      if (!railDrag) return;
-      const drag = railDrag;
-      railDrag = null;
-      if (drag.active) {
-        drag.rail.classList.remove("dragging");
-        suppressRailClick = true;
-        setTimeout(() => { suppressRailClick = false; }, 0);
-        const isFresh = performance.now() - drag.lastMoveTime <= 80;
-        if (allowGlide && isFresh && Math.abs(drag.vx) > 0.6 && !isReducedMotion()) {
-          startRailGlide(drag.rail, drag.vx);
-        }
-      }
-    }
-
-    window.addEventListener("pointerup", () => endRailDrag(true));
-    window.addEventListener("pointercancel", () => endRailDrag(false));
-    window.addEventListener("blur", () => endRailDrag(false));
-
-    directoryEl.addEventListener("click", (e) => {
-      if (suppressRailClick) {
+    // Delegated Card Clicks (QR, Copy, Dynamic Prefill)
+    async function handleDelegatedClick(e) {
+      const prefillEl = e.target.closest("[data-prefill]");
+      if (prefillEl) {
         e.preventDefault();
         e.stopPropagation();
-        suppressRailClick = false;
-      }
-    }, true);
-
-    function disconnectSectionObserver() {
-      if (sectionObserver) {
-        sectionObserver.disconnect();
-        sectionObserver = null;
-      }
-    }
-
-    function observeSectionReveals(q) {
-      disconnectSectionObserver();
-      if (!("IntersectionObserver" in window) || isReducedMotion() || q.length > 0) {
+        prefillDock(prefillEl.dataset.prefill);
         return;
       }
-      const thresholdY = window.innerHeight * 0.92;
-      const pending = [];
-      directoryEl.querySelectorAll(".section").forEach((sec) => {
-        if (sec.getBoundingClientRect().top > thresholdY) {
-          sec.classList.add("reveal-pending");
-          pending.push(sec);
-        }
-      });
-      if (!pending.length) return;
-      sectionObserver = new IntersectionObserver((entries, obs) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          entry.target.classList.remove("reveal-pending");
-          entry.target.classList.add("reveal-in");
-          obs.unobserve(entry.target);
-        }
-      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.01 });
-      pending.forEach((sec) => sectionObserver.observe(sec));
-    }
 
-    function renderDirectory(filter = "") {
-      disconnectSectionObserver();
-      stopRailGlide();
-      const q = filter.trim().toLowerCase().replace(/^\/+/, "");
-      const isOverview = !q && activeCategory === "all";
-      const spotMatched = renderSpotlight(q);
-      const html = [];
-      let totalMatched = spotMatched;
-
-      const projResult = renderProjectsShelfHtml(q, isOverview);
-      if (projResult.html) {
-        html.push(projResult.html);
-        totalMatched += projResult.count;
-      }
-
-      for (const sec of sections) {
-        if (!q && activeCategory !== "all" && activeCategory !== "section:" + sec.title) {
-          continue;
-        }
-
-        const visibleItems = getVisibleSectionItems(sec);
-        if (!visibleItems.length) continue;
-
-        const matched = visibleItems.filter((it) => {
-          if (!q) return true;
-          return (
-            it.paths.some((p) => p.toLowerCase().includes(q)) ||
-            it.target.toLowerCase().includes(q) ||
-            sec.title.toLowerCase().includes(q)
-          );
-        });
-        if (!matched.length) continue;
-        totalMatched += matched.length;
-
-        const cardsHtml = matched.map((it) => {
-          const primary = it.paths[0];
-          const alts = it.paths.slice(1);
-          const fullPrimary = BASE_URL + primary;
-          const destHtml = it.isStaticPage
-            ? `<span class="target-path">Direct email helper</span>`
-            : renderTargetHtml(it.target);
-          registerPreviewItem({ ...it, section: sec.title });
-          return `
-            <article class="route-card" data-preview-key="${escapeHtml(primary)}">
-              <div>
-                <div class="route-top">
-                  <div class="alias-group">
-                    <a class="alias-primary" href="${escapeHtml(isLocalFile ? fullPrimary : primary)}">${escapeHtml(primary)}</a>
-                    ${alts.map((alt) => `<a class="alias-alt" href="${escapeHtml(isLocalFile ? BASE_URL + alt : alt)}" title="Also opens via ${escapeHtml(alt)}">${escapeHtml(alt)}</a>`).join("")}
-                  </div>
-                  <span class="card-arrow" aria-hidden="true">↗</span>
-                </div>
-                <div class="route-dest" title="${escapeHtml(it.target)}">${destHtml}</div>
-              </div>
-              <div class="route-actions">
-                ${renderRouteBtnsHtml(primary, it.paths, fullPrimary)}
-              </div>
-            </article>
-          `;
-        }).join("");
-
-        if (isOverview) {
-          html.push(`
-            <section class="section">
-              <div class="section-head">
-                <h2 class="section-title">${escapeHtml(sec.title)}</h2>
-                <div class="section-meta">
-                  <span class="section-count">${matched.length}</span>
-                  <div class="rail-nav" aria-label="Scroll ${escapeHtml(sec.title)}">
-                    <button class="rail-btn" type="button" data-rail-dir="-1" aria-label="Scroll ${escapeHtml(sec.title)} left">‹</button>
-                    <button class="rail-btn" type="button" data-rail-dir="1" aria-label="Scroll ${escapeHtml(sec.title)} right">›</button>
-                  </div>
-                </div>
-              </div>
-              <div class="rail-wrap">
-                <div class="grid rail">${cardsHtml}</div>
-              </div>
-            </section>
-          `);
-        } else {
-          html.push(`
-            <section class="section">
-              <div class="section-head">
-                <h2 class="section-title">${escapeHtml(sec.title)}</h2>
-                <span class="section-count">${matched.length}</span>
-              </div>
-              <div class="grid">${cardsHtml}</div>
-            </section>
-          `);
-        }
-      }
-
-      if (!totalMatched && q) {
-        directoryEl.innerHTML = `
-          <div class="empty-state">
-            No public route matches <code>/${escapeHtml(q)}</code>.<br />
-            Press <strong>Enter</strong> above to try <code>drrkm.pages.dev/${escapeHtml(q)}</code> directly (works for unlisted private links too).
-          </div>
-        `;
-      } else {
-        directoryEl.innerHTML = html.join("");
-        if (isOverview) requestAnimationFrame(syncAllRails);
-        observeSectionReveals(q);
-      }
-    }
-
-    // Command Bar interactions
-    function resolveCurrentCommandPath() {
-      const seg = getCleanInputSegment();
-      if (!seg) return "";
-      return (activePrefix || "/") + seg;
-    }
-
-    cmdInput.addEventListener("input", () => {
-      const val = getCleanInputSegment();
-      if (!activePrefix && val && activeCategory !== "all") {
-        activeCategory = "all";
-        syncActiveChipUi();
-      }
-      syncCommandBarUi();
-      renderDirectory(activePrefix ? "" : val);
-    });
-
-    clearCmdBtn.addEventListener("click", () => {
-      cmdInput.value = "";
-      syncCommandBarUi();
-      renderDirectory("");
-      cmdInput.focus();
-    });
-
-    cmdForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const path = resolveCurrentCommandPath();
-      if (!path) {
-        cmdInput.focus();
-        if (activePrefix) showToast("Type a path after " + activePrefix);
-        return;
-      }
-      navigateTo(path);
-    });
-
-    cmdQrBtn.addEventListener("click", () => {
-      const path = resolveCurrentCommandPath();
-      if (!path) {
-        cmdInput.focus();
-        if (activePrefix) showToast("Type a path after " + activePrefix);
-        return;
-      }
-      openQr([path], cmdQrBtn);
-    });
-
-    cmdCopyBtn.addEventListener("click", async () => {
-      const path = resolveCurrentCommandPath();
-      if (!path) {
-        cmdInput.focus();
-        if (activePrefix) showToast("Type a path after " + activePrefix);
-        return;
-      }
-      await copyText(BASE_URL + path);
-      flashCopied(cmdCopyBtn);
-    });
-
-    // Global shortcuts: 'Tab' traps modal focus, '/' focuses command bar, 'Escape' closes modal/sheet or resets filter/mode
-    document.addEventListener("keydown", (e) => {
-      const openModal = getOpenModal();
-      if (e.key === "Tab" && openModal) {
-        const focusables = getModalFocusables(openModal);
-        if (!focusables.length) return;
-        const first = focusables[0];
-        const last = focusables[focusables.length - 1];
-        if (e.shiftKey) {
-          if (document.activeElement === first || !openModal.contains(document.activeElement)) {
-            e.preventDefault();
-            last.focus();
-          }
-        } else if (document.activeElement === last || !openModal.contains(document.activeElement)) {
-          e.preventDefault();
-          first.focus();
-        }
-        return;
-      }
-      if (e.key === "Escape") {
-        if (previewSheet.classList.contains("open")) {
-          closePreviewSheet(true);
-        } else if (qrModal.classList.contains("open")) {
-          closeQr();
-        } else if (previewPopover.classList.contains("visible")) {
-          cancelHoverPreview();
-        } else if (document.activeElement === cmdInput && cmdInput.value) {
-          cmdInput.value = "";
-          cmdInput.dispatchEvent(new Event("input"));
-        } else if (activePrefix && !cmdInput.value) {
-          setCommandMode("", document.activeElement === cmdInput);
-        }
-        return;
-      }
-      if (e.metaKey || e.ctrlKey || e.altKey) return;
-      const tag = (e.target.tagName || "").toLowerCase();
-      if (e.key === "/" && tag !== "input" && tag !== "textarea") {
-        e.preventDefault();
-        cmdInput.focus();
-        cmdInput.select();
-      }
-    });
-
-    // Delegated Copy / QR / Preview / Rail controls across spotlightGrid & directoryEl
-    async function handleCardActionClick(e) {
-      const railBtn = e.target.closest("button.rail-btn[data-rail-dir]");
-      if (railBtn) {
-        stopRailGlide();
-        const sectionEl = railBtn.closest(".section");
-        const rail = sectionEl && sectionEl.querySelector(".rail");
-        if (!rail) return;
-        const dir = Number(railBtn.dataset.railDir) || 1;
-        rail.scrollBy({
-          left: dir * Math.round(rail.clientWidth * 0.72),
-          behavior: isReducedMotion() ? "auto" : "smooth",
-        });
-        return;
-      }
-      const infoBtn = e.target.closest("button.btn-info[data-preview-key]");
-      if (infoBtn) {
-        e.stopPropagation();
-        openPreviewSheet(infoBtn.dataset.previewKey, infoBtn);
-        return;
-      }
       const copyBtn = e.target.closest("button[data-copy]");
       if (copyBtn) {
         e.stopPropagation();
@@ -3526,6 +2537,7 @@
         flashCopied(copyBtn);
         return;
       }
+
       const qrBtn = e.target.closest("button[data-qr-paths]");
       if (qrBtn) {
         e.stopPropagation();
@@ -3535,58 +2547,132 @@
       }
     }
 
-    spotlightGrid.addEventListener("click", handleCardActionClick);
-    directoryEl.addEventListener("click", handleCardActionClick);
+    primaryStack.addEventListener("click", handleDelegatedClick);
+    directoryEl.addEventListener("click", handleDelegatedClick);
 
-    // Boot: register Star Projects, render default category chips immediately (prevents CLS), then load /routes.json
-    STAR_PROJECTS.forEach((it) => registerPreviewItem({ paths: [it.path], target: it.target, title: it.title, tagline: it.tagline }));
-    renderCmdModes();
-    syncCommandBarUi();
-    renderCategoryChips();
+    // Keyboard shortcuts: Tab modal trap, Escape, and '/'
+    document.addEventListener("keydown", (e) => {
+      if (qrModal.classList.contains("open")) {
+        if (e.key === "Escape") {
+          closeQr();
+          return;
+        }
+        if (e.key === "Tab") {
+          const modalBox = qrModal.querySelector(".modal");
+          const focusables = Array.from(
+            modalBox.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+          ).filter((el) => el.getClientRects().length > 0);
+          if (!focusables.length) return;
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey) {
+            if (document.activeElement === first || !qrModal.contains(document.activeElement)) {
+              e.preventDefault();
+              last.focus();
+            }
+          } else if (document.activeElement === last || !qrModal.contains(document.activeElement)) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+        return;
+      }
+
+      if (e.key === "Escape" && dockInput.value) {
+        dockInput.value = "";
+        syncJumpStrip();
+        renderDirectory();
+        return;
+      }
+
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const tag = (e.target.tagName || "").toLowerCase();
+      if (e.key === "/" && tag !== "input" && tag !== "textarea") {
+        e.preventDefault();
+        dockInput.focus();
+        dockInput.select();
+      }
+    });
+
+    // Handle /?search=1 deep link from 404 page
+    (function checkSearchQuery() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("search") === "1") {
+          activeTab = "all";
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState({}, "", window.location.pathname);
+          }
+          requestAnimationFrame(() => {
+            setActiveTab("all");
+            dockInput.focus();
+          });
+        }
+      } catch {}
+    })();
+
+    // Boot & Load /routes.json
+    renderHeroStack();
+    requestAnimationFrame(positionTabIndicator);
 
     (async function loadRoutes() {
       try {
         const res = await fetch("/routes.json", { cache: "no-cache" });
         if (!res.ok) throw new Error("Failed to load routes");
         const data = await res.json();
-        sections = Array.isArray(data.sections) ? data.sections : [];
+        const secs = Array.isArray(data.sections) ? data.sections : [];
 
-        // Extract /web first, then /gh into Hero cards, plus all dynamic rules & static paths
-        const foundSpot = {};
-        const nextDynamicRules = [];
-        const nextStaticPaths = new Set();
+        const hydrated = [];
+        const dyn = [];
+        const map = new Map();
+        let idxCounter = 0;
 
-        for (const sec of sections) {
-          for (const it of sec.items) {
-            if (it.dynamic) {
-              for (const p of it.paths) {
-                nextDynamicRules.push(buildDynamicRule(p, it.target));
-              }
-            } else {
-              for (const p of it.paths) {
-                nextStaticPaths.add(p.toLowerCase());
-                if (SPOTLIGHT_META[p]) {
-                  foundSpot[p] = { ...it, meta: SPOTLIGHT_META[p] };
-                }
+        for (const sec of secs) {
+          for (const item of sec.items || []) {
+            const entry = hydrateEntry(item, sec.title, idxCounter++);
+            hydrated.push(entry);
+            for (const p of entry.paths) {
+              map.set(p.toLowerCase(), entry);
+            }
+            if (entry.dynamic) {
+              for (const p of entry.paths) {
+                const prefix = p.replace(/\*.*$/, "");
+                dyn.push({ path: p, prefix, target: entry.target });
               }
             }
           }
         }
-        spotlightItems = ["/web", "/gh"].map((k) => foundSpot[k]).filter(Boolean);
-        dynamicRules = nextDynamicRules;
-        staticRoutePaths = nextStaticPaths;
+
+        hydrated.sort((a, b) => a.order - b.order);
+        allEntries = hydrated;
+        heroEntries = hydrated.filter((e) => e.band === "hero");
+        directoryEntries = hydrated.filter((e) => e.band !== "hero");
+        dynamicRules = dyn;
+        staticRouteMap = map;
+
+        const buildsCount = directoryEntries.filter((e) => e.band === "builds").length;
+        const socialsCount = directoryEntries.filter((e) => e.band === "socials").length;
+        const totalDir = directoryEntries.length;
+
+        countBuilds.textContent = String(buildsCount);
+        countSocials.textContent = String(socialsCount);
+        countAll.textContent = String(data.count || totalDir);
 
         if (data.count) {
-          routeBadge.textContent = `${data.count} routes`;
+          heroRouteCount.textContent = `${data.count} direct routes`;
+          allRoutesBtn.textContent = `All ${data.count} routes`;
         }
-        renderCmdModes();
-        syncCommandBarUi();
-        renderCategoryChips();
-        renderDirectory(activePrefix ? "" : getCleanInputSegment());
+
+        renderHeroStack();
+        syncJumpStrip();
+        renderDirectory();
+        requestAnimationFrame(positionTabIndicator);
       } catch {
-        const projFallback = renderProjectsShelfHtml("");
-        directoryEl.innerHTML = (projFallback.html || "") +
-          `<div class="empty-state">Could not load route directory. Type any alias above to navigate directly.</div>`;
+        directoryEl.innerHTML = `
+          <div class="empty-state">
+            Could not load route directory. Type any alias above to navigate directly.
+          </div>
+        `;
       }
     })();
   </script>
