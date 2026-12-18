@@ -2,6 +2,8 @@ const CACHE_NAME = "drrkm-maker-v13";
 const SHELL_FILES = [
   "/maker/",
   "/maker/index.html",
+  "/maker/maker.css",
+  "/maker/maker.js",
   "/maker/manifest.webmanifest",
   "/maker/favicon.svg",
   "/maker/icon-192.png",
