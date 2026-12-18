@@ -1,4 +1,4 @@
-# my-links · `drrkm.pages.dev`
+# my-links · [`drrkm.pages.dev`](https://drrkm.pages.dev)
 
 Personal custom URL router and redirect hub for **Dr. Rishabh Kumar Mahato** (`@rishabhkrm`), built on **Cloudflare Pages** — zero ads, zero tracking, full link ownership.
 
@@ -91,13 +91,14 @@ This hub uses a **two-tier architecture** so permanent links stay 100% static wh
 my-links/
 ├── _redirects                    # Permanent public links (302) + internal /_assets/favicon
 ├── _routes.json                  # Auto-generated — keeps permanent & internal routes 100% static
-├── routes.json                   # Auto-generated public directory data (for index & 404)
+├── routes.json                   # Auto-generated public directory data (for index, 404 & /maker)
 ├── _headers                      # Sends X-Robots-Tag: noindex, nofollow globally
 ├── robots.txt                    # Blocks search engine crawling
-├── index.html                    # Personal link hub, Emerald/Violet spotlights, router & offline QR
+├── index.html                    # Obsidian Atelier link hub, router, procedural tagline & offline QR
 ├── 404.html                      # Auto-pausing fallback with typo rescue & autocomplete
+├── assets/                       # Shared theme.{css,js} (tokens & marquee), hub.{css,js}, tagline.js, mesh.js, qr.js & self-hosted fonts/
 ├── mail/                         # Direct mailto: helper route (/mail)
-├── maker/                        # Password-protected Link Maker PWA (/maker, favicon.svg + self-contained icons)
+├── maker/                        # Password-protected Link Maker PWA (modular maker.{css,js}, sw.js & self-contained icons)
 ├── functions/
 │   ├── [[path]].js               # Root KV resolver for unlisted quick links
 │   └── _api/links.js             # Authenticated KV API powering the Link Maker PWA
@@ -144,12 +145,12 @@ If you ever migrate, debug, or rotate credentials, these are the exact names exp
   * Repository Secret **`CF_DEPLOY_HOOK`** — Cloudflare Pages deploy hook URL for branch `main`
 
 ### 5. Quotas & Limits Worth Remembering
-* **`_routes.json` cap:** Cloudflare allows **100 total include/exclude rules**. Keep permanent + internal links under ~88 so every static route bypasses Functions completely (extra rules still work via pass-through, just counting as Function requests).
+* **`_routes.json` cap:** Cloudflare allows **100 total include/exclude rules**. Keep permanent + internal links under ~85 so every static route bypasses Functions completely (extra rules still work via pass-through, just counting as Function requests).
 * **Workers & KV free tier:** **100,000** Function requests/day and **100,000** KV reads/day (resets daily at **00:00 UTC / 05:30 IST**). Permanent `_redirects` links never touch this quota.
 * **Privacy boundary:** `_redirects` and `routes.json` are public. Never place private or token-bearing URLs in `_redirects` — always use `/maker` (KV) for those.
 
 ### 6. Refreshing PWA Icons or Cache on Android & Windows
-If you ever tweak files inside `maker/` (like icons or `manifest.webmanifest`):
+If you ever tweak files inside `maker/` or shared `assets/` (like CSS/JS, icons, or `manifest.webmanifest`):
 1. Bump `CACHE_NAME` in `maker/sw.js` (e.g., `drrkm-maker-v5` → `drrkm-maker-v6`).
 2. Push with `[deploy]` and wait ~1 minute for Cloudflare to finish.
 3. Tap **Update** in the `/maker` header to clear cached PWA assets & reload (vs **Refresh**, which syncs live KV & `_redirects` lists without losing form drafts), or uninstall & reinstall the **DRRKM Links** PWA on Android/Windows to refresh app icons.
