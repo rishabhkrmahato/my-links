@@ -206,6 +206,74 @@ html:not(.vt-running) body {
   transition: background-color 240ms var(--ease-out), color 240ms var(--ease-out);
 }
 
+/* Shared Conditional TV-Ticker Marquee */
+.drrkm-marquee {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.drrkm-marquee-inline {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: bottom;
+}
+
+.drrkm-marquee.is-marquee {
+  text-overflow: clip;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6px, #000 calc(100% - 16px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 6px, #000 calc(100% - 16px), transparent 100%);
+}
+
+.drrkm-marquee.is-marquee:not(.drrkm-marquee-inline) {
+  display: block;
+}
+
+.drrkm-marquee-track {
+  display: inline-flex;
+  align-items: center;
+  width: max-content;
+  flex-shrink: 0;
+  white-space: nowrap;
+  will-change: transform;
+  animation: drrkmMarquee var(--mq-dur, 8s) linear infinite;
+}
+
+.drrkm-marquee-item {
+  display: inline-block;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.drrkm-marquee-sep {
+  display: inline-block;
+  flex-shrink: 0;
+  padding: 0 24px;
+  color: var(--text-muted);
+  opacity: 0.72;
+  user-select: none;
+}
+
+@keyframes drrkmMarquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(var(--mq-shift, -50%), 0, 0); }
+}
+
+.drrkm-marquee.is-offscreen .drrkm-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .drrkm-marquee:hover .drrkm-marquee-track,
+  .drrkm-marquee:focus-within .drrkm-marquee-track,
+  a:hover .drrkm-marquee .drrkm-marquee-track,
+  button:hover .drrkm-marquee .drrkm-marquee-track {
+    animation-play-state: paused;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -214,5 +282,21 @@ html:not(.vt-running) body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .drrkm-marquee.is-marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+    text-overflow: ellipsis;
+  }
+
+  .drrkm-marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .drrkm-marquee-clone,
+  .drrkm-marquee-sep {
+    display: none !important;
   }
 }

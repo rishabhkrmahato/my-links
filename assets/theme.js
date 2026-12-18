@@ -162,6 +162,125 @@
     if (e.key === THEME_KEY) applyTheme(resolveTheme());
   });
 
+  const marqueeObserver = typeof IntersectionObserver === "function"
+    ? new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          entry.target.classList.toggle("is-offscreen", !entry.isIntersecting);
+        }
+      })
+    : null;
+
+  function syncMarquees(root = document) {
+    const scope = root && typeof root.querySelectorAll === "function" ? root : document;
+    const targets = [];
+    if (scope !== document && scope.matches && scope.matches(".drrkm-marquee")) {
+      targets.push(scope);
+    }
+    scope.querySelectorAll(".drrkm-marquee").forEach((el) => targets.push(el));
+
+    const reduceMotion = Boolean(reducedMotionQuery && reducedMotionQuery.matches);
+
+    for (const el of targets) {
+      if (el.clientWidth === 0) continue;
+
+      const track = el.querySelector(":scope > .drrkm-marquee-track");
+      const firstItem = track
+        ? track.querySelector(":scope > .drrkm-marquee-item:not(.drrkm-marquee-clone)")
+        : null;
+      const firstSep = track
+        ? track.querySelector(":scope > .drrkm-marquee-sep:not(.drrkm-marquee-clone)")
+        : null;
+
+      const elRect = el.getBoundingClientRect();
+      const scale = el.offsetWidth > 0 && elRect.width > 0 ? elRect.width / el.offsetWidth : 1;
+      const naturalWidth = track && firstItem
+        ? firstItem.getBoundingClientRect().width / scale
+        : el.scrollWidth;
+
+      if (reduceMotion || naturalWidth <= el.clientWidth + 2) {
+        if (track && firstItem) {
+          const frag = document.createDocumentFragment();
+          while (firstItem.firstChild) {
+            frag.appendChild(firstItem.firstChild);
+          }
+          el.textContent = "";
+          el.appendChild(frag);
+        }
+        el.classList.remove("is-marquee", "is-offscreen");
+        if (marqueeObserver) marqueeObserver.unobserve(el);
+        continue;
+      }
+
+      let activeTrack = track;
+      let activeItem = firstItem;
+      let activeSep = firstSep;
+
+      if (!activeTrack) {
+        activeItem = document.createElement("span");
+        activeItem.className = "drrkm-marquee-item";
+        while (el.firstChild) {
+          activeItem.appendChild(el.firstChild);
+        }
+
+        activeSep = document.createElement("span");
+        activeSep.className = "drrkm-marquee-sep";
+        activeSep.setAttribute("aria-hidden", "true");
+        activeSep.textContent = "·";
+
+        const cloneItem = activeItem.cloneNode(true);
+        cloneItem.classList.add("drrkm-marquee-clone");
+        cloneItem.setAttribute("aria-hidden", "true");
+        if (cloneItem.hasAttribute("id")) cloneItem.removeAttribute("id");
+        cloneItem.querySelectorAll("[id]").forEach((node) => node.removeAttribute("id"));
+
+        const cloneSep = activeSep.cloneNode(true);
+        cloneSep.classList.add("drrkm-marquee-clone");
+        cloneSep.setAttribute("aria-hidden", "true");
+
+        activeTrack = document.createElement("span");
+        activeTrack.className = "drrkm-marquee-track";
+        activeTrack.append(activeItem, activeSep, cloneItem, cloneSep);
+
+        el.appendChild(activeTrack);
+        el.classList.remove("is-offscreen");
+        el.classList.add("is-marquee");
+        if (marqueeObserver) marqueeObserver.observe(el);
+      } else if (!el.classList.contains("is-marquee")) {
+        el.classList.add("is-marquee");
+        if (marqueeObserver) marqueeObserver.observe(el);
+      }
+
+      if (activeItem && activeSep) {
+        const shift = (activeItem.getBoundingClientRect().width + activeSep.getBoundingClientRect().width) / scale;
+        const dur = Math.max(4, shift / 34);
+        activeTrack.style.setProperty("--mq-shift", `-${shift.toFixed(2)}px`);
+        activeTrack.style.setProperty("--mq-dur", `${dur.toFixed(2)}s`);
+      }
+    }
+  }
+
+  let marqueeResizeTimer = null;
+  window.addEventListener("resize", () => {
+    clearTimeout(marqueeResizeTimer);
+    marqueeResizeTimer = setTimeout(() => syncMarquees(document), 140);
+  });
+
+  if (reducedMotionQuery) {
+    const onMotionChange = () => syncMarquees(document);
+    if (reducedMotionQuery.addEventListener) reducedMotionQuery.addEventListener("change", onMotionChange);
+    else if (reducedMotionQuery.addListener) reducedMotionQuery.addListener(onMotionChange);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => syncMarquees(document), { once: true });
+  } else {
+    syncMarquees(document);
+  }
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => syncMarquees(document));
+  }
+
   window.DRRKM_THEME = {
     THEME_KEY,
     THEME_COLORS,
@@ -172,5 +291,6 @@
     toggle,
     onChange,
     attachSheen,
+    syncMarquees,
   };
 })();

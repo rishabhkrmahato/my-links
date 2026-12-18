@@ -89,12 +89,6 @@
       box-shadow: 0 0 0 3px var(--accent-soft);
     }
 
-    .brand span:last-child {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
     /* Compact Top-Right Clickable Countdown Pill */
     .countdown-pill {
       display: inline-flex;
@@ -535,7 +529,7 @@
     <div class="topbar">
       <a class="brand" href="/">
         <span class="brand-dot" aria-hidden="true"></span>
-        <span>drrkm.pages.dev</span>
+        <span class="drrkm-marquee">drrkm.pages.dev</span>
       </a>
       <button class="countdown-pill" id="countdownPill" type="button" aria-live="polite" title="Pause or resume redirect">
         <svg class="ring-mini" viewBox="0 0 20 20" aria-hidden="true">
@@ -759,11 +753,12 @@
         return `
           <button type="button" class="ac-item" data-idx="${i}" data-path="${escapeHtml(r.path)}">
             <span class="ac-path">${escapeHtml(r.path)}</span>
-            <span class="ac-dest">${escapeHtml(shortDest)}</span>
+            <span class="ac-dest drrkm-marquee">${escapeHtml(shortDest)}</span>
           </button>
         `;
       }).join("");
       acList.classList.add("open");
+      window.DRRKM_THEME.syncMarquees(acList);
     }
 
     function updateAcHighlight() {

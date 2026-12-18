@@ -1045,7 +1045,7 @@
     <header>
       <div class="brand">
         <span class="brand-dot" aria-hidden="true"></span>
-        <a class="brand-home" href="/" title="Back to drrkm.pages.dev">drrkm.pages.dev</a>
+        <a class="brand-home drrkm-marquee" href="/" title="Back to drrkm.pages.dev">drrkm.pages.dev</a>
         <span class="brand-badge">/maker</span>
       </div>
       <div class="header-actions">
@@ -1365,6 +1365,7 @@
       e.preventDefault();
       deferredInstallPrompt = e;
       installBtn.classList.remove("hidden");
+      window.DRRKM_THEME.syncMarquees(document.querySelector("header"));
     });
 
     installBtn.addEventListener("click", async () => {
@@ -1373,6 +1374,7 @@
       await deferredInstallPrompt.userChoice;
       deferredInstallPrompt = null;
       installBtn.classList.add("hidden");
+      window.DRRKM_THEME.syncMarquees(document.querySelector("header"));
     });
 
     // 2. Capture incoming Android Share Target params (?title=...&text=...&url=...)
@@ -1734,6 +1736,7 @@
       lockSection.classList.add("hidden");
       appSection.classList.remove("hidden");
       logoutBtn.classList.remove("hidden");
+      window.DRRKM_THEME.syncMarquees(document.querySelector("header"));
       if (urlInput.value && !aliasInput.value) {
         aliasInput.focus();
       }
@@ -1744,6 +1747,7 @@
       localStorage.removeItem(TOKEN_KEY);
       appSection.classList.add("hidden");
       logoutBtn.classList.add("hidden");
+      window.DRRKM_THEME.syncMarquees(document.querySelector("header"));
       lockSection.classList.remove("hidden");
       tokenInput.value = "";
       showBanner(loginError, reason);
@@ -2177,7 +2181,7 @@
                     ${created ? `<span class="pill">${escapeHtml(created)}</span>` : ""}
                   </div>
                 </div>
-                <div class="item-target" title="${escapeHtml(target.full)}">
+                <div class="item-target drrkm-marquee" title="${escapeHtml(target.full)}">
                   ${target.host ? `<span class="target-host">${escapeHtml(target.host)}</span>` : ""}${target.path ? `<span class="target-path">${escapeHtml(target.path)}</span>` : ""}
                 </div>
                 <div class="item-actions">
@@ -2191,6 +2195,7 @@
           })
           .join("");
         freshlyCreatedAlias = "";
+        window.DRRKM_THEME.syncMarquees(linksList);
         return;
       }
 
@@ -2222,7 +2227,7 @@
                   <span class="pill">_redirects</span>
                 </div>
               </div>
-              <div class="item-target" title="${escapeHtml(target.full)}">
+              <div class="item-target drrkm-marquee" title="${escapeHtml(target.full)}">
                 ${target.host ? `<span class="target-host">${escapeHtml(target.host)}</span>` : ""}${target.path ? `<span class="target-path">${escapeHtml(target.path)}</span>` : ""}
               </div>
               <div class="item-actions item-actions--2">
@@ -2233,6 +2238,7 @@
           `;
         })
         .join("");
+      window.DRRKM_THEME.syncMarquees(linksList);
     }
 
     // Delegate row button clicks
