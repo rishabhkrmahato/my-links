@@ -1,10 +1,12 @@
-/* Obsidian Atelier — Desktop-Only Depth-Layered "Beams & Nodes" Constellation Canvas */
+/* Obsidian Atelier — Depth-Layered "Beams & Nodes" Constellation Canvas */
 (() => {
   const MAX_DPR = 2;
-  const DESKTOP_MIN_W = 960;
+  const MOBILE_BREAKPOINT = 768;
   const WRAP_PAD = 28;
-  const FAR_COUNT = 32;
-  const NEAR_COUNT = 36;
+  const TIERS = {
+    desktop: { farCount: 32, nearCount: 36 },
+    mobile: { farCount: 12, nearCount: 16 },
+  };
   const FOCAL_RATIO = 0.3;
   const FLANK_RATIO = 0.65;
   const MOUSE_MAX_DIST = 175;
@@ -60,6 +62,7 @@
   let width = 0;
   let height = 0;
   let dpr = 1;
+  let isMobileTier = null;
   let farNodes = [];
   let nearNodes = [];
   let farLinkDist = 175;
@@ -90,11 +93,6 @@
     return Boolean(finePointerQuery && finePointerQuery.matches);
   }
 
-  function isDesktopEligible() {
-    const vw = window.innerWidth || document.documentElement.clientWidth || 0;
-    return vw > DESKTOP_MIN_W && isFinePointer();
-  }
-
   function isPaused() {
     return (
       document.hidden ||
@@ -117,7 +115,11 @@
     return shuffle(flags);
   }
 
-  function buildInitialXs(count, w) {
+  function buildInitialXs(count, w, mobileTier) {
+    if (mobileTier) {
+      return Array.from({ length: count }, () => Math.random() * w);
+    }
+
     const flankCount = Math.round(count * FLANK_RATIO);
     const leftCount = Math.ceil(flankCount / 2);
     const rightCount = flankCount - leftCount;
@@ -135,10 +137,10 @@
     return shuffle(xs);
   }
 
-  function makeLayerNodes(count, layer, w, h) {
+  function makeLayerNodes(count, layer, w, h, mobileTier) {
     const isNear = layer === "near";
     const focalFlags = buildShuffledFlags(count, Math.round(count * FOCAL_RATIO));
-    const xs = buildInitialXs(count, w);
+    const xs = buildInitialXs(count, w, mobileTier);
     const minSpeed = isNear ? 0.16 : 0.1;
     const maxSpeed = isNear ? 0.26 : 0.16;
     const nodes = [];
@@ -163,16 +165,19 @@
     return nodes;
   }
 
-  function updateLinkThresholds(w, h) {
+  function updateLinkThresholds(w, h, mobileTier) {
     const diag = Math.hypot(w, h);
-    nearLinkDist = Math.max(200, Math.min(275, Math.round(diag * 0.145)));
+    nearLinkDist = mobileTier
+      ? Math.max(130, Math.min(168, Math.round(diag * 0.165)))
+      : Math.max(200, Math.min(275, Math.round(diag * 0.145)));
     farLinkDist = Math.round(nearLinkDist * 0.8);
   }
 
-  function seedNodes(w, h) {
-    farNodes = makeLayerNodes(FAR_COUNT, "far", w, h);
-    nearNodes = makeLayerNodes(NEAR_COUNT, "near", w, h);
-    updateLinkThresholds(w, h);
+  function seedNodes(w, h, mobileTier) {
+    const tier = mobileTier ? TIERS.mobile : TIERS.desktop;
+    farNodes = makeLayerNodes(tier.farCount, "far", w, h, mobileTier);
+    nearNodes = makeLayerNodes(tier.nearCount, "near", w, h, mobileTier);
+    updateLinkThresholds(w, h, mobileTier);
   }
 
   function wrapNode(n, w, h) {
@@ -180,10 +185,6 @@
     else if (n.x > w + WRAP_PAD) n.x = -WRAP_PAD;
     if (n.y < -WRAP_PAD) n.y = h + WRAP_PAD;
     else if (n.y > h + WRAP_PAD) n.y = -WRAP_PAD;
-  }
-
-  function clearCanvas() {
-    ctx.clearRect(0, 0, width || canvas.width, height || canvas.height);
   }
 
   function resizeCanvas(forceReseed = false) {
@@ -199,8 +200,12 @@
     canvas.style.height = `${height}px`;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    if (forceReseed || !farNodes.length || !nearNodes.length) {
-      seedNodes(width, height);
+    const nextMobileTier = width <= MOBILE_BREAKPOINT;
+    const tierChanged = nextMobileTier !== isMobileTier;
+    isMobileTier = nextMobileTier;
+
+    if (forceReseed || tierChanged || !farNodes.length || !nearNodes.length) {
+      seedNodes(width, height, isMobileTier);
     } else {
       const sx = prevW ? width / prevW : 1;
       const sy = prevH ? height / prevH : 1;
@@ -214,7 +219,7 @@
         nearNodes[i].y *= sy;
         wrapNode(nearNodes[i], width, height);
       }
-      updateLinkThresholds(width, height);
+      updateLinkThresholds(width, height, isMobileTier);
     }
   }
 
@@ -308,14 +313,10 @@
   }
 
   function renderFrame() {
-    if (!isDesktopEligible()) {
-      clearCanvas();
-      return;
-    }
     const palette = PALETTES[activeTheme] || PALETTES.dark;
     ctx.clearRect(0, 0, width, height);
     drawLayer(farNodes, farLinkDist, "far", palette, false);
-    drawLayer(nearNodes, nearLinkDist, "near", palette, true);
+    drawLayer(nearNodes, nearLinkDist, "near", palette, isFinePointer());
   }
 
   function stopLoop() {
@@ -327,7 +328,7 @@
   }
 
   function tick(now) {
-    if (!isDesktopEligible() || isReducedMotion() || isPaused()) {
+    if (isReducedMotion() || isPaused()) {
       stopLoop();
       return;
     }
@@ -340,7 +341,7 @@
   }
 
   function syncLoopState() {
-    if (!isDesktopEligible() || isReducedMotion() || isPaused()) {
+    if (isReducedMotion() || isPaused()) {
       stopLoop();
       return;
     }
@@ -350,16 +351,7 @@
     }
   }
 
-  function syncEligibility(forceReseed = false) {
-    if (!isDesktopEligible()) {
-      canvas.style.display = "none";
-      mouse.active = false;
-      stopLoop();
-      clearCanvas();
-      return;
-    }
-
-    canvas.style.display = "";
+  function refreshScene(forceReseed = false) {
     resizeCanvas(forceReseed);
     renderFrame();
     syncLoopState();
@@ -371,17 +363,17 @@
       document.body.insertBefore(canvas, document.body.firstChild);
     }
 
-    syncEligibility(true);
+    refreshScene(true);
 
     window.addEventListener("resize", () => {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
-        syncEligibility(false);
+        refreshScene(false);
       }, 120);
     }, { passive: true });
 
     window.addEventListener("pointermove", (e) => {
-      if (!isDesktopEligible() || e.pointerType !== "mouse") {
+      if (!isFinePointer() || e.pointerType !== "mouse") {
         mouse.active = false;
         return;
       }
@@ -419,9 +411,7 @@
 
     if (reducedMotionQuery) {
       const onMotionChange = () => {
-        if (isDesktopEligible()) {
-          renderFrame();
-        }
+        renderFrame();
         syncLoopState();
       };
       if (reducedMotionQuery.addEventListener) {
@@ -433,7 +423,10 @@
 
     if (finePointerQuery) {
       const onPointerChange = () => {
-        syncEligibility(false);
+        if (!isFinePointer()) {
+          mouse.active = false;
+        }
+        renderFrame();
       };
       if (finePointerQuery.addEventListener) {
         finePointerQuery.addEventListener("change", onPointerChange);
@@ -445,9 +438,7 @@
     if (window.DRRKM_THEME && typeof window.DRRKM_THEME.onChange === "function") {
       window.DRRKM_THEME.onChange((theme) => {
         activeTheme = theme === "light" ? "light" : "dark";
-        if (isDesktopEligible()) {
-          renderFrame();
-        }
+        renderFrame();
       });
     }
   }

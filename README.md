@@ -126,7 +126,7 @@ A quick public-safe reference so this repo still makes instant sense months from
 * **Keeping it synced:**
   * Updating the icon image with the **same filename & extension** (`favicon.png`) in `rishabhkrmahato.github.io` propagates here automatically with **zero commits**.
   * If you ever change the **extension or path** (e.g., `favicon.png` → `favicon.svg` or `.ico`), update the single `/_assets/favicon` line in [`_redirects`](./_redirects) and push with `[deploy]`.
-* **Local exception (`/maker`):** The Link Maker PWA intentionally keeps its own local cyan chain-link icons inside `maker/` (`favicon.svg`, `icon-192.png`, `icon-512.png`, `icon-maskable-*.png`) so the installed Windows/Android app stays visually distinct and self-contained offline.
+* **Local exception (`/maker`):** The Link Maker PWA intentionally keeps its own local obsidian/amber chain-link icons inside `maker/` (`favicon.svg`, `icon-192.png`, `icon-512.png`, `icon-maskable-*.png`) so the installed Windows/Android app stays visually distinct and self-contained offline.
 
 ### 3. Adding New Links
 * **Permanent / public link:** Add a lowercase `302` rule above the `Internal & Cross-Repo Assets` / `DYNAMIC RULES` blocks in [`_redirects`](./_redirects). Grouping multiple aliases to the same destination URL automatically merges them into one clean row in this README and one card on the home page (with an alias switcher inside the QR modal).
