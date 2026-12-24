@@ -44,7 +44,7 @@
     "/web":      { band: "hero", order: 1, title: "Personal Website", tag: "Portfolio, bio & UPI hub", icon: "web", brandDark: "#D8A979", brandLight: "#8F5E32", featured: true },
     "/gh":       { band: "hero", order: 2, title: "GitHub", tag: "Open-source tools & repos", icon: "gh", brandDark: "#E6E3DC", brandLight: "#24292F" },
 
-    "/slate":    { band: "builds", order: 1, title: "DRRKM Slate", tag: "App · Offline scratchpad PWA", icon: "slate", brandDark: "#67B7F7", brandLight: "#0284C7" },
+    "/slate":    { band: "builds", order: 1, title: "Slate", tag: "App · Offline scratchpad PWA", icon: "slate", brandDark: "#D4A36A", brandLight: "#8F5924" },
     "/dereddit": { band: "builds", order: 2, title: "de-reddit", tag: "Privacy · Export auditor & scrubber", icon: "dereddit", brandDark: "#FB7185", brandLight: "#E11D48" },
     "/gists":    { band: "builds", order: 3, title: "my-gists", tag: "Manual · Setups, workflows & scripts", icon: "gists", brandDark: "#C084FC", brandLight: "#7C3AED" },
     "/simklhub": { band: "builds", order: 4, title: "Simkl Hub", tag: "Search · Films, series & anime", icon: "simklhub", brandDark: "#F472B6", brandLight: "#DB2777" },
