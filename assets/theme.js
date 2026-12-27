@@ -8,7 +8,15 @@
 
   const osLightQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
   const reducedMotionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  const standaloneQuery = window.matchMedia ? window.matchMedia("(display-mode: standalone)") : null;
   const listeners = new Set();
+
+  function isStandalonePwa() {
+    return Boolean(
+      (standaloneQuery && standaloneQuery.matches) ||
+      window.navigator.standalone === true
+    );
+  }
 
   function getOsTheme() {
     return osLightQuery && osLightQuery.matches ? "light" : "dark";
@@ -83,11 +91,23 @@
       return next;
     }
 
-    const { x, y } = getOrigin(event);
-    const endRadius = Math.hypot(
-      Math.max(x, window.innerWidth - x),
-      Math.max(y, window.innerHeight - y)
-    );
+    const standalone = isStandalonePwa();
+    let x = 0;
+    let y = 0;
+    let endRadius = 0;
+    if (!standalone) {
+      const origin = getOrigin(event);
+      x = origin.x;
+      y = origin.y;
+      const meshEl = document.querySelector(".bg-mesh");
+      const meshRect = meshEl ? meshEl.getBoundingClientRect() : null;
+      const coarse = Boolean(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+      const vw = Math.max(window.innerWidth, document.documentElement.clientWidth || 0, meshRect ? meshRect.width : 0);
+      const vh = meshRect && meshRect.height > 0
+        ? Math.max(window.innerHeight, document.documentElement.clientHeight || 0, meshRect.height)
+        : Math.max(window.innerHeight, document.documentElement.clientHeight || 0) + (coarse ? 180 : 0);
+      endRadius = Math.ceil(Math.hypot(Math.max(x, vw - x), Math.max(y, vh - y))) + 16;
+    }
 
     const root = document.documentElement;
     root.classList.add("vt-running");
@@ -103,19 +123,32 @@
 
     vt.ready
       .then(() => {
-        root.animate(
-          {
-            clipPath: [
-              `circle(0px at ${x}px ${y}px)`,
-              `circle(${endRadius}px at ${x}px ${y}px)`,
-            ],
-          },
-          {
-            duration: 380,
-            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-            pseudoElement: "::view-transition-new(root)",
-          }
-        );
+        if (standalone) {
+          root.animate(
+            {
+              opacity: [0, 1],
+            },
+            {
+              duration: 200,
+              easing: "ease-out",
+              pseudoElement: "::view-transition-new(root)",
+            }
+          );
+        } else {
+          root.animate(
+            {
+              clipPath: [
+                `circle(0px at ${x}px ${y}px)`,
+                `circle(${endRadius}px at ${x}px ${y}px)`,
+              ],
+            },
+            {
+              duration: 380,
+              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+              pseudoElement: "::view-transition-new(root)",
+            }
+          );
+        }
       })
       .catch(() => {});
 
