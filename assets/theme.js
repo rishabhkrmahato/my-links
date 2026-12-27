@@ -111,7 +111,7 @@
             ],
           },
           {
-            duration: 460,
+            duration: 380,
             easing: "cubic-bezier(0.22, 1, 0.36, 1)",
             pseudoElement: "::view-transition-new(root)",
           }
@@ -214,6 +214,7 @@
       let activeTrack = track;
       let activeItem = firstItem;
       let activeSep = firstSep;
+      let cloneItem = null;
 
       if (!activeTrack) {
         activeItem = document.createElement("span");
@@ -227,7 +228,7 @@
         activeSep.setAttribute("aria-hidden", "true");
         activeSep.textContent = "·";
 
-        const cloneItem = activeItem.cloneNode(true);
+        cloneItem = activeItem.cloneNode(true);
         cloneItem.classList.add("drrkm-marquee-clone");
         cloneItem.setAttribute("aria-hidden", "true");
         if (cloneItem.hasAttribute("id")) cloneItem.removeAttribute("id");
@@ -245,22 +246,36 @@
         el.classList.remove("is-offscreen");
         el.classList.add("is-marquee");
         if (marqueeObserver) marqueeObserver.observe(el);
-      } else if (!el.classList.contains("is-marquee")) {
-        el.classList.add("is-marquee");
-        if (marqueeObserver) marqueeObserver.observe(el);
+      } else {
+        cloneItem = activeTrack.querySelector(":scope > .drrkm-marquee-item.drrkm-marquee-clone");
+        if (!el.classList.contains("is-marquee")) {
+          el.classList.add("is-marquee");
+          if (marqueeObserver) marqueeObserver.observe(el);
+        }
       }
 
       if (activeItem && activeSep) {
-        const shift = (activeItem.getBoundingClientRect().width + activeSep.getBoundingClientRect().width) / scale;
-        const dur = Math.max(4, shift / 34);
-        activeTrack.style.setProperty("--mq-shift", `-${shift.toFixed(2)}px`);
-        activeTrack.style.setProperty("--mq-dur", `${dur.toFixed(2)}s`);
+        const cloneDelta = cloneItem
+          ? (cloneItem.getBoundingClientRect().left - activeItem.getBoundingClientRect().left) / scale
+          : 0;
+        const shift = cloneDelta > 0
+          ? cloneDelta
+          : (activeItem.getBoundingClientRect().width + activeSep.getBoundingClientRect().width) / scale;
+        if (Math.abs(shift - Number(activeTrack.dataset.mqShift || 0)) > 0.5) {
+          const dur = Math.max(4, shift / 34);
+          activeTrack.dataset.mqShift = shift.toFixed(2);
+          activeTrack.style.setProperty("--mq-shift", `-${shift.toFixed(2)}px`);
+          activeTrack.style.setProperty("--mq-dur", `${dur.toFixed(2)}s`);
+        }
       }
     }
   }
 
+  let lastMarqueeWidth = window.innerWidth;
   let marqueeResizeTimer = null;
   window.addEventListener("resize", () => {
+    if (window.innerWidth === lastMarqueeWidth) return;
+    lastMarqueeWidth = window.innerWidth;
     clearTimeout(marqueeResizeTimer);
     marqueeResizeTimer = setTimeout(() => syncMarquees(document), 140);
   });

@@ -1,7 +1,6 @@
-const CACHE_NAME = "drrkm-maker-v13";
+const CACHE_NAME = "drrkm-maker-v14";
 const SHELL_FILES = [
   "/maker/",
-  "/maker/index.html",
   "/maker/maker.css",
   "/maker/maker.js",
   "/maker/manifest.webmanifest",
@@ -21,7 +20,9 @@ const SHELL_FILES = [
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL_FILES)).catch(() => {})
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.allSettled(SHELL_FILES.map((u) => cache.add(u)))
+    )
   );
   self.skipWaiting();
 });
@@ -36,26 +37,65 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("fetch", (event) => {
+  if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
-  if (event.request.method !== "GET" || url.pathname.startsWith("/_api/")) {
+  if (
+    url.origin !== self.location.origin ||
+    url.pathname.startsWith("/_api/") ||
+    url.pathname === "/maker/sw.js"
+  ) {
     return;
   }
 
-  if (url.pathname.startsWith("/maker/") || url.pathname.startsWith("/assets/")) {
-    const cacheable = !url.search;
-    event.respondWith(
-      fetch(event.request)
-        .then((res) => {
-          if (res.ok && cacheable) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+  // Instant app-shell & Share Target navigation (cache-first SWR)
+  if (
+    event.request.mode === "navigate" &&
+    (url.pathname === "/maker" || url.pathname === "/maker/" || url.pathname === "/maker/index.html")
+  ) {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      let cached = await cache.match("/maker/");
+      if (!cached) {
+        const legacy = await cache.match("/maker/index.html");
+        if (legacy && !legacy.redirected) cached = legacy;
+      }
+      const revalidate = fetch("/maker/", { cache: "no-cache" })
+        .then(async (res) => {
+          if (res && res.ok && !res.redirected) {
+            await cache.put("/maker/", res.clone());
           }
           return res;
         })
-        .catch(() =>
-          (cacheable ? caches.match(event.request) : Promise.resolve(null))
-            .then((r) => r || (url.pathname.startsWith("/maker/") ? caches.match("/maker/index.html") : Response.error()))
-        )
-    );
+        .catch(() => null);
+      if (cached) {
+        event.waitUntil(revalidate);
+        return cached;
+      }
+      const fresh = await revalidate;
+      return fresh || Response.error();
+    })());
+    return;
+  }
+
+  // Cache-first SWR for static /maker/* and /assets/* files
+  if (!url.search && (url.pathname.startsWith("/maker/") || url.pathname.startsWith("/assets/"))) {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      const cached = await cache.match(event.request);
+      const revalidate = fetch(event.request)
+        .then(async (res) => {
+          if (res && res.ok && !res.redirected) {
+            await cache.put(event.request, res.clone());
+          }
+          return res;
+        })
+        .catch(() => null);
+      if (cached) {
+        event.waitUntil(revalidate);
+        return cached;
+      }
+      const fresh = await revalidate;
+      return fresh || Response.error();
+    })());
   }
 });

@@ -564,7 +564,7 @@
       </div>
 
       <div class="rescue-banner" id="rescueBanner">
-        <span id="rescueMsg">Looks like an extra character or uppercase letter.</span>
+        <span id="rescueMsg">Chat apps sometimes attach trailing punctuation.</span>
         <a class="rescue-btn" id="rescueBtn" href="#">Try clean path →</a>
       </div>
 
@@ -647,22 +647,15 @@
 
     pathInput.value = initialSlug;
 
-    // 1. Trailing-Punctuation & Case-Sensitivity Rescue
+    // 1. Trailing-Punctuation Rescue (case/slashes resolve server-side)
     const rawPathname = isLocalFile ? initialPath : window.location.pathname;
-    const strippedPunct = rawPathname.replace(/[.,)\]};:!?'"]+$/g, "");
-    const hadPunct = strippedPunct.length > 1 && strippedPunct !== rawPathname;
-    const lowered = strippedPunct.toLowerCase();
-    const hadUpper = lowered !== strippedPunct;
-    const cleanPath = "/" + lowered.replace(/^\/+/, "");
+    const noTrailingSlash = rawPathname.replace(/\/+$/, "");
+    const strippedPunct = noTrailingSlash.replace(/[.,)\]};:!?'"]+$/g, "");
+    const hadPunct = strippedPunct.length > 1 && strippedPunct !== noTrailingSlash;
+    const cleanPath = "/" + strippedPunct.replace(/^\/+/, "").toLowerCase();
 
-    if (!isLocalFile && (hadPunct || hadUpper) && cleanPath !== rawPathname && cleanPath !== "/") {
-      if (hadPunct && hadUpper) {
-        rescueMsg.textContent = "Trimmed trailing punctuation & uppercase letters.";
-      } else if (hadPunct) {
-        rescueMsg.textContent = "Chat apps sometimes attach trailing punctuation.";
-      } else {
-        rescueMsg.textContent = "Short links are case-sensitive.";
-      }
+    if (!isLocalFile && hadPunct && cleanPath !== rawPathname && cleanPath !== "/") {
+      rescueMsg.textContent = "Chat apps sometimes attach trailing punctuation.";
       rescueBtn.textContent = `Try ${cleanPath} →`;
       rescueBtn.href = cleanPath;
       rescueBanner.classList.add("visible");

@@ -428,16 +428,30 @@
 
   // API calls
   async function apiFetch(path, options = {}) {
-    const res = await fetch(path, {
-      cache: "no-store",
-      ...options,
-      headers: {
-        ...(options.headers || {}),
-        Authorization: "Bearer " + token,
-        "Content-Type": "application/json",
-      },
-    });
-    const data = await res.json().catch(() => ({ ok: false, error: `HTTP ${res.status}` }));
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
+    let res;
+    let data;
+    try {
+      res = await fetch(path, {
+        cache: "no-store",
+        ...options,
+        signal: controller.signal,
+        headers: {
+          ...(options.headers || {}),
+          Authorization: "Bearer " + token,
+          "Content-Type": "application/json",
+        },
+      });
+      data = await res.json().catch(() => ({ ok: false, error: `HTTP ${res.status}` }));
+    } catch (err) {
+      if (err && err.name === "AbortError") {
+        throw new Error("Request timed out — check connection and retry.");
+      }
+      throw err;
+    } finally {
+      clearTimeout(timer);
+    }
     if (!res.ok || !data.ok) {
       const err = new Error(data.error || `Request failed (${res.status})`);
       err.status = res.status;

@@ -2,7 +2,9 @@
 (() => {
   const MAX_DPR = 2;
   const MOBILE_BREAKPOINT = 768;
-  const WRAP_PAD = 28;
+  const EDGE_PAD = 36;
+  const ALPHA_BINS = 8;
+  const HALO_SPRITE_SIZE = 64;
   const TIERS = {
     desktop: { farCount: 32, nearCount: 36 },
     mobile: { farCount: 12, nearCount: 16 },
@@ -71,6 +73,11 @@
   let lastFrameTs = 0;
   let resizeTimer = null;
   let activeTheme = readTheme();
+  let haloSprites = { near: null, far: null };
+
+  const baseBuckets = Array.from({ length: ALPHA_BINS }, () => []);
+  const focalBuckets = Array.from({ length: ALPHA_BINS }, () => []);
+  const mouseBuckets = Array.from({ length: ALPHA_BINS }, () => []);
 
   const mouse = {
     x: 0,
@@ -96,8 +103,55 @@
   function isPaused() {
     return (
       document.hidden ||
+      document.documentElement.classList.contains("vt-running") ||
       Boolean(document.body && document.body.classList.contains("modal-depth-open"))
     );
+  }
+
+  function makeHaloSprite(rgb, haloAlpha) {
+    const sprite = document.createElement("canvas");
+    sprite.width = HALO_SPRITE_SIZE;
+    sprite.height = HALO_SPRITE_SIZE;
+    const sctx = sprite.getContext("2d");
+    if (!sctx) return null;
+    const half = HALO_SPRITE_SIZE / 2;
+    const grad = sctx.createRadialGradient(half, half, 0, half, half, half);
+    grad.addColorStop(0, `rgba(${rgb}, ${haloAlpha})`);
+    grad.addColorStop(0.45, `rgba(${rgb}, ${(haloAlpha * 0.34).toFixed(3)})`);
+    grad.addColorStop(1, `rgba(${rgb}, 0)`);
+    sctx.fillStyle = grad;
+    sctx.fillRect(0, 0, HALO_SPRITE_SIZE, HALO_SPRITE_SIZE);
+    return sprite;
+  }
+
+  function buildHaloSprites(palette) {
+    haloSprites = {
+      near: makeHaloSprite(palette.focalHaloRgb, palette.nearHaloAlpha),
+      far: makeHaloSprite(palette.focalHaloRgb, palette.farHaloAlpha),
+    };
+  }
+
+  function clearBuckets(buckets) {
+    for (let i = 0; i < ALPHA_BINS; i++) {
+      buckets[i].length = 0;
+    }
+  }
+
+  function strokeBuckets(buckets, rgb, maxAlpha, lineWidth) {
+    ctx.lineWidth = lineWidth;
+    for (let b = 0; b < ALPHA_BINS; b++) {
+      const segs = buckets[b];
+      if (!segs.length) continue;
+      const alpha = ((b + 0.5) / ALPHA_BINS) * maxAlpha;
+      if (alpha <= 0.004) continue;
+      ctx.strokeStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
+      ctx.beginPath();
+      for (let i = 0; i < segs.length; i += 4) {
+        ctx.moveTo(segs[i], segs[i + 1]);
+        ctx.lineTo(segs[i + 2], segs[i + 3]);
+      }
+      ctx.stroke();
+    }
   }
 
   function shuffle(arr) {
@@ -180,31 +234,87 @@
     updateLinkThresholds(w, h, mobileTier);
   }
 
-  function wrapNode(n, w, h) {
-    if (n.x < -WRAP_PAD) n.x = w + WRAP_PAD;
-    else if (n.x > w + WRAP_PAD) n.x = -WRAP_PAD;
-    if (n.y < -WRAP_PAD) n.y = h + WRAP_PAD;
-    else if (n.y > h + WRAP_PAD) n.y = -WRAP_PAD;
+  function bounceNode(n, w, h) {
+    const minX = -EDGE_PAD;
+    const maxX = w + EDGE_PAD;
+    const minY = -EDGE_PAD;
+    const maxY = h + EDGE_PAD;
+    if (n.x < minX) {
+      n.x = minX;
+      if (n.vx < 0) n.vx = -n.vx;
+    } else if (n.x > maxX) {
+      n.x = maxX;
+      if (n.vx > 0) n.vx = -n.vx;
+    }
+    if (n.y < minY) {
+      n.y = minY;
+      if (n.vy < 0) n.vy = -n.vy;
+    } else if (n.y > maxY) {
+      n.y = maxY;
+      if (n.vy > 0) n.vy = -n.vy;
+    }
+  }
+
+  function reconcileLayer(nodes, targetCount, layer, w, h, mobileTier) {
+    if (nodes.length > targetCount) {
+      nodes.length = targetCount;
+    } else if (nodes.length < targetCount) {
+      const extras = makeLayerNodes(targetCount - nodes.length, layer, w, h, mobileTier);
+      for (let i = 0; i < extras.length; i++) {
+        nodes.push(extras[i]);
+      }
+    }
+    const desiredFocal = Math.round(targetCount * FOCAL_RATIO);
+    let currentFocal = 0;
+    for (let i = 0; i < nodes.length; i++) {
+      if (nodes[i].focal) currentFocal++;
+    }
+    if (currentFocal < desiredFocal) {
+      for (let i = nodes.length - 1; i >= 0 && currentFocal < desiredFocal; i--) {
+        if (!nodes[i].focal) {
+          nodes[i].focal = true;
+          currentFocal++;
+        }
+      }
+    } else if (currentFocal > desiredFocal) {
+      for (let i = nodes.length - 1; i >= 0 && currentFocal > desiredFocal; i--) {
+        if (nodes[i].focal) {
+          nodes[i].focal = false;
+          currentFocal--;
+        }
+      }
+    }
   }
 
   function resizeCanvas(forceReseed = false) {
+    const rect = canvas.getBoundingClientRect();
+    const nextW = Math.max(1, Math.round(rect.width || window.innerWidth || document.documentElement.clientWidth || 1));
+    const nextH = Math.max(1, Math.round(rect.height || window.innerHeight || document.documentElement.clientHeight || 1));
+
+    if (!forceReseed && width > 0 && height > 0) {
+      const dw = Math.abs(nextW - width);
+      const dh = Math.abs(nextH - height);
+      if (dw < 2 && dh < 2) return false;
+      if (!isFinePointer() && dw < 2 && dh < 160) return false;
+    }
+
     const prevW = width;
     const prevH = height;
-    width = Math.max(1, window.innerWidth || document.documentElement.clientWidth || 1);
-    height = Math.max(1, window.innerHeight || document.documentElement.clientHeight || 1);
-    dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
+    width = nextW;
+    height = nextH;
+
+    const maxDpr = !isFinePointer() && Math.max(nextW, nextH) >= 900 ? 1.5 : MAX_DPR;
+    dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
 
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
-    canvas.style.width = `${width}px`;
-    canvas.style.height = `${height}px`;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     const nextMobileTier = width <= MOBILE_BREAKPOINT;
-    const tierChanged = nextMobileTier !== isMobileTier;
+    const tierChanged = isMobileTier !== null && nextMobileTier !== isMobileTier;
     isMobileTier = nextMobileTier;
 
-    if (forceReseed || tierChanged || !farNodes.length || !nearNodes.length) {
+    if (forceReseed || !farNodes.length || !nearNodes.length) {
       seedNodes(width, height, isMobileTier);
     } else {
       const sx = prevW ? width / prevW : 1;
@@ -212,15 +322,21 @@
       for (let i = 0; i < farNodes.length; i++) {
         farNodes[i].x *= sx;
         farNodes[i].y *= sy;
-        wrapNode(farNodes[i], width, height);
+        bounceNode(farNodes[i], width, height);
       }
       for (let i = 0; i < nearNodes.length; i++) {
         nearNodes[i].x *= sx;
         nearNodes[i].y *= sy;
-        wrapNode(nearNodes[i], width, height);
+        bounceNode(nearNodes[i], width, height);
+      }
+      if (tierChanged) {
+        const tier = isMobileTier ? TIERS.mobile : TIERS.desktop;
+        reconcileLayer(farNodes, tier.farCount, "far", width, height, isMobileTier);
+        reconcileLayer(nearNodes, tier.nearCount, "near", width, height, isMobileTier);
       }
       updateLinkThresholds(width, height, isMobileTier);
     }
+    return true;
   }
 
   function advanceLayer(nodes, dt) {
@@ -228,7 +344,7 @@
       const n = nodes[i];
       n.x += n.vx * dt;
       n.y += n.vy * dt;
-      wrapNode(n, width, height);
+      bounceNode(n, width, height);
     }
   }
 
@@ -237,10 +353,12 @@
     const maxBeamAlpha = isNear ? palette.nearBeamAlpha : palette.farBeamAlpha;
     const vertexAlpha = isNear ? palette.nearVertexAlpha : palette.farVertexAlpha;
     const focalCoreAlpha = isNear ? palette.nearFocalCoreAlpha : palette.farFocalCoreAlpha;
-    const haloAlpha = isNear ? palette.nearHaloAlpha : palette.farHaloAlpha;
     const maxDistSq = maxDist * maxDist;
     const baseLineWidth = isNear ? 1.35 : 0.7;
     const focalLineWidth = isNear ? 1.65 : 0.9;
+
+    clearBuckets(baseBuckets);
+    clearBuckets(focalBuckets);
 
     for (let i = 0; i < nodes.length; i++) {
       const a = nodes[i];
@@ -255,21 +373,23 @@
         const dualFocal = a.focal && b.focal;
         if (dualFocal) {
           alpha = Math.min(palette.focalBeamCap, alpha * 1.25);
+          if (alpha <= 0.004) continue;
+          const bin = Math.min(ALPHA_BINS - 1, Math.floor((alpha / palette.focalBeamCap) * ALPHA_BINS));
+          focalBuckets[bin].push(a.x, a.y, b.x, b.y);
+        } else {
+          if (alpha <= 0.004) continue;
+          const bin = Math.min(ALPHA_BINS - 1, Math.floor((alpha / maxBeamAlpha) * ALPHA_BINS));
+          baseBuckets[bin].push(a.x, a.y, b.x, b.y);
         }
-        if (alpha <= 0.004) continue;
-
-        ctx.lineWidth = dualFocal ? focalLineWidth : baseLineWidth;
-        ctx.strokeStyle = `rgba(${palette.beamRgb}, ${alpha.toFixed(3)})`;
-        ctx.beginPath();
-        ctx.moveTo(a.x, a.y);
-        ctx.lineTo(b.x, b.y);
-        ctx.stroke();
       }
     }
 
+    strokeBuckets(baseBuckets, palette.beamRgb, maxBeamAlpha, baseLineWidth);
+    strokeBuckets(focalBuckets, palette.beamRgb, palette.focalBeamCap, focalLineWidth);
+
     if (allowMouseLinks && mouse.active) {
+      clearBuckets(mouseBuckets);
       const mouseDistSq = MOUSE_MAX_DIST * MOUSE_MAX_DIST;
-      ctx.lineWidth = 1.35;
       for (let i = 0; i < nodes.length; i++) {
         const n = nodes[i];
         const dx = n.x - mouse.x;
@@ -278,26 +398,20 @@
         if (distSq > mouseDistSq) continue;
         const alpha = (1 - Math.sqrt(distSq) / MOUSE_MAX_DIST) * MOUSE_MAX_ALPHA;
         if (alpha <= 0.004) continue;
-        ctx.strokeStyle = `rgba(${palette.beamRgb}, ${alpha.toFixed(3)})`;
-        ctx.beginPath();
-        ctx.moveTo(n.x, n.y);
-        ctx.lineTo(mouse.x, mouse.y);
-        ctx.stroke();
+        const bin = Math.min(ALPHA_BINS - 1, Math.floor((alpha / MOUSE_MAX_ALPHA) * ALPHA_BINS));
+        mouseBuckets[bin].push(n.x, n.y, mouse.x, mouse.y);
       }
+      strokeBuckets(mouseBuckets, palette.beamRgb, MOUSE_MAX_ALPHA, 1.35);
     }
 
+    const haloSprite = isNear ? haloSprites.near : haloSprites.far;
     for (let i = 0; i < nodes.length; i++) {
       const n = nodes[i];
       if (n.focal) {
         const haloR = isNear ? n.r * 7.5 : n.r * 5.8;
-        const grad = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, haloR);
-        grad.addColorStop(0, `rgba(${palette.focalHaloRgb}, ${haloAlpha})`);
-        grad.addColorStop(0.45, `rgba(${palette.focalHaloRgb}, ${(haloAlpha * 0.34).toFixed(3)})`);
-        grad.addColorStop(1, `rgba(${palette.focalHaloRgb}, 0)`);
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, haloR, 0, Math.PI * 2);
-        ctx.fill();
+        if (haloSprite) {
+          ctx.drawImage(haloSprite, n.x - haloR, n.y - haloR, haloR * 2, haloR * 2);
+        }
 
         ctx.fillStyle = `rgba(${palette.focalCoreRgb}, ${focalCoreAlpha})`;
         ctx.beginPath();
@@ -352,8 +466,10 @@
   }
 
   function refreshScene(forceReseed = false) {
-    resizeCanvas(forceReseed);
-    renderFrame();
+    const resized = resizeCanvas(forceReseed);
+    if (resized || forceReseed) {
+      renderFrame();
+    }
     syncLoopState();
   }
 
@@ -363,6 +479,7 @@
       document.body.insertBefore(canvas, document.body.firstChild);
     }
 
+    buildHaloSprites(PALETTES[activeTheme] || PALETTES.dark);
     refreshScene(true);
 
     window.addEventListener("resize", () => {
@@ -400,10 +517,14 @@
     });
 
     if (typeof MutationObserver === "function") {
-      const bodyObserver = new MutationObserver(() => {
+      const classObserver = new MutationObserver(() => {
         syncLoopState();
       });
-      bodyObserver.observe(document.body, {
+      classObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ["class"],
+      });
+      classObserver.observe(document.documentElement, {
         attributes: true,
         attributeFilter: ["class"],
       });
@@ -438,6 +559,7 @@
     if (window.DRRKM_THEME && typeof window.DRRKM_THEME.onChange === "function") {
       window.DRRKM_THEME.onChange((theme) => {
         activeTheme = theme === "light" ? "light" : "dark";
+        buildHaloSprites(PALETTES[activeTheme] || PALETTES.dark);
         renderFrame();
       });
     }
