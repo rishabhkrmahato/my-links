@@ -64,7 +64,7 @@ jobs:
               CHANGED=$(git diff --name-only "$BEFORE" "$SHA")
             fi
 
-            PATTERN='^((_headers|_redirects|_routes\.json|index\.html|404\.html|robots\.txt|routes\.json|\.github/workflows/sync-and-deploy\.yml)$|(assets|mail|maker|functions)/)'
+            PATTERN='^((_headers|_redirects|_routes\.json|index\.html|404\.html|robots\.txt|routes\.json|scripts/sync_repo\.py|\.github/workflows/sync-and-deploy\.yml)$|(assets|mail|maker|functions)/)'
             if printf '%s\n' "$CHANGED" | grep -Eq "$PATTERN"; then
               should_deploy=true
               reason="push modified deployable site/function files"
@@ -121,4 +121,5 @@ jobs:
           fi
           rm -rf _dist && mkdir -p _dist
           cp -R _headers _redirects _routes.json index.html 404.html robots.txt routes.json assets mail maker _dist/
+          python3 scripts/sync_repo.py --expand-redirects _dist/_redirects
           npx --yes wrangler@4 pages deploy _dist --project-name=drrkm --branch=main --commit-dirty=true

@@ -323,7 +323,74 @@ def update_public_routes_json(sections: list[dict]) -> None:
     )
 
 
+def expand_redirects(dest_path: Path) -> None:
+    """
+    Writes an expanded copy of _redirects to dest_path, emitting a trailing-slash
+    (or slash-stripped) twin immediately after each static public rule so both
+    /slug and /slug/ resolve at 0 Worker quota while Git _redirects stays single-line.
+    """
+    text = REDIRECTS_PATH.read_text(encoding="utf-8")
+    raw_lines = text.splitlines()
+
+    existing_sources: set[str] = set()
+    for raw_line in raw_lines:
+        line = raw_line.strip()
+        if not line or line.startswith("#"):
+            continue
+        parts = line.split()
+        if len(parts) >= 2 and parts[0].startswith("/"):
+            existing_sources.add(parts[0])
+
+    out_lines: list[str] = []
+    emitted: set[str] = set()
+    added = 0
+
+    for raw_line in raw_lines:
+        out_lines.append(raw_line)
+        line = raw_line.strip()
+        if not line or line.startswith("#"):
+            continue
+        parts = line.split()
+        if len(parts) < 2:
+            continue
+        path = parts[0]
+        target = parts[1]
+        status = parts[2] if len(parts) >= 3 else "302"
+
+        if (
+            not path.startswith("/")
+            or path == "/"
+            or ("*" in path or ":" in path)
+            or path.startswith("/_")
+        ):
+            continue
+
+        alt = path.rstrip("/") if path.endswith("/") else path + "/"
+        if alt and alt not in existing_sources and alt not in emitted:
+            out_lines.append(f"{alt} {target} {status}")
+            emitted.add(alt)
+            added += 1
+
+    dest_path.parent.mkdir(parents=True, exist_ok=True)
+    dest_path.write_text("\n".join(out_lines) + "\n", encoding="utf-8", newline="\n")
+    print(f"Expanded {dest_path.as_posix()}: +{added} trailing-slash rules")
+
+
 def main() -> None:
+    if len(sys.argv) >= 2 and sys.argv[1] == "--expand-redirects":
+        if len(sys.argv) != 3 or not sys.argv[2].strip():
+            raise SystemExit(
+                "Usage: python3 scripts/sync_repo.py --expand-redirects <dest_path>"
+            )
+        if not REDIRECTS_PATH.exists():
+            raise SystemExit("_redirects file not found.")
+        expand_redirects(Path(sys.argv[2]))
+        return
+    if len(sys.argv) != 1:
+        raise SystemExit(
+            "Usage: python3 scripts/sync_repo.py [--expand-redirects <dest_path>]"
+        )
+
     if not REDIRECTS_PATH.exists():
         raise SystemExit("_redirects file not found.")
     redirects_text = REDIRECTS_PATH.read_text(encoding="utf-8")
