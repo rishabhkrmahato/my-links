@@ -12,6 +12,7 @@
   const reducedMotionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
   const standaloneQuery = window.matchMedia ? window.matchMedia("(display-mode: standalone)") : null;
   const listeners = new Set();
+  let vtToken = 0;
 
   function isStandalonePwa() {
     return Boolean(
@@ -89,6 +90,8 @@
 
     const reduceMotion = Boolean(reducedMotionQuery && reducedMotionQuery.matches);
     if (reduceMotion || typeof document.startViewTransition !== "function") {
+      ++vtToken;
+      document.documentElement.classList.remove("vt-running");
       commit();
       return next;
     }
@@ -112,13 +115,14 @@
     }
 
     const root = document.documentElement;
+    const token = ++vtToken;
     root.classList.add("vt-running");
 
     let vt;
     try {
       vt = document.startViewTransition(commit);
     } catch {
-      root.classList.remove("vt-running");
+      if (vtToken === token) root.classList.remove("vt-running");
       commit();
       return next;
     }
@@ -155,7 +159,7 @@
       .catch(() => {});
 
     vt.finished.finally(() => {
-      root.classList.remove("vt-running");
+      if (vtToken === token) root.classList.remove("vt-running");
     });
 
     return next;
@@ -169,13 +173,21 @@
 
   function attachSheen(container, selector = ".sheen-card") {
     if (!container) return;
+    let rafId = 0, pendingCard = null, px = 0, py = 0;
     container.addEventListener("pointermove", (e) => {
-      if (e.pointerType !== "mouse") return;
+      if (e.pointerType !== "mouse" || document.documentElement.classList.contains("vt-running")) return;
       const card = e.target.closest ? e.target.closest(selector) : null;
       if (!card) return;
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-      card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+      pendingCard = card; px = e.clientX; py = e.clientY;
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        if (!pendingCard || document.documentElement.classList.contains("vt-running")) { pendingCard = null; return; }
+        const rect = pendingCard.getBoundingClientRect();
+        pendingCard.style.setProperty("--mx", `${px - rect.left}px`);
+        pendingCard.style.setProperty("--my", `${py - rect.top}px`);
+        pendingCard = null;
+      });
     }, { passive: true });
   }
 

@@ -74,6 +74,7 @@
   let rafId = null;
   let lastFrameTs = 0;
   let resizeTimer = null;
+  let contextLost = false;
   let activeTheme = readTheme();
   let haloSprites = { near: null, far: null };
 
@@ -104,6 +105,7 @@
 
   function isPaused() {
     return (
+      contextLost ||
       document.hidden ||
       document.documentElement.classList.contains("vt-running") ||
       Boolean(document.body && document.body.classList.contains("modal-depth-open"))
@@ -292,8 +294,11 @@
     const rect = canvas.getBoundingClientRect();
     const nextW = Math.max(1, Math.round(rect.width || window.innerWidth || document.documentElement.clientWidth || 1));
     const nextH = Math.max(1, Math.round(rect.height || window.innerHeight || document.documentElement.clientHeight || 1));
+    const nextMaxDpr = !isFinePointer() && Math.max(nextW, nextH) >= 900 ? 1.5 : MAX_DPR;
+    const nextDpr = Math.min(window.devicePixelRatio || 1, nextMaxDpr);
+    const dprChanged = Math.abs(nextDpr - dpr) > 0.001;
 
-    if (!forceReseed && width > 0 && height > 0) {
+    if (!forceReseed && width > 0 && height > 0 && !dprChanged) {
       const dw = Math.abs(nextW - width);
       const dh = Math.abs(nextH - height);
       if (dw < 2 && dh < 2) return false;
@@ -304,9 +309,7 @@
     const prevH = height;
     width = nextW;
     height = nextH;
-
-    const maxDpr = !isFinePointer() && Math.max(nextW, nextH) >= 900 ? 1.5 : MAX_DPR;
-    dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+    dpr = nextDpr;
 
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
@@ -429,8 +432,11 @@
   }
 
   function renderFrame() {
+    if (contextLost || !width || !height) return;
     const palette = PALETTES[activeTheme] || PALETTES.dark;
-    ctx.clearRect(0, 0, width, height);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     drawLayer(farNodes, farLinkDist, "far", palette, false);
     drawLayer(nearNodes, nearLinkDist, "near", palette, isFinePointer());
   }
@@ -509,11 +515,27 @@
       mouse.active = false;
     });
 
+    canvas.addEventListener("contextlost", (e) => {
+      e.preventDefault();
+      contextLost = true;
+      mouse.active = false;
+      stopLoop();
+    });
+
+    canvas.addEventListener("contextrestored", () => {
+      contextLost = false;
+      buildHaloSprites(PALETTES[activeTheme] || PALETTES.dark);
+      resizeCanvas(false);
+      renderFrame();
+      syncLoopState();
+    });
+
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) {
         mouse.active = false;
         stopLoop();
       } else {
+        renderFrame();
         syncLoopState();
       }
     });
