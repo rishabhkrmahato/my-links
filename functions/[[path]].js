@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Rishabh Kumar Mahato (rishabhkrm) | https://github.com/rishabhkrmahato/my-links
 // Root-level KV shortlink resolver for drrkm.pages.dev
 // Permanent links in _redirects bypass this Function via _routes.json (0 Worker quota).
 // Only unmapped root routes (and case/slash variants of static routes) wake this Function.

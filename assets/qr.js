@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Rishabh Kumar Mahato (rishabhkrm) | https://github.com/rishabhkrmahato/my-links
 /* Pure-JS ISO/IEC 18004 QR Code Generator (Byte mode, EC Level H, V1–V10) */
 (() => {
   const PARAMS = [

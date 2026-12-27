@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Rishabh Kumar Mahato (rishabhkrm) | https://github.com/rishabhkrmahato/my-links
 // Procedural human-typing tagline engine (grapheme-safe, 6.17s hold).
 // Add or edit entries in TAGLINES below to automatically feed the randomized pool.
 (() => {

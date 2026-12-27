@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Rishabh Kumar Mahato (rishabhkrm) | https://github.com/rishabhkrmahato/my-links
 (() => {
   const BASE_URL = "https://drrkm.pages.dev";
   const TOKEN_KEY = "drrkm_maker_token_v1";

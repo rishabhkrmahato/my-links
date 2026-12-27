@@ -157,3 +157,9 @@ If you ever tweak files inside `maker/` or shared `assets/` (like CSS/JS, icons,
 1. Bump `CACHE_NAME` in `maker/sw.js` (e.g., `drrkm-maker-v5` → `drrkm-maker-v6`).
 2. Push to `main` (auto-deploys via Wrangler Direct Upload in ~20s).
 3. Tap **Update** in the `/maker` header to clear cached PWA assets & reload (vs **Refresh**, which syncs live KV & `_redirects` lists without losing form drafts), or uninstall & reinstall the **DRRKM Links** PWA on Android/Windows to refresh app icons.
+
+---
+
+## License
+
+Source code is licensed under the [MIT License](./LICENSE). The personal handwriting font `assets/fonts/rishabhkrm.woff2` is **All Rights Reserved** and excluded from MIT — see [`assets/fonts/FONT-LICENSE.txt`](./assets/fonts/FONT-LICENSE.txt). Sibling third-party webfonts in `assets/fonts/` remain under their original SIL Open Font License terms.

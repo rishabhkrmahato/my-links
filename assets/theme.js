@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Rishabh Kumar Mahato (rishabhkrm) | https://github.com/rishabhkrmahato/my-links
 /* Obsidian Atelier — Shared Theme Controller & Desktop Sheen Helper */
 (() => {
   const THEME_KEY = "drrkm_theme_v1";

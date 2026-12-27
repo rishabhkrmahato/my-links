@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Rishabh Kumar Mahato (rishabhkrm) | https://github.com/rishabhkrmahato/my-links
 """
 Syncs README.md, _routes.json, and routes.json from _redirects.
 Run automatically by GitHub Actions on every push to main (or manually anytime).

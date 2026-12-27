@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Rishabh Kumar Mahato (rishabhkrm) | https://github.com/rishabhkrmahato/my-links
 // Password-protected KV API for drrkm.pages.dev Link Maker PWA
 // Bindings required in Cloudflare Pages Settings:
 //   - KV Namespace Binding: LINKS -> DRRKM_LINKS
