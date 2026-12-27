@@ -60,6 +60,8 @@ html[data-theme="dark"] {
   --border-hover: #33333D;
   --hairline: #17171C;
   --top-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --shadow-float: 0 24px 64px rgba(0, 0, 0, 0.52);
+  --shadow-toast: 0 14px 36px rgba(0, 0, 0, 0.45);
 
   --text: #F4F1EA;
   --text-secondary: #A9A59D;
@@ -103,6 +105,8 @@ html[data-theme="light"] {
   --border-hover: #C2BAAC;
   --hairline: #E5E0D6;
   --top-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  --shadow-float: 0 20px 50px rgba(22, 21, 19, 0.14), 0 4px 14px rgba(22, 21, 19, 0.06);
+  --shadow-toast: 0 10px 28px rgba(22, 21, 19, 0.14), 0 2px 8px rgba(22, 21, 19, 0.06);
 
   --text: #161513;
   --text-secondary: #4C4841;

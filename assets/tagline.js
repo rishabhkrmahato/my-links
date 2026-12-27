@@ -5,6 +5,14 @@
     "MBBS | Future MS OB-GYN | Forever curious",
     "Geek × Dr. | Self-taught tinkerer",
     "“ज़िंदगी नाइंसाफ़ है, शिकायत बेकार है।”",
+    "Studying by day | Shipping by night",
+    "Chef in the kitchen | Swimmer | Pro PC gamer",
+  ];
+
+  const EMOJI_POOL = [
+    "✨", "⚡", "🔥", "👀", "🎯", "🤔", "😅", "😌", "😎", "🙂",
+    "🙃", "💭", "☕", "🌙", "🌟", "🚀", "🧠", "📌", "🧭", "💡",
+    "⏳", "🌊", "🩺", "💻", "💬", "🍳", "🎮", "🏊", "🎧", "📚",
   ];
 
   const taglineText = document.getElementById("taglineText");
@@ -80,6 +88,39 @@
     return opts;
   }
 
+  let lastEmoji = "";
+  let lastEmojiCount = -1;
+
+  function pickEmoji(excludeSet) {
+    const pool = EMOJI_POOL.filter((e) => e !== lastEmoji && !excludeSet.has(e));
+    const pick = pool.length ? pool[randInt(0, pool.length - 1)] : EMOJI_POOL[randInt(0, EMOJI_POOL.length - 1)];
+    lastEmoji = pick;
+    return pick;
+  }
+
+  function emitEmojiHesitation(events, pos, clusters) {
+    if (Math.random() < 0.65) {
+      events.push({ type: "pause", ms: randInt(110, 240) });
+    }
+    let needSpaceBs = 0;
+    if (pos === clusters.length && clusters[clusters.length - 1] !== " ") {
+      events.push({ type: "char", ch: " " });
+      needSpaceBs = 1;
+    }
+    const burst = Math.random() < 0.22 ? 2 : 1;
+    const used = new Set();
+    for (let k = 0; k < burst; k++) {
+      const emoji = pickEmoji(used);
+      used.add(emoji);
+      events.push({ type: "char", ch: emoji });
+    }
+    events.push({ type: "pause", ms: randInt(320, 680) });
+    for (let b = 0; b < burst + needSpaceBs; b++) {
+      events.push({ type: "bs" });
+    }
+    events.push({ type: "pause", ms: randInt(90, 180) });
+  }
+
   function buildEvents(clusters, lastSig) {
     const candidates = [];
     for (let i = 1; i <= clusters.length - 3; i++) {
@@ -103,14 +144,11 @@
       targetCount = 1;
     }
 
-    if (targetCount === 0) {
-      return { events: clusters.map((ch) => ({ type: "char", ch })), sig: "clean" };
-    }
-
     let bestPicks = [];
-    let bestSig = "";
+    let bestSig = "clean";
 
-    if (candidates.length) {
+    if (targetCount > 0 && candidates.length) {
+      bestSig = "";
       for (let attempt = 0; attempt < 6; attempt++) {
         const pool = candidates.slice();
         const picks = [];
@@ -131,11 +169,55 @@
       }
     }
 
+    const typoPlans = bestPicks.map((mistake, m) => {
+      const resumeFrom = mistake.idx + mistake.consume;
+      const nextMistakeIdx = m + 1 < bestPicks.length ? bestPicks[m + 1].idx : clusters.length;
+      const maxOvershoot = Math.min(3, Math.max(0, nextMistakeIdx - resumeFrom));
+      const overshoot = maxOvershoot > 0 ? randInt(0, maxOvershoot) : 0;
+      return { ...mistake, resumeFrom, overshoot };
+    });
+
+    const eRoll = Math.random();
+    let emojiCount = eRoll < 0.25 ? 0 : eRoll < 0.80 ? 1 : 2;
+    if (emojiCount === 0 && lastEmojiCount === 0) {
+      emojiCount = 1;
+    }
+    lastEmojiCount = emojiCount;
+
+    const emojiAnchors = [];
+    if (emojiCount > 0) {
+      const anchorPool = [];
+      for (let pos = 2; pos <= clusters.length - 2; pos++) {
+        if (clusters[pos - 1] !== " ") continue;
+        const inTypoWindow = typoPlans.some(
+          (t) => pos >= t.idx - 1 && pos <= t.idx + t.consume + t.overshoot + 1
+        );
+        if (!inTypoWindow) anchorPool.push(pos);
+      }
+      anchorPool.push(clusters.length);
+
+      while (anchorPool.length && emojiAnchors.length < emojiCount) {
+        const aIdx = randInt(0, anchorPool.length - 1);
+        const chosenPos = anchorPool.splice(aIdx, 1)[0];
+        if (emojiAnchors.some((p) => Math.abs(p - chosenPos) < 6)) continue;
+        emojiAnchors.push(chosenPos);
+      }
+      emojiAnchors.sort((a, b) => a - b);
+    }
+
     const events = [];
     let cursor = 0;
+    let anchorIdx = 0;
 
-    for (let m = 0; m < bestPicks.length; m++) {
-      const mistake = bestPicks[m];
+    for (let m = 0; m < typoPlans.length; m++) {
+      const mistake = typoPlans[m];
+      while (anchorIdx < emojiAnchors.length && emojiAnchors[anchorIdx] < mistake.idx) {
+        const pos = emojiAnchors[anchorIdx++];
+        while (cursor < pos) {
+          events.push({ type: "char", ch: clusters[cursor++] });
+        }
+        emitEmojiHesitation(events, pos, clusters);
+      }
       while (cursor < mistake.idx) {
         events.push({ type: "char", ch: clusters[cursor++] });
       }
@@ -144,22 +226,25 @@
         events.push({ type: "char", ch: w });
       }
 
-      const resumeFrom = mistake.idx + mistake.consume;
-      const nextMistakeIdx = m + 1 < bestPicks.length ? bestPicks[m + 1].idx : clusters.length;
-      const maxOvershoot = Math.min(3, Math.max(0, nextMistakeIdx - resumeFrom));
-      const overshoot = maxOvershoot > 0 ? randInt(1, maxOvershoot) : 0;
-
-      for (let k = 0; k < overshoot; k++) {
-        events.push({ type: "char", ch: clusters[resumeFrom + k] });
+      for (let k = 0; k < mistake.overshoot; k++) {
+        events.push({ type: "char", ch: clusters[mistake.resumeFrom + k] });
       }
 
-      events.push({ type: "pause", ms: randInt(220, 360) });
-      const bsCount = mistake.wrong.length + overshoot;
+      events.push({ type: "pause", ms: randInt(180, 420) });
+      const bsCount = mistake.wrong.length + mistake.overshoot;
       for (let b = 0; b < bsCount; b++) {
         events.push({ type: "bs" });
       }
       events.push({ type: "pause", ms: randInt(90, 140) });
       cursor = mistake.idx;
+    }
+
+    while (anchorIdx < emojiAnchors.length) {
+      const pos = emojiAnchors[anchorIdx++];
+      while (cursor < pos) {
+        events.push({ type: "char", ch: clusters[cursor++] });
+      }
+      emitEmojiHesitation(events, pos, clusters);
     }
 
     while (cursor < clusters.length) {
@@ -298,7 +383,7 @@
       eventIdx++;
       schedule(stepTyping, peek.ms);
     } else if (peek.type === "bs") {
-      schedule(stepTyping, randInt(38, 54));
+      schedule(stepTyping, randInt(32, 62));
     } else {
       schedule(stepTyping, charDelay(peek.ch));
     }

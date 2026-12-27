@@ -238,7 +238,7 @@ html[data-theme="light"] .theme-pill .icon-moon { display: block; }
   grid-column: 2;
   grid-row: 2;
   display: block;
-  min-height: 24px;
+  min-height: 26px;
   font-size: 0.875rem;
   color: var(--text-secondary);
   line-height: 1.48;
@@ -1036,7 +1036,7 @@ html[data-theme="light"] .modal-backdrop {
   background: var(--surface-elevated);
   border: 1px solid var(--border);
   border-radius: 22px;
-  box-shadow: var(--top-sheen), 0 28px 72px rgba(0, 0, 0, 0.55);
+  box-shadow: var(--top-sheen), var(--shadow-float);
   padding: 22px;
   text-align: center;
 }
@@ -1200,7 +1200,7 @@ html[data-theme="light"] .modal-backdrop {
   font-size: 0.76rem;
   padding: 9px 15px;
   border-radius: 999px;
-  box-shadow: var(--top-sheen), 0 14px 36px rgba(0, 0, 0, 0.45);
+  box-shadow: var(--top-sheen), var(--shadow-toast);
   opacity: 0;
   pointer-events: none;
   transition: opacity 180ms ease, transform 240ms var(--spring);
@@ -1417,7 +1417,7 @@ html[data-theme="light"] .modal-backdrop {
     margin-top: 6px;
     font-size: 0.84rem;
     line-height: 1.45;
-    min-height: 2.95em;
+    min-height: 3.2em;
   }
 
   .dock-tab-count {

@@ -785,7 +785,7 @@ html[data-theme="light"] .tab.active {
   font-weight: 600;
   padding: 10px 16px;
   border-radius: var(--radius-pill);
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+  box-shadow: var(--top-sheen), var(--shadow-toast);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.2s ease, transform 0.26s var(--spring);
@@ -834,7 +834,7 @@ html[data-theme="light"] .modal-backdrop {
   border-radius: 22px;
   padding: 22px;
   text-align: center;
-  box-shadow: var(--top-sheen), 0 24px 64px rgba(0, 0, 0, 0.45);
+  box-shadow: var(--top-sheen), var(--shadow-float);
 }
 
 .modal-head {
