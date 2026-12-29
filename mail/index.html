@@ -44,7 +44,7 @@
       line-height: 1.5;
       display: grid;
       place-items: center;
-      padding: 20px 16px calc(24px + env(safe-area-inset-bottom));
+      padding: max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
       -webkit-font-smoothing: antialiased;
     }
 
@@ -245,20 +245,25 @@
 
     const copyBtn = document.getElementById("copyBtn");
     copyBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(email);
-      } catch {
-        const ta = document.createElement("textarea");
-        ta.value = email;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        ta.remove();
+      const ok = await window.DRRKM_THEME.copyText(email);
+      if (ok) {
+        flashCopied(copyBtn);
+        return;
       }
-      flashCopied(copyBtn);
+      if (!copyBtn.dataset.origLabel) {
+        copyBtn.dataset.origLabel = copyBtn.textContent.trim();
+      }
+      copyBtn.classList.remove("copied");
+      copyBtn.textContent = "Copy failed";
+      clearTimeout(Number(copyBtn.dataset.copyTimer || 0));
+      copyBtn.dataset.copyTimer = String(setTimeout(() => {
+        copyBtn.textContent = copyBtn.dataset.origLabel || "Copy Email";
+      }, 1500));
     });
 
-    window.location.href = mailto;
+    requestAnimationFrame(() => setTimeout(() => {
+      window.location.href = mailto;
+    }, 80));
   </script>
 </body>
 </html>

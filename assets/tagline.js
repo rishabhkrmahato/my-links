@@ -27,11 +27,6 @@
   const reducedMotionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
   const isReducedMotion = () => Boolean(reducedMotionQuery && reducedMotionQuery.matches);
 
-  if (isReducedMotion()) {
-    taglineText.textContent = lines[0];
-    return;
-  }
-
   const HOLD_MS = 6170;
   const QWERTY_NEIGHBORS = {
     q: "wa", w: "qeas", e: "wrds", r: "etfd", t: "rygf", y: "tuhg", u: "yijh", i: "uojk", o: "ipkl", p: "ol",
@@ -432,8 +427,33 @@
     else resumeEngine();
   });
 
-  taglineText.textContent = "";
-  typed = [];
-  phase = "boot";
-  schedule(startNextLine, 180);
+  if (reducedMotionQuery) {
+    const onMotionChange = () => {
+      if (isReducedMotion()) {
+        pauseEngine();
+        taglineText.textContent = lines[0];
+      } else {
+        taglineText.textContent = "";
+        typed = [];
+        phase = "boot";
+        schedule(startNextLine, 180);
+      }
+    };
+    if (reducedMotionQuery.addEventListener) {
+      reducedMotionQuery.addEventListener("change", onMotionChange);
+    } else if (reducedMotionQuery.addListener) {
+      reducedMotionQuery.addListener(onMotionChange);
+    }
+  }
+
+  if (isReducedMotion()) {
+    taglineText.textContent = lines[0];
+    paused = true;
+    phase = "boot";
+  } else {
+    taglineText.textContent = "";
+    typed = [];
+    phase = "boot";
+    schedule(startNextLine, 180);
+  }
 })();

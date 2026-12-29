@@ -62,6 +62,36 @@
     } catch {}
   }
 
+  async function copyText(text) {
+    const str = String(text ?? "");
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      try {
+        await navigator.clipboard.writeText(str);
+        return true;
+      } catch {}
+    }
+    const ta = document.createElement("textarea");
+    ta.value = str;
+    ta.setAttribute("readonly", "");
+    ta.setAttribute("aria-hidden", "true");
+    ta.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;outline:0;opacity:0;pointer-events:none;font-size:16px;";
+    try {
+      document.body.appendChild(ta);
+      try {
+        ta.focus({ preventScroll: true });
+      } catch {
+        ta.focus();
+      }
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      return Boolean(document.execCommand("copy"));
+    } catch {
+      return false;
+    } finally {
+      ta.remove();
+    }
+  }
+
   function getOrigin(event) {
     if (event && typeof event.clientX === "number" && typeof event.clientY === "number" && (event.clientX !== 0 || event.clientY !== 0)) {
       return { x: event.clientX, y: event.clientY };
@@ -158,9 +188,11 @@
       })
       .catch(() => {});
 
-    vt.finished.finally(() => {
-      if (vtToken === token) root.classList.remove("vt-running");
-    });
+    vt.finished
+      .catch(() => {})
+      .finally(() => {
+        if (vtToken === token) root.classList.remove("vt-running");
+      });
 
     return next;
   }
@@ -207,6 +239,13 @@
 
   window.addEventListener("storage", (e) => {
     if (e.key === THEME_KEY) applyTheme(resolveTheme());
+  });
+
+  window.addEventListener("pageshow", (e) => {
+    if (!e.persisted) return;
+    document.documentElement.classList.remove("vt-running");
+    const resolved = resolveTheme();
+    if (resolved !== getTheme()) applyTheme(resolved);
   });
 
   const marqueeObserver = typeof IntersectionObserver === "function"
@@ -351,6 +390,7 @@
     resolveTheme,
     applyTheme,
     toggle,
+    copyText,
     onChange,
     attachSheen,
     syncMarquees,

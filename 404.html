@@ -45,7 +45,7 @@
       line-height: 1.5;
       display: grid;
       place-items: center;
-      padding: 20px 16px calc(28px + env(safe-area-inset-bottom));
+      padding: max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
@@ -516,6 +516,7 @@
     }
 
     @media (hover: none), (pointer: coarse) {
+      .url-input { font-size: 16px; }
       .kbd-hint { display: none; }
     }
 
@@ -760,10 +761,15 @@
       acList.querySelectorAll(".ac-item").forEach((el, i) => el.classList.toggle("active", i === acIndex));
     }
 
-    acList.addEventListener("pointerdown", (e) => {
+    acList.addEventListener("mousedown", (e) => {
       const item = e.target.closest(".ac-item");
       if (!item) return;
       e.preventDefault();
+    });
+
+    acList.addEventListener("click", (e) => {
+      const item = e.target.closest(".ac-item");
+      if (!item) return;
       navigateToPath(item.dataset.path);
     });
 
@@ -796,7 +802,7 @@
     });
 
     pathInput.addEventListener("blur", () => {
-      setTimeout(() => acList.classList.remove("open"), 120);
+      setTimeout(() => acList.classList.remove("open"), 180);
     });
 
     pathInput.addEventListener("input", () => {
@@ -901,11 +907,12 @@
     });
 
     function tick(now) {
-      if (paused) {
+      if (paused || document.hidden) {
         rafId = null;
         return;
       }
-      remainingMs = Math.max(0, remainingMs - (now - lastTime));
+      const dt = Math.min(100, Math.max(0, now - lastTime));
+      remainingMs = Math.max(0, remainingMs - dt);
       updateCountdownUi();
 
       if (remainingMs <= 0) {
@@ -917,6 +924,27 @@
       lastTime = now;
       rafId = requestAnimationFrame(tick);
     }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        return;
+      }
+      if (!paused && remainingMs > 0 && rafId === null) {
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(tick);
+      }
+    });
+
+    window.addEventListener("pageshow", (e) => {
+      if (!e.persisted) return;
+      remainingMs = remainingMs > 0 ? remainingMs : TOTAL_MS;
+      pauseRedirect("Paused — edit or return to hub");
+      updateCountdownUi();
+    });
 
     updateCountdownUi();
     rafId = requestAnimationFrame(tick);

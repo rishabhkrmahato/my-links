@@ -78,6 +78,7 @@
     "/io/*":      { band: "utilities", order: 16, title: "GitHub Pages", tag: "Prefix /io/<page>", icon: "term", brandDark: "#D8A979", brandLight: "#8F5E32", prefill: "/io/" },
   };
 
+  const shellEl = document.getElementById("top");
   const avatarBox = document.getElementById("avatarBox");
   const avatarImg = document.getElementById("avatarImg");
   const istClock = document.getElementById("istClock");
@@ -189,17 +190,9 @@
   }
 
   async function copyText(text) {
-    try {
-      await navigator.clipboard.writeText(text);
-    } catch {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      ta.remove();
-    }
-    showToast("Copied " + text.replace(/^https?:\/\//, ""));
+    const ok = await window.DRRKM_THEME.copyText(text);
+    showToast(ok ? "Copied " + text.replace(/^https?:\/\//, "") : "Copy blocked — copy link manually");
+    return ok;
   }
 
   function setCopyBtnIdle(btn) {
@@ -342,8 +335,8 @@
       btn.classList.toggle("active", isOn);
       btn.setAttribute("aria-selected", String(isOn));
     });
-    positionTabIndicator();
     renderDirectory();
+    positionTabIndicator();
   }
 
   dockTabs.addEventListener("click", (e) => {
@@ -668,8 +661,7 @@
       dockInput.focus();
       return;
     }
-    await copyText(BASE_URL + state.path);
-    flashCopied(jumpCopyBtn);
+    if (await copyText(BASE_URL + state.path)) flashCopied(jumpCopyBtn);
   });
 
   allRoutesBtn.addEventListener("click", () => {
@@ -743,10 +735,13 @@
       activeQrItem = list;
       qrModal.classList.add("open");
       document.body.classList.add("modal-depth-open");
+      if (shellEl) shellEl.setAttribute("aria-hidden", "true");
       window.DRRKM_TAGLINE && window.DRRKM_TAGLINE.pause();
       window.DRRKM_THEME.syncMarquees(qrSub);
       qrCloseBtn.focus();
     } catch (err) {
+      document.body.classList.remove("modal-depth-open");
+      if (shellEl) shellEl.removeAttribute("aria-hidden");
       lastFocus = null;
       showToast(err.message || "Could not generate QR");
     }
@@ -756,6 +751,7 @@
     if (!qrModal.classList.contains("open")) return;
     qrModal.classList.remove("open");
     document.body.classList.remove("modal-depth-open");
+    if (shellEl) shellEl.removeAttribute("aria-hidden");
     activeQrItem = null;
     if (lastFocus && typeof lastFocus.focus === "function") {
       lastFocus.focus();
@@ -782,14 +778,31 @@
   });
   qrCopyBtn.addEventListener("click", async () => {
     if (!activeQrUrl) return;
-    await copyText(activeQrUrl);
-    flashCopied(qrCopyBtn);
+    if (await copyText(activeQrUrl)) flashCopied(qrCopyBtn);
   });
   qrDownloadBtn.addEventListener("click", () => {
-    const a = document.createElement("a");
-    a.download = `drrkm-${activeQrSlug}-qr.png`;
-    a.href = qrCanvas.toDataURL("image/png");
-    a.click();
+    const filename = `drrkm-${activeQrSlug}-qr.png`;
+    const downloadFromHref = (href) => {
+      const a = document.createElement("a");
+      a.download = filename;
+      a.href = href;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    };
+    if (typeof qrCanvas.toBlob === "function") {
+      qrCanvas.toBlob((blob) => {
+        if (!blob) {
+          downloadFromHref(qrCanvas.toDataURL("image/png"));
+          return;
+        }
+        const objUrl = URL.createObjectURL(blob);
+        downloadFromHref(objUrl);
+        setTimeout(() => URL.revokeObjectURL(objUrl), 2000);
+      }, "image/png");
+      return;
+    }
+    downloadFromHref(qrCanvas.toDataURL("image/png"));
   });
 
   // Delegated Card Clicks (QR, Copy, Dynamic Prefill)
@@ -805,8 +818,7 @@
     const copyBtn = e.target.closest("button[data-copy]");
     if (copyBtn) {
       e.stopPropagation();
-      await copyText(copyBtn.dataset.copy);
-      flashCopied(copyBtn);
+      if (await copyText(copyBtn.dataset.copy)) flashCopied(copyBtn);
       return;
     }
 

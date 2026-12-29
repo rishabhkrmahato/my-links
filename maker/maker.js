@@ -80,8 +80,31 @@
   const qrCopyBtn = $("qrCopyBtn");
   const qrDownloadBtn = $("qrDownloadBtn");
 
+  const wrapEl = document.querySelector(".wrap");
+  const isReducedMotion = () => Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  function readToken() {
+    try {
+      return localStorage.getItem(TOKEN_KEY) || "";
+    } catch {
+      return "";
+    }
+  }
+
+  function saveToken(val) {
+    try {
+      localStorage.setItem(TOKEN_KEY, val);
+    } catch {}
+  }
+
+  function clearToken() {
+    try {
+      localStorage.removeItem(TOKEN_KEY);
+    } catch {}
+  }
+
   const canShare = typeof navigator.share === "function";
-  let token = localStorage.getItem(TOKEN_KEY) || "";
+  let token = readToken();
   let kvLinks = [];
   let staticLinks = [];
   let activeTab = "kv";
@@ -121,6 +144,12 @@
     if (!deferredInstallPrompt) return;
     deferredInstallPrompt.prompt();
     await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    installBtn.classList.add("hidden");
+    window.DRRKM_THEME.syncMarquees(document.querySelector("header"));
+  });
+
+  window.addEventListener("appinstalled", () => {
     deferredInstallPrompt = null;
     installBtn.classList.add("hidden");
     window.DRRKM_THEME.syncMarquees(document.querySelector("header"));
@@ -168,21 +197,14 @@
     }
   }
 
-  async function copyText(text) {
-    try {
-      await navigator.clipboard.writeText(text);
+  async function copyText(text, failMsg = "Copy blocked — copy link manually") {
+    const ok = await window.DRRKM_THEME.copyText(text);
+    if (ok) {
       showToast("Copied: " + text);
-      return true;
-    } catch {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      ta.remove();
-      showToast("Copied: " + text);
-      return true;
+    } else if (failMsg) {
+      showToast(failMsg);
     }
+    return ok;
   }
 
   const SHORT_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -372,8 +394,12 @@
       qrUrlEl.href = info.fullUrl;
       drawMakerQr();
       qrModal.classList.add("open");
+      document.body.classList.add("modal-open");
+      if (wrapEl) wrapEl.setAttribute("aria-hidden", "true");
       qrCloseBtn.focus();
     } catch (e) {
+      document.body.classList.remove("modal-open");
+      if (wrapEl) wrapEl.removeAttribute("aria-hidden");
       lastFocus = null;
       showToast(e.message || "Could not generate QR");
     }
@@ -382,6 +408,8 @@
   function closeQr() {
     if (!qrModal.classList.contains("open")) return;
     qrModal.classList.remove("open");
+    document.body.classList.remove("modal-open");
+    if (wrapEl) wrapEl.removeAttribute("aria-hidden");
     if (lastFocus && typeof lastFocus.focus === "function") {
       lastFocus.focus();
     }
@@ -392,14 +420,31 @@
   qrModal.addEventListener("click", (e) => { if (e.target === qrModal) closeQr(); });
   qrCopyBtn.addEventListener("click", async () => {
     if (!activeQrUrl) return;
-    await copyText(activeQrUrl);
-    flashCopied(qrCopyBtn);
+    if (await copyText(activeQrUrl)) flashCopied(qrCopyBtn);
   });
   qrDownloadBtn.addEventListener("click", () => {
-    const a = document.createElement("a");
-    a.download = `drrkm-${activeQrSlug}-qr.png`;
-    a.href = qrCanvas.toDataURL("image/png");
-    a.click();
+    const filename = `drrkm-${activeQrSlug}-qr.png`;
+    const downloadFromHref = (href) => {
+      const a = document.createElement("a");
+      a.download = filename;
+      a.href = href;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    };
+    if (typeof qrCanvas.toBlob === "function") {
+      qrCanvas.toBlob((blob) => {
+        if (!blob) {
+          downloadFromHref(qrCanvas.toDataURL("image/png"));
+          return;
+        }
+        const objUrl = URL.createObjectURL(blob);
+        downloadFromHref(objUrl);
+        setTimeout(() => URL.revokeObjectURL(objUrl), 2000);
+      }, "image/png");
+      return;
+    }
+    downloadFromHref(qrCanvas.toDataURL("image/png"));
   });
 
   document.addEventListener("keydown", (e) => {
@@ -507,7 +552,7 @@
 
   function lockApp(reason = "") {
     token = "";
-    localStorage.removeItem(TOKEN_KEY);
+    clearToken();
     appSection.classList.add("hidden");
     logoutBtn.classList.add("hidden");
     window.DRRKM_THEME.syncMarquees(document.querySelector("header"));
@@ -532,7 +577,7 @@
     unlockBtn.textContent = "Verifying...";
     try {
       const data = await apiFetch("/_api/links");
-      localStorage.setItem(TOKEN_KEY, token);
+      saveToken(token);
       kvLinks = data.links || [];
       kvCount.textContent = String(kvLinks.length);
       unlockApp();
@@ -554,7 +599,7 @@
     try {
       if ("caches" in window) {
         const keys = await caches.keys();
-        await Promise.all(keys.map((k) => caches.delete(k)));
+        await Promise.all(keys.filter((k) => k.startsWith("drrkm-maker-")).map((k) => caches.delete(k)));
       }
       if ("serviceWorker" in navigator) {
         const regs = await navigator.serviceWorker.getRegistrations();
@@ -571,7 +616,7 @@
     if (!navigator.clipboard || typeof navigator.clipboard.readText !== "function") {
       urlInput.focus();
       urlInput.select();
-      showToast("Clipboard API unavailable — press Ctrl+V");
+      showToast("Clipboard API unavailable — paste manually");
       return;
     }
     try {
@@ -590,7 +635,7 @@
     } catch {
       urlInput.focus();
       urlInput.select();
-      showToast("Clipboard blocked — allow site permission or press Ctrl+V");
+      showToast("Clipboard blocked — allow site permission or paste manually");
     }
   });
 
@@ -778,6 +823,8 @@
     saveBtn.textContent = prevAlias ? "Saving..." : "Creating...";
 
     let urlToShare = "";
+    let saved = false;
+    let copied = false;
     try {
       const data = await apiFetch("/_api/links", {
         method: "POST",
@@ -793,6 +840,7 @@
         }),
       });
 
+      saved = true;
       lastCreatedUrl = data.link.shortUrl;
       freshlyCreatedAlias = data.link.alias;
       resultUrl.textContent = lastCreatedUrl;
@@ -808,7 +856,7 @@
       kvCount.textContent = String(kvLinks.length);
       if (activeTab === "kv") renderList();
 
-      await copyText(lastCreatedUrl);
+      copied = await copyText(lastCreatedUrl, "");
       resetEditMode();
 
       if (doShare && canShare) {
@@ -825,14 +873,19 @@
     if (urlToShare) {
       try {
         await navigator.share({ url: urlToShare });
-      } catch {}
+      } catch (err) {
+        if (!err || err.name !== "AbortError") {
+          showToast(copied ? "Link saved & copied — tap Share below" : "Link saved — tap Share or Copy below");
+        }
+      }
+    } else if (saved && !copied) {
+      showToast("Link saved — tap Copy below");
     }
   });
 
   copyResultBtn.addEventListener("click", async () => {
     if (!lastCreatedUrl) return;
-    await copyText(lastCreatedUrl);
-    flashCopied(copyResultBtn);
+    if (await copyText(lastCreatedUrl)) flashCopied(copyResultBtn);
   });
 
   qrResultBtn.addEventListener("click", () => {
@@ -1011,8 +1064,7 @@
     const action = btn.dataset.action;
 
     if (action === "copy") {
-      await copyText(btn.dataset.url);
-      flashCopied(btn);
+      if (await copyText(btn.dataset.url)) flashCopied(btn);
       return;
     }
 
@@ -1049,7 +1101,7 @@
       }
       showBanner(formError, "");
       checkStaticConflict();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: isReducedMotion() ? "auto" : "smooth" });
       aliasInput.focus();
       aliasInput.select();
       return;

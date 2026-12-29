@@ -43,8 +43,12 @@ body {
   color: var(--ink);
   font-family: var(--sans);
   line-height: 1.5;
-  padding: 14px 14px calc(40px + env(safe-area-inset-bottom));
+  padding: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
   -webkit-font-smoothing: antialiased;
+}
+
+body.modal-open {
+  overflow: hidden;
 }
 
 .wrap {
@@ -808,10 +812,12 @@ html[data-theme="light"] .tab.active {
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.72);
+  -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   display: none;
-  place-items: center;
-  padding: 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
   z-index: 60;
 }
 
@@ -820,7 +826,7 @@ html[data-theme="light"] .modal-backdrop {
 }
 
 .modal-backdrop.open {
-  display: grid;
+  display: flex;
   animation: fadeIn 160ms var(--ease-out);
 }
 
@@ -831,6 +837,8 @@ html[data-theme="light"] .modal-backdrop {
 .modal {
   width: 100%;
   max-width: 360px;
+  margin: auto;
+  flex-shrink: 0;
   background: var(--surface-elevated);
   border: 1px solid var(--border);
   border-radius: 22px;
@@ -983,9 +991,22 @@ html[data-theme="light"] .modal-backdrop {
   .count-pill { padding: 1px 5px; }
 }
 
+@media (hover: none), (pointer: coarse) {
+  input[type="text"],
+  input[type="url"],
+  input[type="password"],
+  input[type="number"],
+  input.mono,
+  select {
+    font-size: 16px;
+  }
+}
+
 /* Desktop Split Workspace */
 @media (min-width: 960px) {
-  body { padding: 24px 24px 56px; }
+  body {
+    padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) calc(56px + env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+  }
   .wrap { max-width: 1120px; }
   #appSection {
     display: grid;

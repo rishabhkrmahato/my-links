@@ -540,6 +540,13 @@
       }
     });
 
+    window.addEventListener("pageshow", (e) => {
+      if (!e.persisted) return;
+      mouse.active = false;
+      renderFrame();
+      syncLoopState();
+    });
+
     if (typeof MutationObserver === "function") {
       const classObserver = new MutationObserver(() => {
         syncLoopState();

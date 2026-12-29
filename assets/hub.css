@@ -20,9 +20,13 @@ body {
   color: var(--text);
   font-family: var(--font-sans);
   line-height: 1.5;
-  padding: 20px 18px calc(52px + env(safe-area-inset-bottom));
+  padding: max(20px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) calc(52px + env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+}
+
+body.modal-depth-open {
+  overflow: hidden;
 }
 
 .shell {
@@ -1014,8 +1018,9 @@ html[data-theme="light"] .footer-sig {
   inset: 0;
   background: rgba(0, 0, 0, 0.72);
   display: none;
-  place-items: center;
-  padding: 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
   z-index: 60;
 }
 
@@ -1024,7 +1029,7 @@ html[data-theme="light"] .modal-backdrop {
 }
 
 .modal-backdrop.open {
-  display: grid;
+  display: flex;
   animation: fadeIn 180ms var(--ease-out);
 }
 
@@ -1035,6 +1040,8 @@ html[data-theme="light"] .modal-backdrop {
 .modal {
   width: 100%;
   max-width: 372px;
+  margin: auto;
+  flex-shrink: 0;
   background: var(--surface-elevated);
   border: 1px solid var(--border);
   border-radius: 22px;
@@ -1329,6 +1336,10 @@ html[data-theme="light"] .modal-backdrop {
 
 /* Touch Policy: hide '/', Card Copy, and card arrows; keep single quiet QR tap button */
 @media (hover: none), (pointer: coarse) {
+  .dock-input {
+    font-size: 16px;
+  }
+
   .kbd-slash,
   .card-actions .btn-copy-act,
   .card-arrow {
@@ -1388,7 +1399,7 @@ html[data-theme="light"] .modal-backdrop {
 
 @media (max-width: 600px) {
   body {
-    padding: 16px 14px calc(44px + env(safe-area-inset-bottom));
+    padding: max(16px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) calc(44px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
   }
 
   .clock-pill,

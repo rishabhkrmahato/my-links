@@ -9,6 +9,7 @@ const BASE_URL = "https://drrkm.pages.dev";
 const ALIAS_RE = /^[a-z0-9](?:[a-z0-9/_-]{0,78}[a-z0-9])?$/;
 const RESERVED_FIRST_SEGMENTS = new Set([
   "_api",
+  "assets",
   "maker",
   "mail",
   "404",
