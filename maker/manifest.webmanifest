@@ -1,6 +1,7 @@
 {
   "name": "DRRKM Links",
   "short_name": "DRRKM Links",
+  "id": "/maker/",
   "description": "Instant private custom URL maker for drrkm.pages.dev",
   "start_url": "/maker/",
   "scope": "/maker/",

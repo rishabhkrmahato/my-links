@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Rishabh Kumar Mahato (rishabhkrm) | https://github.com/rishabhkrmahato/my-links
-const CACHE_NAME = "drrkm-maker-v18";
+const CACHE_NAME = "drrkm-maker-v19";
 const SHELL_FILES = [
   "/maker/",
   "/maker/maker.css",
