@@ -340,8 +340,8 @@
   function drawMakerQr() {
     if (!activeQrUrl) return;
     const cs = getComputedStyle(document.documentElement);
-    const bg = cs.getPropertyValue("--qr-plate").trim() || "#F4F1EA";
-    const fg = cs.getPropertyValue("--qr-ink").trim() || "#141311";
+    const bg = cs.getPropertyValue("--qr-plate").trim() || "#FFFFFF";
+    const fg = cs.getPropertyValue("--qr-ink").trim() || "#0A0A0C";
     window.DRRKM_QR.drawToCanvas(qrCanvas, activeQrUrl, {
       bg,
       fg,

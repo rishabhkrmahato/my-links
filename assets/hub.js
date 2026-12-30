@@ -43,19 +43,19 @@
 
   // Real routes mapping for Obsidian Atelier bands (0 mock entries)
   const ROUTE_META = {
-    "/web":      { band: "hero", order: 1, title: "Personal Website", tag: "Portfolio, bio & UPI hub", icon: "web", brandDark: "#D8A979", brandLight: "#8F5E32", featured: true },
-    "/gh":       { band: "hero", order: 2, title: "GitHub", tag: "Open-source tools & repos", icon: "gh", brandDark: "#E6E3DC", brandLight: "#24292F" },
+    "/web":      { band: "hero", order: 1, title: "Personal Website", tag: "Portfolio, bio & UPI hub", icon: "web", brandDark: "#D5A848", brandLight: "#8C6314", featured: true },
+    "/gh":       { band: "hero", order: 2, title: "GitHub", tag: "Open-source tools & repos", icon: "gh", brandDark: "#FFFFFF", brandLight: "#0A0A0C" },
 
-    "/slate":    { band: "builds", order: 1, title: "Slate", tag: "App · Offline scratchpad PWA", icon: "slate", brandDark: "#D4A36A", brandLight: "#8F5924" },
+    "/slate":    { band: "builds", order: 1, title: "Slate", tag: "App · Offline scratchpad PWA", icon: "slate", brandDark: "#D5A848", brandLight: "#8C6314" },
     "/dereddit": { band: "builds", order: 2, title: "de-reddit", tag: "Privacy · Export auditor & scrubber", icon: "dereddit", brandDark: "#FB7185", brandLight: "#E11D48" },
-    "/gists":    { band: "builds", order: 3, title: "my-gists", tag: "Manual · Setups, workflows & scripts", icon: "gists", brandDark: "#C084FC", brandLight: "#7C3AED" },
+    "/gists":    { band: "builds", order: 3, title: "my-gists", tag: "Manual · Setups, workflows & scripts", icon: "gists", brandDark: "#D5A848", brandLight: "#8C6314" },
     "/simklhub": { band: "builds", order: 4, title: "Simkl Hub", tag: "Search · Films, series & anime", icon: "simklhub", brandDark: "#F472B6", brandLight: "#DB2777" },
 
     "/wa":       { band: "socials", order: 1, title: "WhatsApp", tag: "Direct chat", icon: "wa", brandDark: "#4ADE80", brandLight: "#16A34A" },
     "/tg":       { band: "socials", order: 2, title: "Telegram", tag: "@rishabhkrm", icon: "tg", brandDark: "#38BDF8", brandLight: "#0284C7" },
-    "/mail":     { band: "socials", order: 3, title: "Email", tag: "Mail app helper", icon: "mail", brandDark: "#D8A979", brandLight: "#8F5E32" },
+    "/mail":     { band: "socials", order: 3, title: "Email", tag: "Mail app helper", icon: "mail", brandDark: "#D5A848", brandLight: "#8C6314" },
     "/ig":       { band: "socials", order: 4, title: "Instagram", tag: "@rishabhkrm", icon: "ig", brandDark: "#F472B6", brandLight: "#DB2777" },
-    "/x":        { band: "socials", order: 5, title: "X (Twitter)", tag: "@rishabhkrm", icon: "x", brandDark: "#EAE6DF", brandLight: "#1F2937" },
+    "/x":        { band: "socials", order: 5, title: "X (Twitter)", tag: "@rishabhkrm", icon: "x", brandDark: "#FFFFFF", brandLight: "#0A0A0C" },
     "/yt":       { band: "socials", order: 6, title: "YouTube", tag: "@rishabhkrm", icon: "yt", brandDark: "#F87171", brandLight: "#DC2626" },
     "/li":       { band: "socials", order: 7, title: "LinkedIn", tag: "in/rishabhkrm", icon: "li", brandDark: "#60A5FA", brandLight: "#2563EB" },
     "/dc":       { band: "socials", order: 8, title: "Discord", tag: "Direct profile", icon: "dc", brandDark: "#818CF8", brandLight: "#4F46E5" },
@@ -64,7 +64,7 @@
     "/upi":       { band: "utilities", order: 2,  title: "UPI Pay", tag: "Instant UPI QR & handles", icon: "upi", brandDark: "#4ADE80", brandLight: "#059669" },
     "/lt":        { band: "utilities", order: 3,  title: "Linktree", tag: "External bio links", icon: "tree", brandDark: "#4ADE80", brandLight: "#16A34A" },
     "/ig/pixels": { band: "utilities", order: 4,  title: "Instagram · Pixels", tag: "Photography & frames", icon: "cam", brandDark: "#F472B6", brandLight: "#DB2777" },
-    "/th":        { band: "utilities", order: 5,  title: "Threads", tag: "@rishabhkrm", icon: "threads", brandDark: "#EAE6DF", brandLight: "#1F2937" },
+    "/th":        { band: "utilities", order: 5,  title: "Threads", tag: "@rishabhkrm", icon: "threads", brandDark: "#FFFFFF", brandLight: "#0A0A0C" },
     "/fb":        { band: "utilities", order: 6,  title: "Facebook", tag: "Personal profile", icon: "fb", brandDark: "#60A5FA", brandLight: "#2563EB" },
     "/pin":       { band: "utilities", order: 7,  title: "Pinterest", tag: "Saved visual boards", icon: "pin", brandDark: "#FB7185", brandLight: "#E11D48" },
     "/tw":        { band: "utilities", order: 8,  title: "Twitch", tag: "Livestreams", icon: "tw", brandDark: "#C084FC", brandLight: "#7C3AED" },
@@ -74,8 +74,8 @@
     "/simkl":     { band: "utilities", order: 12, title: "Simkl", tag: "Watchlist & anime", icon: "simkl", brandDark: "#38BDF8", brandLight: "#0284C7" },
     "/ytm":       { band: "utilities", order: 13, title: "YouTube Music", tag: "Playlists & audio", icon: "ytm", brandDark: "#F87171", brandLight: "#DC2626" },
     "/gmaps":     { band: "utilities", order: 14, title: "Google Maps", tag: "Local Guide reviews", icon: "gmaps", brandDark: "#4ADE80", brandLight: "#059669" },
-    "/gh/*":      { band: "utilities", order: 15, title: "GitHub Repo", tag: "Prefix /gh/<repo>", icon: "term", brandDark: "#D8A979", brandLight: "#8F5E32", prefill: "/gh/" },
-    "/io/*":      { band: "utilities", order: 16, title: "GitHub Pages", tag: "Prefix /io/<page>", icon: "term", brandDark: "#D8A979", brandLight: "#8F5E32", prefill: "/io/" },
+    "/gh/*":      { band: "utilities", order: 15, title: "GitHub Repo", tag: "Prefix /gh/<repo>", icon: "term", brandDark: "#D5A848", brandLight: "#8C6314", prefill: "/gh/" },
+    "/io/*":      { band: "utilities", order: 16, title: "GitHub Pages", tag: "Prefix /io/<page>", icon: "term", brandDark: "#D5A848", brandLight: "#8C6314", prefill: "/io/" },
   };
 
   const shellEl = document.getElementById("top");
@@ -225,8 +225,8 @@
   }
 
   function buildBrandStyle(item) {
-    const dark = item.brandDark || "#D8A979";
-    const light = item.brandLight || "#8F5E32";
+    const dark = item.brandDark || "#D5A848";
+    const light = item.brandLight || "#8C6314";
     return `--brand-dark:${dark};--brand-light:${light};`;
   }
 
@@ -259,8 +259,8 @@
       title: (meta && meta.title) || primary.replace(/^\/+/, "") || host,
       tag: (meta && meta.tag) || (item.isStaticPage ? "Static page" : host),
       icon: (meta && meta.icon) || (item.dynamic ? "term" : "link"),
-      brandDark: (meta && meta.brandDark) || "#D8A979",
-      brandLight: (meta && meta.brandLight) || "#8F5E32",
+      brandDark: (meta && meta.brandDark) || "#D5A848",
+      brandLight: (meta && meta.brandLight) || "#8C6314",
       featured: Boolean(meta && meta.featured),
       prefill: (meta && meta.prefill) || "",
     };
@@ -677,8 +677,8 @@
   function getQrColors() {
     const cs = getComputedStyle(document.documentElement);
     return {
-      bg: cs.getPropertyValue("--qr-plate").trim() || "#F4F1EA",
-      fg: cs.getPropertyValue("--qr-ink").trim() || "#141311",
+      bg: cs.getPropertyValue("--qr-plate").trim() || "#FFFFFF",
+      fg: cs.getPropertyValue("--qr-ink").trim() || "#0A0A0C",
     };
   }
 

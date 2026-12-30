@@ -4,8 +4,8 @@
 (() => {
   const THEME_KEY = "drrkm_theme_v1";
   const THEME_COLORS = {
-    dark: "#000000",
-    light: "#EFECE6",
+    dark: "#070708",
+    light: "#FFFFFF",
   };
 
   const osLightQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;

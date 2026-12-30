@@ -18,10 +18,10 @@
 
   const PALETTES = {
     dark: {
-      beamRgb: "244, 241, 234",
-      vertexRgb: "244, 241, 234",
-      focalCoreRgb: "255, 206, 148",
-      focalHaloRgb: "234, 128, 48",
+      beamRgb: "255, 255, 255",
+      vertexRgb: "255, 255, 255",
+      focalCoreRgb: "234, 198, 114",
+      focalHaloRgb: "213, 168, 72",
       nearBeamAlpha: 0.36,
       farBeamAlpha: 0.14,
       nearVertexAlpha: 0.62,
@@ -33,10 +33,10 @@
       focalBeamCap: 0.52,
     },
     light: {
-      beamRgb: "76, 72, 65",
-      vertexRgb: "76, 72, 65",
-      focalCoreRgb: "143, 94, 50",
-      focalHaloRgb: "168, 102, 42",
+      beamRgb: "74, 74, 85",
+      vertexRgb: "74, 74, 85",
+      focalCoreRgb: "140, 99, 20",
+      focalHaloRgb: "176, 130, 38",
       nearBeamAlpha: 0.24,
       farBeamAlpha: 0.1,
       nearVertexAlpha: 0.5,

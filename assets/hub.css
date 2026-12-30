@@ -968,12 +968,12 @@ footer {
   letter-spacing: 0.01em;
   color: var(--text-secondary);
   text-decoration: none;
-  text-shadow: 0 0 12px rgba(216, 169, 121, 0.36);
+  text-shadow: 0 0 12px rgba(213, 168, 72, 0.36);
   transition: color 150ms ease, text-shadow 180ms ease;
 }
 
 html[data-theme="light"] .footer-sig {
-  text-shadow: 0 0 10px rgba(143, 94, 50, 0.22);
+  text-shadow: 0 0 10px rgba(140, 99, 20, 0.22);
 }
 
 .footer-domain {
@@ -1016,7 +1016,7 @@ html[data-theme="light"] .footer-sig {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.72);
+  background: rgba(7, 7, 8, 0.76);
   display: none;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -1025,7 +1025,7 @@ html[data-theme="light"] .footer-sig {
 }
 
 html[data-theme="light"] .modal-backdrop {
-  background: rgba(22, 21, 19, 0.44);
+  background: rgba(10, 10, 12, 0.44);
 }
 
 .modal-backdrop.open {
@@ -1321,11 +1321,11 @@ html[data-theme="light"] .modal-backdrop {
 
   .footer-sig:hover {
     color: var(--text);
-    text-shadow: 0 0 16px rgba(216, 169, 121, 0.56);
+    text-shadow: 0 0 16px rgba(213, 168, 72, 0.56);
   }
 
   html[data-theme="light"] .footer-sig:hover {
-    text-shadow: 0 0 14px rgba(143, 94, 50, 0.36);
+    text-shadow: 0 0 14px rgba(140, 99, 20, 0.36);
   }
 
   .footer-link:hover {

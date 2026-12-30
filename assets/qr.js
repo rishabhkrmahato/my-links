@@ -321,8 +321,8 @@
 
   function drawToCanvas(canvas, text, opts = {}) {
     const {
-      bg = "#F4F1EA",
-      fg = "#141311",
+      bg = "#FFFFFF",
+      fg = "#0A0A0C",
       badge = "RKM",
       sizePx = 448,
     } = opts;
@@ -395,7 +395,7 @@
         ctx.fillStyle = bg;
         ctx.fill();
         ctx.lineWidth = 1;
-        ctx.strokeStyle = "rgba(20, 19, 17, 0.16)";
+        ctx.strokeStyle = "rgba(10, 10, 12, 0.16)";
         ctx.stroke();
 
         const fontSize = Math.max(10, Math.round(pillH * 0.48));
